@@ -6,7 +6,7 @@
 <title>Bus After-Sales performance</title>
 <meta name="claude:search" content="An After-Sales management and analytics web app for a bus division workshop network. It shows income against target by region and category, vehicles repaired, technician productivity, warranty claims and settlements, with monthly, year-to-date and annual views. Regions enter monthly MRM figures and warranty claims through forms, and head office approves them. Light automotive dashboard with speedometer gauges, ring dials, donuts and bus icons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@500;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@500;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:#edf0f3;--panel:#fff;--ink:#22313a;--mute:#5f6e77;--line:#dbe1e6;--soft:#f3f5f7;
 --y:#1ea0c8;--yl:#e3f4fa;--yd:#0d5a72;--red:#d71920;--redl:#fde4e5;--sl:#173f50;--te:#4aa3b8;--gr:#9aa7ae}
@@ -1047,6 +1047,38 @@ body.th-clay .maphero::before,body.th-clay .maphero::after,body.th-clay .gaugebo
 .ftk em{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:#1d2b34}
 .fbr b{white-space:nowrap}
 @media(max-width:700px){.fbr{grid-template-columns:1fr}}
+
+/* ===== Polish pass: professional + colourful ===== */
+#pp{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased}
+#pp .claysc{display:none!important}
+#pp .top h1,#pp h1#ttl{font:800 24px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.02em!important;text-transform:none!important}
+#pp .top .sub{font-size:13px!important;color:#6b7280!important}
+#pp .panel h3,#pp .panel h4,#pp .mh h3{font:700 13.5px/1.35 Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#1f2937!important}
+#pp .panel h3 svg{width:18px!important;height:18px!important;opacity:.85}
+#pp .panel{border-radius:16px!important;border:1px solid rgba(17,24,39,.06)!important;box-shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px -12px rgba(17,24,39,.12)!important;transition:box-shadow .25s ease,transform .25s ease}
+#pp .panel:hover{box-shadow:0 2px 4px rgba(17,24,39,.05),0 14px 32px -14px rgba(17,24,39,.18)!important}
+#pp .pirow{background:none!important;padding:6px 0 0!important;gap:14px!important}
+#pp .pic2 svg{transform:scale(.86);transform-origin:center bottom}
+#pp .pic2 b,#pp .pic2 span,#pp .pic2 small{font-family:Inter,system-ui,sans-serif!important}
+#pp .pic2 span{font-weight:800!important;font-size:14px!important}
+#pp .pic2 small{font-size:11.5px!important;color:#6b7280!important}
+#pp .pic2 small.tg{color:#374151!important;font-weight:600!important}
+#pp .dgv{font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.02em}
+#pp .dgc{font-family:Inter,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.06em}
+#pp .tile b,#pp .kpi b,#pp .bigstat b,#pp .v{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.02em}
+#pp .seg button,#pp .pill,#pp .tabs button,#pp .btn{font-family:Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+#pp .seg button{font-weight:600!important}
+#pp nav a{font-family:Inter,system-ui,sans-serif!important;font-weight:500!important}
+#pp table{font-family:Inter,system-ui,sans-serif!important}
+#pp svg text{font-family:Inter,system-ui,sans-serif!important}
+#pp .grid{gap:18px!important}
+@media(prefers-reduced-motion:no-preference){#pp .panel{animation:ppIn .45s ease both}@keyframes ppIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+#pp .pirow{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(78px,1fr))!important;align-items:end!important;box-shadow:none!important;border:0!important;background:none!important;border-radius:0!important;padding:4px 0 0!important;gap:10px 8px!important}
+#pp .pic2{min-width:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+#pp .pic2 svg{transform:none;max-width:100%;height:auto;max-height:110px}
+#pp .kart{display:none!important}
+#pp .panel>h3{margin-bottom:12px!important}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1077,7 +1109,7 @@ window.addEventListener('storage',e=>{if(e.key===K){try{S=JSON.parse(e.newValue)
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="mSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a555c"/><stop offset=".18" stop-color="#9aa6ad"/><stop offset=".38" stop-color="#e9eef1"/><stop offset=".55" stop-color="#8d989f"/><stop offset=".8" stop-color="#5d686f"/><stop offset="1" stop-color="#2f383d"/></linearGradient>
 <linearGradient id="mDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c2226"/><stop offset=".3" stop-color="#4b565d"/><stop offset=".45" stop-color="#6e7a81"/><stop offset=".7" stop-color="#2f383d"/><stop offset="1" stop-color="#14191c"/></linearGradient>
 <linearGradient id="mChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#b9c4ca"/><stop offset=".5" stop-color="#f4f7f8"/><stop offset=".72" stop-color="#8f9ba2"/><stop offset="1" stop-color="#dfe5e8"/></linearGradient>
