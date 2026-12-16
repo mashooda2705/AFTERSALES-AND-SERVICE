@@ -1107,6 +1107,9 @@ body.th-clay .maphero::before,body.th-clay .maphero::after,body.th-clay .gaugebo
 .cll span{display:flex;gap:8px;align-items:center;font:500 13px Inter,sans-serif;color:#374151;margin:4px 0} .cll span b{margin-left:auto;padding-left:16px;color:#111827}
 .cll span i{width:10px;height:10px;border-radius:3px;display:inline-block}
 @media(max-width:700px){.xdiff{grid-template-columns:1fr}.xb .xv{justify-content:flex-start}}
+
+/* selection scope: single region / single month show only that selection */
+body.one-reg .xr,body.one-mon .xm,.xr1{display:none!important}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1432,11 +1435,11 @@ function globalFilters(){
 }
 function countUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.kpi .v,.gaugebox .big,.rgc .num,.pv2').forEach(el=>{const t=el.textContent;const m=t.match(/-?[\d,]*\.?\d+/);if(!m)return;const raw=m[0],n=parseFloat(raw.replace(/,/g,''));if(!isFinite(n)||n===0)return;const dec=(raw.split('.')[1]||'').length,comma=raw.includes(',');const t0=performance.now(),D=900;
   const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3),v=n*e;let s=v.toFixed(dec);if(comma)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});el.textContent=t.replace(raw,s);if(k<1)requestAnimationFrame(step);else el.textContent=t};requestAnimationFrame(step)})}
-function go(){if(!go._quiet)document.body.classList.remove('still');
+function go(){if(!go._quiet)document.body.classList.remove('still');document.body.classList.toggle('one-reg',F.region!=='all');document.body.classList.toggle('one-mon',F.mode==='month');
   CH.length=0;RO.disconnect();renderNav();globalFilters();
   $('#ttl').textContent=PT[page]||'';$('#sub').textContent='';
   const v=$('#view');
-  try{v.innerHTML=(VIEWS[page]||VIEWS.overview)();AFTER[page]&&AFTER[page]();try{partHeads(v)}catch(e){}if(!go._quiet)countUp()}
+  try{v.innerHTML=(VIEWS[page]||VIEWS.overview)();AFTER[page]&&AFTER[page]();try{partHeads(v)}catch(e){}try{tagScope(v,page)}catch(e){}if(!go._quiet)countUp()}
   catch(e){console.error(e);v.innerHTML=`<div class="empty"><b>This page could not be drawn.</b>${esc(e.message)}</div>`}
   $('#side').classList.remove('open');
 }
@@ -1763,15 +1766,15 @@ VIEWS.overview=()=>{
    const mk=(k,f)=>RR.map(({r,a,t})=>{const p=q(a[k==='veh'?'veh':k],t[k]);return {l:r,p,val:pct(p),cls:stCls(p),sub:f(a[k==='veh'?'veh':k]),tg:t[k]==null?'–':f(t[k]),tip:pct(p)+' of target'}});
    const TMx=trendMonths(P).map(m=>({m,a:agg(R,[m]),t:tgt(R,1)}));const mxS=Math.max(1,...TMx.map(x=>Math.max(x.a.overall||0,x.t.overall||0)));
    const jc=[['Cash',A.jcCash,'#2f80ed'],['Yutong warranty',A.jcW,'#8e5cf7'],['Other',Math.max(0,A.veh-A.jcCash-A.jcW),'#9aa7ae']],mxJ=Math.max(1,...jc.map(j=>j[1]));
-   return `<div class="grid g3">${partGrid('Cash labour vs target',mk('cash',fmtRs),r=>pAirSpring(r.p))}${partGrid('Warranty vs target',mk('warranty',fmtRs),r=>pRadiator(r.p))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN),r=>pBattery(r.p))}</div>
-   <div class="grid g3"><div class="panel pinfo" style="grid-column:span 2"><h3>Monthly income vs target</h3>${xBarsX(TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return {l:mShort(x.m),p,cls:stCls(p),val:pct(p),sub:fmtRs(x.a.overall),tg:x.t.overall==null?'–':fmtRs(x.t.overall)}}))}</div>
-   <div class="panel pinfo"><h3>Income share by region</h3><div class="clw">${pClutch(RR.map(({r,a},i)=>[r,a.overall,K(RC[i%RC.length])]),fmtRs)}<div class="cll">${RR.map(({r,a,t},i)=>`<span><i style="background:${K(RC[i%RC.length])}"></i>${esc(r)}<b>${esc(fmtRs(a.overall))}<small class="tg"> / ${t.overall==null?'–':esc(fmtRs(t.overall))}</small></b></span>`).join('')}</div></div></div></div>
+   return `<div class="grid g3 xr">${partGrid('Cash labour vs target',mk('cash',fmtRs),r=>pAirSpring(r.p))}${partGrid('Warranty vs target',mk('warranty',fmtRs),r=>pRadiator(r.p))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN),r=>pBattery(r.p))}</div>
+   <div class="grid g3"><div class="panel pinfo xm" style="grid-column:span 2"><h3>Monthly income vs target</h3>${xBarsX(TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return {l:mShort(x.m),p,cls:stCls(p),val:pct(p),sub:fmtRs(x.a.overall),tg:x.t.overall==null?'–':fmtRs(x.t.overall)}}))}</div>
+   <div class="panel pinfo xr"><h3>Income share by region</h3><div class="clw">${pClutch(RR.map(({r,a},i)=>[r,a.overall,K(RC[i%RC.length])]),fmtRs)}<div class="cll">${RR.map(({r,a,t},i)=>`<span><i style="background:${K(RC[i%RC.length])}"></i>${esc(r)}<b>${esc(fmtRs(a.overall))}<small class="tg"> / ${t.overall==null?'–':esc(fmtRs(t.overall))}</small></b></span>`).join('')}</div></div></div></div>
    <div class="panel pinfo"><h3>Job cards by type</h3>${jc.map(([n,v,c])=>`<div class="beam"><span>${esc(n)}</span>${pBeam(v,mxJ,c)}<b>${fmtN(v)}</b></div>`).join('')}<div class="beam tgrow"><span>Total</span><span></span><b>${fmtN(A.veh)}<small class="tg"> / Target ${fmtN(T.veh)}</small></b></div></div>`})()}
   <div class="grid wshop">
     <div class="panel"><h3>Achievement by category</h3><div class="gears">${gearFill(ach(A.cash,T.cash).p,'Cash labour',fmtRs(A.cash),null,fmtRs(T.cash))}${gearFill(ach(A.warranty,T.warranty).p,'Warranty',fmtRs(A.warranty),null,fmtRs(T.warranty))}${gearFill(ach(A.labour,T.labour).p,'Labour',fmtRs(A.labour),null,fmtRs(T.labour))}${gearFill(ach(A.parts,T.parts).p,'Parts',fmtRs(A.parts),null,fmtRs(T.parts))}</div></div>
-    <div class="panel"><h3>Income achievement by region</h3>${pistons(regRows.map(r=>{const t=tgt([r.l],P.tn).overall;return {l:r.l,p:r.p,sub:r.sub,tg:t==null?'–':fmtRs(t)}}))}</div>
+    <div class="panel xr"><h3>Income achievement by region</h3>${pistons(regRows.map(r=>{const t=tgt([r.l],P.tn).overall;return {l:r.l,p:r.p,sub:r.sub,tg:t==null?'–':fmtRs(t)}}))}</div>
   </div>
-  <section class="mapwrap">
+  <section class="mapwrap xr">
     <div class="panel maphero"><div class="mh"><h3>Network performance · ${esc(P.short)}</h3><span class="chip ${stCls(x.p)}">${x.p==null?'':esc(x.txt)+' of target'}</span></div><div class="mapgrid"><div>${mapViz(regRows)}</div><div class="mapside"><h4>Region race</h4>${raceTrack(regRows)}</div></div></div>
   </section>
   <div class="snap">
@@ -1783,10 +1786,10 @@ VIEWS.overview=()=>{
   </div>
   <div class="grid g3">
     <div class="panel">${donutBlock('Income mix',[['Cash labour',A.cash,K('#22c1c3')],['Warranty labour',A.wLabour,K('#8e5cf7')],['Warranty parts',A.wParts,K('#ff9a3c')]])}</div>
-    <div class="panel">${donutBlock('Income by region',REG().map((r,i)=>[r,agg([r],P.months).overall,K(RC[i%RC.length])]))}</div>
+    <div class="panel xr">${donutBlock('Income by region',REG().map((r,i)=>[r,agg([r],P.months).overall,K(RC[i%RC.length])]))}</div>
     <div class="panel">${donutBlock('Job cards by type',[['Cash',A.jcCash,K('#2f80ed')],['Yutong warranty',A.jcW,K('#f2507b')],['Other',Math.max(0,A.veh-A.jcCash-A.jcW),K('#c3cad3')]],fmtN)}</div>
   </div>
-  <div class="panel"><h3>Monthly income against target</h3><div id="c1"></div>${legend([['Cash labour','var(--te)'],['Warranty labour','var(--sl)'],['Warranty parts','var(--y)'],['Target','var(--red)']])}</div>
+  <div class="panel xm"><h3>Monthly income against target</h3><div id="c1"></div>${legend([['Cash labour','var(--te)'],['Warranty labour','var(--sl)'],['Warranty parts','var(--y)'],['Target','var(--red)']])}</div>
   <div class="tiles">
     ${tile('Cash (cash labour)',A.cash,T.cash,{sp:sp('cash')})}
     ${tile('Warranty (labour + parts)',A.warranty,T.warranty,{sp:sp('warranty'),br:[['Warranty labour',A.wLabour,T.wLabour],['Warranty parts',A.wParts,T.wParts]]})}
@@ -1797,12 +1800,12 @@ VIEWS.overview=()=>{
   </div>
   ${alerts.length?`<div class="panel"><h3>Needs attention · below 80% of target</h3><div class="alert">${alerts.slice(0,6).map(a=>`<div class="${a.p>=.6?'amb':''}"><span class="wl" aria-hidden="true">!</span><b>${esc(a.r)} · ${esc(a.c)}</b>${pct(a.p)} of target, ${a.unit==='n'?fmtN(-a.d)+' short':fmtRs(-a.d)+' short'}</div>`).join('')}</div></div>`:''}
   <div class="grid g2">
-    <div class="panel"><h3>Monthly surplus or deficit</h3><div id="c2"></div></div>
+    <div class="panel xm"><h3>Monthly surplus or deficit</h3><div id="c2"></div></div>
   </div>
   <div class="grid g3">
     <div class="panel">${donutBlock('Cash against warranty',[['Cash labour',A.cash,'var(--te)'],['Warranty',A.warranty,'var(--sl)']])}</div>
     <div class="panel">${donutBlock('Labour against parts',[['Labour',A.labour,'var(--sl)'],['Parts',A.parts,'#178fb6']])}</div>
-    <div class="panel"><h3>Year to date and annual position</h3>${progress('YTD '+mShort(ytdM[0])+' – '+mShort(ytdM[ytdM.length-1]),Ay.overall,Ty.overall)}${progress(fyLabel(ytdM[0])+' full-year target',Ay.overall,Tyr.overall)}
+    <div class="panel xm"><h3>Year to date and annual position</h3>${progress('YTD '+mShort(ytdM[0])+' – '+mShort(ytdM[ytdM.length-1]),Ay.overall,Ty.overall)}${progress(fyLabel(ytdM[0])+' full-year target',Ay.overall,Tyr.overall)}
       <p class="note">${Tyr.overall&&ytdM.length<12?fmtRs(Math.max(0,Tyr.overall-Ay.overall))+' still to earn in '+(12-ytdM.length)+' months, '+fmtRs(Math.max(0,Tyr.overall-Ay.overall)/(12-ytdM.length))+' a month.':''}</p></div>
   </div>`;
 };
@@ -1824,7 +1827,7 @@ VIEWS.regions=()=>{
   const pr=(k,f)=>prow.map(({l,a,t})=>{const p=q(a[k],t[k]);return {l,p,val:pct(p),cls:stCls(p),sub:f(a[k]),tg:t[k]==null?'–':f(t[k])}});
   const pinfoR=`<div class="grid g3">${partGrid('Overall income vs target',pr('overall',fmtRs),r=>pTank(Math.min(r.p||0,1.5)/1.5,stc(r.p)))}${partGrid('Warranty parts vs target',pr('wParts',fmtRs),r=>pFilt(r.p))}${partGrid('Labour vs target',pr('labour',fmtRs),r=>pThermo(r.p))}</div>`;
   const sl=(a,t)=>fmtRs(a)+' / '+(t==null?'–':fmtRs(t));const mc0=miniCluster([{t:'Overall income',p:fx.p,sub:sl(FA.overall,FT.overall)},{t:'Cash labour',p:q(FA.cash,FT.cash),sub:sl(FA.cash,FT.cash)},{t:'Warranty labour',p:q(FA.wLabour,FT.wLabour),sub:sl(FA.wLabour,FT.wLabour)},{t:'Warranty parts',p:q(FA.wParts,FT.wParts),sub:sl(FA.wParts,FT.wParts)},{t:'Vehicles repaired',p:q(FA.veh,FT.veh),sub:fmtN(FA.veh)+' / '+fmtN(FT.veh)},{t:'Productivity',p:FA.prod,max:120,zones:[[100,120,'#ff3b30']],sub:fmtN(FA.cons)+' / '+fmtN(FA.avail)+' hrs'}],'Region gauges');const mc=mc0+pinfoR;
-  const tabs=tabs0+`<div class="panel maphero"><div class="mapband"><div>${mapViz(mrows,{click:true,sel:sub.reg==='all'?null:sub.reg,routes:sub.reg==='all'})}</div>
+  const tabs=tabs0+`<div class="panel maphero ${sub.reg==='all'?'':'xr1'}"><div class="mapband"><div>${mapViz(mrows,{click:true,sel:sub.reg==='all'?null:sub.reg,routes:sub.reg==='all'})}</div>
    <div style="display:grid;gap:14px"><div class="mh"><h3 style="font-size:26px">${sub.reg==='all'?'All regions':esc(sub.reg)}</h3><span class="chip ${stCls(fx.p)}">${fx.p==null?'':esc(fx.txt)+' of target'}</span></div>
    <div class="bigstat"><div><small>Overall income</small><b>${esc(fmtRs(FA.overall))}</b></div><div><small>${(fx.d||0)>=0?'Surplus':'Deficit'}</small><b style="color:${(fx.d||0)<0?'var(--red)':'var(--ok)'}">${fx.d==null?'–':esc(fmtRs(Math.abs(fx.d)))}</b></div>
    <div><small>Vehicles repaired</small><b>${fmtN(FA.veh)}</b></div><div><small>Productivity</small><b>${pct(FA.prod)}</b></div></div></div></div></div>`;
@@ -2359,6 +2362,18 @@ function pClutchX(parts,fmt){return ringSvg(parts,190)+'</svg>'}
 function gearFillX(p,label,val,col,tg){const S=120,r=46,c=2*Math.PI*r,f=Math.min(Math.max(p||0,0),1);return `<div class="xgf"><svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#eef0f3" stroke-width="10"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${stc(p)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" style="font:700 20px Inter,system-ui,sans-serif;fill:#1d2733">${esc(pct(p))}</text></svg><b>${esc(label)}</b><span>${esc(val)}</span>${tg!=null?`<small class="tg">Target ${esc(tg)}</small>`:''}</div>`}
 function differentialX(a,b,la,lb,ca,cb,f){const t=(a||0)+(b||0)||1,fa=(a||0)/t;f=f||fmtRs;return `<div class="xdiff"><div class="xdl"><span><i style="background:${ca||'#1f4e79'}"></i>${esc(la)}</span><b>${esc(f(a||0))}</b><small>${Math.round(fa*100)}%</small></div><div class="xt big"><i style="width:${(fa*100).toFixed(1)}%;background:${ca||'#1f4e79'}"></i><i style="width:${((1-fa)*100).toFixed(1)}%;background:${cb||'#8fb0cf'}"></i></div><div class="xdl r"><span><i style="background:${cb||'#8fb0cf'}"></i>${esc(lb)}</span><b>${esc(f(b||0))}</b><small>${Math.round((1-fa)*100)}%</small></div></div>`}
 function donutX(parts,size=150){return ringSvg(parts,size)+'</svg>'}
+
+
+function tagScope(v,page){
+  if(!['overview','regions','categories','vehicles','productivity'].includes(page))return;
+  const RX=/by region|region race|all-region|share of|income share|income achievement|unused man-hours|technicians|region detail|fleet served|contribution by region/i;
+  const MX=/by month|month by month|month detail|monthly|year to date and annual|region and month/i;
+  v.querySelectorAll('.panel,section.cluster.mini').forEach(el=>{
+    const h=el.matches('section')?(el.getAttribute('aria-label')||''):((el.querySelector(':scope>h3,:scope>.mh h3,:scope h3')||{}).textContent||'');
+    if(RX.test(h))el.classList.add('xr');
+    if(MX.test(h))el.classList.add('xm');
+  });
+}
 
 }
 </script>
