@@ -1206,6 +1206,12 @@ body[data-pg=regions] .maphero .pkmap{max-width:620px;max-height:460px;margin:0 
 
 #pp .frow:has(.rp) .rp small,#pp .tabs:has(.rp) .rp small{white-space:normal;overflow:visible}
 #pp .frow:has(.rp)>button,#pp .tabs:has(.rp)>button{height:100%;align-items:flex-start}
+
+#pp .mrmf .form{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+#pp .mrmf .form fieldset.solo{border-top:0;padding-top:0}
+#pp .mrmf .form input:disabled{background:#f4f1ec;color:var(--ink);opacity:1}
+#pp .mrmf .mcalc output{display:block;padding:9px 12px;border-radius:12px;background:#efeaf9;font-weight:800;font-size:16px}
+#pp .mrmf .actions select{min-width:150px}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -2195,28 +2201,26 @@ VIEWS['mrm-entry']=()=>{
   if(needDb())return needDb();
   if(sub.entry&&INBOX[sub.entry]?.kind==='mrm'){sub.mReg=INBOX[sub.entry].region;sub.mEdit=INBOX[sub.entry].month;sub.entry=null}
   const reg=myRegionLocked()?ME.region:(sub.mReg&&REG().includes(sub.mReg)?sub.mReg:REG()[0]);sub.mReg=reg;
-  const fy0=fyStartOf(nowM()),months=range(fy0,addM(fy0,11)),cur=nowM();
-  const rows=months.map(m=>{const r=mrmRow(reg,m);
-    const canEdit=m>=START&&m<=cur&&(ME.admin?true:!['Submitted','Pending','Approved','Recorded'].includes(r.st));
-    const editing=canEdit&&(sub.mEdit===m||(!r.st&&m<=cur&&m>=START&&!sub.mEdit&&m===months.find(x=>x<=cur&&x>=START&&!mrmRow(reg,x).st)));
-    return {m,...r,canEdit,editing}});
-  const G=[];MCOLS.forEach(c=>{const l=G[G.length-1];if(l&&l.g===c.g&&c.g)l.n++;else G.push({g:c.g,n:1})});
-  const tot={};rows.forEach(r=>{if(r.editing)return;MIN.forEach(k=>tot[k]=(tot[k]||0)+n0(r.d[k]))});const tc=mrmCalc(tot);
-  const cell=(r,c)=>{if(c.k[0]==='='){const v=mrmCalc(r.d)[c.k.slice(1)];return `<td class="calc" data-c="${c.k.slice(1)}">${r.st||r.editing?fmtN(v):''}</td>`}
-    if(r.editing)return `<td><input type="number" min="0" step="any" inputmode="decimal" data-k="${c.k}" value="${esc(r.d[c.k]??'')}" aria-label="${esc(mLabel(r.m)+' '+c.l)}"></td>`;
-    return `<td>${r.d[c.k]==null||r.d[c.k]===''?'':fmtN(r.d[c.k])}</td>`};
-  const act=r=>r.editing?`<button type="button" class="btn pri" data-submit="${r.m}">Submit</button>${r.st?` <button type="button" class="btn" data-cancel>Cancel</button>`:''}`
-    :`${r.st?stBadge(r.st==='Recorded'?'Approved':r.st):''}${r.canEdit&&r.m<=cur?` <button type="button" class="btn sm" data-edit="${r.m}">${r.st?'Edit':'Enter'}</button>`:''}`;
-  return `<div class="panel"><div class="actions" style="justify-content:space-between;align-items:end">
-   <label class="lbl">Region <select id="mReg" ${myRegionLocked()?'disabled':''}>${REG().map(r=>`<option ${r===reg?'selected':''}>${esc(r)}</option>`).join('')}</select>${myRegionLocked()?' <span class="note">Locked to your region</span>':''}</label>
-   <span class="note">${esc(fyLabel(fy0))} · Rs</span></div>
-  <div class="scroll" style="margin-top:12px"><table class="mrm"><thead>
-   <tr><th class="l sticky" rowspan="2">${esc(reg.toUpperCase())}<br>Month</th>${G.map(x=>x.g?`<th colspan="${x.n}" class="grp">${esc(x.g)}</th>`:`<th></th>`).join('')}<th rowspan="2">Status</th></tr>
-   <tr>${MCOLS.map(c=>`<th class="${c.k[0]==='='?'calc':''}">${esc(c.l.toUpperCase())}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(r=>`<tr data-m="${r.m}" class="${r.editing?'ed':''}"><td class="l sticky"><b>${esc(new Date(r.m+'-01T00:00').toLocaleString('en-US',{month:'long'}).toUpperCase())}</b></td>${MCOLS.map(c=>cell(r,c)).join('')}<td class="l act">${act(r)}</td></tr>`).join('')}
-   <tr class="tot"><td class="l sticky">GRAND TOTAL</td>${MCOLS.map(c=>`<td>${fmtN(c.k[0]==='='?tc[c.k.slice(1)]:tot[c.k]||0)}</td>`).join('')}<td></td></tr></tbody></table></div>
+  const fy0=fyStartOf(nowM()),cur=nowM(),months=range(fy0,addM(fy0,11)).filter(m=>m>=START&&m<=cur);
+  const stShow=st=>st&&st!=='Approved'&&st!=='Recorded'?st:'';
+  if(!months.includes(sub.mEdit))sub.mEdit=months.find(x=>!mrmRow(reg,x).st)||months[months.length-1];
+  const m=sub.mEdit;const r=m?mrmRow(reg,m):{st:'',d:{}};
+  const canEdit=!!m&&(ME.admin?true:!['Submitted','Pending','Approved','Recorded'].includes(r.st));
+  const G=[];MCOLS.forEach(c=>{const l=G[G.length-1];if(l&&l.g===c.g)l.cols.push(c);else G.push({g:c.g,cols:[c]})});
+  const calc=mrmCalc(r.d);
+  const fld=c=>c.k[0]==='='?`<label class="mcalc"><span>${esc(c.l)}</span><output data-c="${c.k.slice(1)}">${fmtN(calc[c.k.slice(1)])}</output></label>`
+    :`<label><span>${esc(c.l)}</span><input type="number" min="0" step="any" inputmode="decimal" data-k="${c.k}" value="${esc(r.d[c.k]??'')}" ${canEdit?'':'disabled'}></label>`;
+  const st=stShow(r.st);
+  return `<div class="panel mrmf"><div class="actions" style="align-items:end;flex-wrap:wrap;gap:12px">
+   <label class="lbl">Region <select id="mReg" ${myRegionLocked()?'disabled':''}>${REG().map(x=>`<option ${x===reg?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+   <label class="lbl">Month <select id="mMon">${months.map(x=>{const s2=stShow(mrmRow(reg,x).st);return `<option value="${x}" ${x===m?'selected':''}>${esc(mLabel(x))}${s2?' · '+esc(s2):''}</option>`}).join('')}</select></label>
+   ${st?stBadge(st):''}<span class="note" style="margin-left:auto">${esc(fyLabel(fy0))} · Rs</span></div>
+  ${m?`<form class="form" id="mForm" style="margin-top:14px" onsubmit="return false">
+   ${G.map(g=>g.g?`<fieldset><legend>${esc(({'CASH':'Cash','WARRANTY YUTONG':'Warranty Yutong','WARRANTY MMCL':'Warranty MMCL','GOODWILL YUTONG':'Goodwill Yutong'})[g.g]||g.g)}</legend>${g.cols.map(fld).join('')}</fieldset>`:`<fieldset class="solo">${g.cols.map(fld).join('')}</fieldset>`).join('')}
+  </form>
   <div id="mChk" style="margin-top:12px"></div>
-  ${rows.some(r=>r.st==='Rejected'&&r.id&&LEDGER['st_'+r.id]?.reason)?rows.filter(r=>r.st==='Rejected'&&LEDGER['st_'+r.id]?.reason).map(r=>`<div class="alert" style="margin-top:8px"><div><b>${esc(mLabel(r.m))} rejected</b>${esc(LEDGER['st_'+r.id].reason)}</div></div>`).join(''):''}
+  ${canEdit?`<div class="actions" style="margin-top:12px"><button type="button" class="btn pri" data-submit="${m}">Submit</button></div>`:''}`:'<div class="empty">No month open for entry yet.</div>'}
+  ${r.st==='Rejected'&&r.id&&LEDGER['st_'+r.id]?.reason?`<div class="alert" style="margin-top:8px"><div><b>${esc(mLabel(m))} rejected</b>${esc(LEDGER['st_'+r.id].reason)}</div></div>`:''}
   </div>`;
 };
 function checkMRM(reg,month,d){
@@ -2232,24 +2236,23 @@ function checkMRM(reg,month,d){
 AFTER['mrm-entry']=()=>{
   if(!db)return;
   $('#mReg').onchange=e=>{sub.mReg=e.target.value;sub.mEdit=null;go()};
-  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{sub.mEdit=b.dataset.edit;go()});
-  document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{sub.mEdit='-';go()});
-  const tr=$('tr.ed');if(!tr)return;
-  const read=()=>{const d={};tr.querySelectorAll('input[data-k]').forEach(i=>{d[i.dataset.k]=i.value===''?null:+i.value});return d};
-  const reg=sub.mReg,month=tr.dataset.m;
-  const show=()=>{const d=read(),c=mrmCalc(d);tr.querySelectorAll('[data-c]').forEach(t=>t.textContent=fmtN(c[t.dataset.c]));
-    const {errs,warn}=checkMRM(reg,month,d);tr.querySelectorAll('input[data-k]').forEach(i=>i.classList.toggle('bad',!!errs[i.dataset.k]));
-    $('#mChk').innerHTML=(Object.keys(errs).length?`<p class="err" style="margin:4px 0">${esc(mLabel(month))}: fill in total job cards, cash labour, warranty labour and warranty parts (enter 0 if none).</p>`:'')+warn.map(([t,m])=>`<p class="${t==='err'?'err':'note'}" style="margin:4px 0">${esc(m)}</p>`).join('');return {d,errs,warn}};
-  tr.addEventListener('input',show);show();
+  $('#mMon').onchange=e=>{sub.mEdit=e.target.value;go()};
+  const f=$('#mForm');if(!f)return;
+  const read=()=>{const d={};f.querySelectorAll('input[data-k]').forEach(i=>{d[i.dataset.k]=i.value===''?null:+i.value});return d};
+  const reg=sub.mReg,month=sub.mEdit;
+  const show=()=>{const d=read(),c=mrmCalc(d);f.querySelectorAll('[data-c]').forEach(t=>t.textContent=fmtN(c[t.dataset.c]));
+    const {errs,warn}=checkMRM(reg,month,d);f.querySelectorAll('input[data-k]').forEach(i=>i.classList.toggle('bad',!!errs[i.dataset.k]));
+    $('#mChk').innerHTML=(Object.keys(errs).length?`<p class="err" style="margin:4px 0">Fill in total job cards, cash labour, warranty labour and warranty parts (enter 0 if none).</p>`:'')+warn.map(([t,m])=>`<p class="${t==='err'?'err':'note'}" style="margin:4px 0">${esc(m)}</p>`).join('');return {d,errs,warn}};
+  f.addEventListener('input',show);show();
   const save=async status=>{const {d,errs,warn}=show();
     if(warn.some(w=>w[0]==='err')||(status==='Submitted'&&Object.keys(errs).length)){toast('Fix the marked fields first.');return}
     if(myRegionLocked()&&reg!==ME.region){toast('You can only enter data for '+ME.region);return}
     if(status==='Submitted'){const r=await ask('Submit this month?',`${reg}, ${mLabel(month)} will be submitted.`,'Submit');if(!r.ok)return}
     const cur=mrmRow(reg,month);const id=cur.id&&!['Approved'].includes(cur.st)?cur.id:('mrm-'+segId(reg)+'-'+month+'-'+uid());const old=INBOX[id];const now=new Date().toISOString();
     const doc={kind:'mrm',region:reg,month,data:d,status,by:old?.by||ME.id,updatedBy:ME.id,updatedAt:now,createdAt:old?.createdAt||now,rev:(old?.rev||0)+1,history:[...(old?.history||[]).slice(-30),{at:now,by:ME.id,action:status}]};
-    try{await db.doc('inbox/'+id).set(doc);INBOX[id]=doc;sub.mEdit=status==='Draft'?month:null;await audit(status==='Draft'?'MRM draft saved':'MRM submitted','inbox/'+id,reg+' '+month);toast(status==='Draft'?'Draft saved':'Submitted');go()}
+    try{await db.doc('inbox/'+id).set(doc);INBOX[id]=doc;await audit('MRM submitted','inbox/'+id,reg+' '+month);toast('Submitted');go()}
     catch(e){toast(e.code==='invalid_argument'?'You do not have permission to save. Ask for Contributor access.':'Save failed: '+(e.message||e.code))}};
-  tr.querySelectorAll('[data-draft]').forEach(b=>b.onclick=()=>save('Draft'));tr.querySelectorAll('[data-submit]').forEach(b=>b.onclick=()=>save('Submitted'));
+  document.querySelectorAll('[data-submit]').forEach(b=>b.onclick=()=>save('Submitted'));
 };
 
 const fitGrid=()=>{const g=$('#eGrid');if(g&&g.clientWidth<760)g.style.gridTemplateColumns='minmax(0,1fr)'};
