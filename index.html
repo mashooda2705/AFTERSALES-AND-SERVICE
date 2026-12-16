@@ -6,7 +6,7 @@
 <title>Bus After-Sales performance</title>
 <meta name="claude:search" content="An After-Sales management and analytics web app for a bus division workshop network. It shows income against target by region and category, vehicles repaired, technician productivity, warranty claims and settlements, with monthly, year-to-date and annual views. Regions enter monthly MRM figures and warranty claims through forms, and head office approves them. Light automotive dashboard with speedometer gauges, ring dials, donuts and bus icons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@500;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@500;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:#edf0f3;--panel:#fff;--ink:#22313a;--mute:#5f6e77;--line:#dbe1e6;--soft:#f3f5f7;
 --y:#1ea0c8;--yl:#e3f4fa;--yd:#0d5a72;--red:#d71920;--redl:#fde4e5;--sl:#173f50;--te:#4aa3b8;--gr:#9aa7ae}
@@ -1035,6 +1035,121 @@ body.th-clay .maphero::before,body.th-clay .maphero::after,body.th-clay .gaugebo
 .stsel{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px}.stsel select{min-width:150px}
 
 .rowact{white-space:nowrap;text-align:left!important}.rowact .btn{padding:4px 10px;font-size:12px;margin-left:4px;min-height:0}
+
+/* ===== EXECUTIVE (flat corporate) — overrides all earlier looks ===== */
+#ex{--bg:#f4f5f7;background:#f4f5f7!important;color:#1d2733;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#ex *{text-shadow:none!important}
+#ex h1,#ex h2,#ex h3,#ex h4,#ex .num,#ex .dgv,#ex b{font-family:Inter,system-ui,sans-serif!important}
+#ex .panel,#ex .tile,#ex .card,#ex .kpi,#ex .rgc,#ex .maphero,#ex .hero,#ex .cluster,#ex .filters,#ex .fbar,#ex .snap>div{background:#fff!important;background-image:none!important;border:1px solid #e3e6eb!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important}
+#ex .panel::before,#ex .panel::after,#ex .tile::before,#ex .tile::after,#ex .maphero::before,#ex .maphero::after,#ex .cluster::before,#ex .cluster::after,#ex .clhood,#ex .top::after,#ex .top::before,#ex .pebble,#ex .pebbles,#ex .topart,#ex .deco,#ex .floaty{display:none!important}
+#ex .panel h3,#ex .panel h4,#ex .mh h3{font:600 14px/1.3 Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#1d2733!important}
+#ex .panel h3 svg,#ex .panel h3 .pic,#ex .panel h3 img,#ex .panel h3 .ph{filter:grayscale(1);opacity:.45;width:16px!important;height:16px!important}
+#ex .top,#ex header.top{background:#fff!important;background-image:none!important;border-bottom:1px solid #e3e6eb!important;box-shadow:none!important}
+#ex .top h1,#ex h1{font:700 22px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important;color:#14202c!important}
+#ex aside#side,#ex #side{background:#14273c!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+#ex #side *{color:#c9d3de!important}
+#ex #side nav a{border-radius:6px!important;background:transparent!important;box-shadow:none!important;font-weight:500!important}
+#ex #side nav a:hover{background:rgba(255,255,255,.06)!important}
+#ex #side nav a.on,#ex #side nav a[aria-current],#ex #side nav a.active{background:rgba(255,255,255,.12)!important;color:#fff!important}
+#ex #side nav a svg{stroke:#9fb0c2!important}
+#ex #side .brand,#ex #side .brand *{background:transparent!important;color:#fff!important}
+#ex .btn,#ex button.btn,#ex .seg button,#ex select,#ex input{border-radius:6px!important;box-shadow:none!important;background-image:none!important;font-family:Inter,system-ui,sans-serif!important}
+#ex .btn,#ex .seg button{background:#fff!important;border:1px solid #d5dae1!important;color:#1d2733!important}
+#ex .btn.on,#ex .btn.pri,#ex .btn.primary,#ex .seg button.on,#ex [data-mode].on{background:#1f4e79!important;border-color:#1f4e79!important;color:#fff!important}
+#ex .badge,#ex .ico,#ex .tile .ic,#ex .kpi .ic,#ex .gico{background:#eef2f6!important;background-image:none!important;box-shadow:none!important;border:0!important}
+#ex .badge svg,#ex .ico svg,#ex .tile .ic svg{stroke:#1f4e79!important;filter:none!important}
+#ex .tile b,#ex .kpi b,#ex .tile .v,#ex .kpi .v{color:#14202c!important}
+/* cluster */
+#ex .cluster{padding:18px!important}
+#ex .cluster .dg .dgv{color:#14202c!important;font-weight:700!important}
+#ex .cluster .dg .dgv.pos,#ex .dgv.ok{color:#2e8b57!important}
+#ex .dgc{color:#5b6775!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important}
+#ex .dgs,#ex .tg{color:#6b7785!important}
+#ex .lcd,#ex .odo{background:#f7f8fa!important;background-image:none!important;border:1px solid #e3e6eb!important;box-shadow:none!important;border-radius:8px!important}
+#ex .lcd *,#ex .odo *{color:#1d2733!important;font-family:Inter,system-ui,sans-serif!important;text-shadow:none!important}
+#ex .lcd span,#ex .odo span,#ex .odo small{color:#6b7785!important;font-weight:600!important;letter-spacing:.04em}
+#ex .lcd .lneg{color:#c0392b!important} #ex .lcd .lpos{color:#2e8b57!important}
+#ex .odod i{background:#fff!important;border:1px solid #e3e6eb!important;color:#14202c!important;box-shadow:none!important}
+#ex .gearsel{display:none!important}
+#ex .cluster.mini{background:#fff!important}
+#ex .dialg{filter:none!important}
+/* flat bars */
+.xbars{display:grid;gap:12px;padding:4px 2px}
+.xb{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) minmax(150px,auto);gap:14px;align-items:center}
+.xl{font:500 13px Inter,system-ui,sans-serif;color:#33404d;overflow-wrap:anywhere}
+.xt{position:relative;height:12px;background:#eef0f3;border-radius:3px;overflow:visible;display:flex}
+.xt.sm{height:8px;flex:1} .xt.big{height:18px;border-radius:4px;overflow:hidden}
+.xt i{display:block;height:100%;border-radius:3px;transition:width .6s ease}
+.xt.big i{border-radius:0}
+.xt em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#22313f;border-radius:1px}
+.xv{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.25}
+.xv b{font:700 14px Inter,system-ui,sans-serif;color:#14202c}
+.xv small{font:500 12px Inter,system-ui,sans-serif;color:#6b7785}
+.xgf{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.xgf b{font:600 13px Inter,sans-serif;color:#33404d} .xgf span{font:700 14px Inter,sans-serif;color:#14202c} .xgf small{font:500 12px Inter,sans-serif;color:#6b7785}
+.xdiff{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:8px 0}
+.xdl{display:flex;flex-direction:column;gap:2px;min-width:110px} .xdl.r{text-align:right;align-items:flex-end}
+.xdl span{font:500 13px Inter,sans-serif;color:#5b6775;display:flex;gap:6px;align-items:center} .xdl span i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.xdl b{font:700 16px Inter,sans-serif;color:#14202c} .xdl small{font:600 12px Inter,sans-serif;color:#6b7785}
+@media(max-width:700px){.xb{grid-template-columns:1fr;gap:4px} .xv{align-items:flex-start;text-align:left} .xdiff{grid-template-columns:1fr}}
+#ex .pinfo .pirow,#ex .pinfo .pic2{display:none!important}
+#ex .beam{display:grid!important;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:14px;align-items:center}
+#ex .beam>span{font:500 13px Inter,sans-serif;color:#33404d} #ex .beam b{font:700 14px Inter,sans-serif;color:#14202c}
+#ex .clw{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+#ex .cll span{display:flex;gap:8px;align-items:center;font:500 13px Inter,sans-serif;color:#33404d} #ex .cll span b{margin-left:auto;padding-left:16px;color:#14202c}
+#ex .cll span i{width:10px;height:10px;border-radius:2px;display:inline-block}
+#ex .fleet2{display:none!important}
+
+#ex .claysc{display:none!important}
+#ex .pill{background:#fff!important;background-image:none!important;border:1px solid #d5dae1!important;border-radius:6px!important;box-shadow:none!important;color:#1d2733!important}
+#ex .pill *{color:#1d2733!important}
+#ex .pill[aria-pressed=true]{background:#1f4e79!important;border-color:#1f4e79!important}
+#ex .pill[aria-pressed=true] *{color:#fff!important}
+#ex .seg{background:#fff!important;border:1px solid #d5dae1!important;border-radius:6px!important;box-shadow:none!important;padding:2px!important}
+#ex .seg button{border:0!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;border-radius:4px!important}
+#ex .seg button[aria-pressed=true]{background:#1f4e79!important;color:#fff!important}
+#ex .clrow,#ex .clsmrow,#ex .mrow,#ex .clbig,#ex .clmid,#ex .dg{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+#ex .clsmrow{border-top:1px solid #eef0f3!important;margin-top:12px;padding-top:12px}
+#ex .cluster,#ex .cluster.mini{background:#fff!important;background-image:none!important}
+#ex .dgv{color:#14202c!important;opacity:1!important}
+#ex .dgv.pos,#ex .dgv.ok,#ex .dgv.good{color:#2e8b57!important} #ex .dgv.neg,#ex .dgv.bad{color:#c0392b!important} #ex .dgv.warn,#ex .dgv.am{color:#b07d00!important}
+#ex .dgs,#ex .dgs *{color:#5b6775!important} #ex .dgs .tg{color:#14202c!important;font-weight:600}
+.xb{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"l v" "t t";row-gap:6px!important;column-gap:12px!important}
+.xb .xl{grid-area:l} .xb .xv{grid-area:v} .xb .xt{grid-area:t}
+.xv{flex-direction:row!important;flex-wrap:wrap;gap:2px 10px;align-items:baseline!important;justify-content:flex-end}
+.xbars{gap:14px!important}
+@media(max-width:700px){.xv{justify-content:flex-start}}
+
+.xb{grid-template-columns:auto minmax(0,1fr)!important}
+.xl{white-space:nowrap;overflow-wrap:normal!important}
+#ex .beam{grid-template-columns:minmax(110px,auto) minmax(0,1fr) auto!important;margin:6px 0}
+
+#ex{--te:#2a8c8c;--sl:#1f4e79;--y:#c8963e;--red:#c0392b;--gr:#2e8b57}
+#ex .kart,#ex .clay,#ex .coin,#ex .pebble3d{display:none!important}
+#ex .tile,#ex .tile.kpi{border-top:1px solid #e3e6eb!important}
+#ex .tile::before,#ex .tile::after,#ex .kpi::before,#ex .kpi::after,#ex .panel>.strip{display:none!important}
+#ex .chip{background:#f1f3f6!important;background-image:none!important;border:0!important;box-shadow:none!important}
+#ex .chip.ok{background:#e6f2ea!important;color:#2e7a4f!important} #ex .chip.am{background:#fbf1dc!important;color:#8a6410!important} #ex .chip.bad,#ex .chip.neg,#ex .chip.red{background:#f8e3e0!important;color:#a33124!important}
+#ex .panel:has(>.injs){display:none!important}
+#ex .panel:has(>h3:first-child) .techs,#ex .tpict{display:none!important}
+#ex table thead th,#ex .sheet th,#ex th{background:#1f2f44!important;background-image:none!important;color:#fff!important}
+#ex .ic,#ex .kh .ic{background:#eef2f6!important;background-image:none!important;box-shadow:none!important;border:0!important}
+#ex .ic svg{stroke:#1f4e79!important}
+#ex .pbar,#ex .pbar *{background-image:none!important;box-shadow:none!important}
+
+#ex .gaugebox,#ex .gaugebox *:not(svg *){background:#fff!important;background-image:none!important;box-shadow:none!important}
+#ex .gaugebox{border:1px solid #e3e6eb!important;border-radius:10px!important}
+#ex .gaugebox::before,#ex .gaugebox::after{display:none!important}
+#ex .tabs button{background:#fff!important;background-image:none!important;border:1px solid #d5dae1!important;border-radius:6px!important;box-shadow:none!important;color:#1d2733!important}
+#ex .tabs button *{color:#1d2733!important}
+#ex .tabs button[aria-pressed=true]{background:#1f4e79!important;border-color:#1f4e79!important}
+#ex .tabs button[aria-pressed=true] *{color:#fff!important}
+#ex .bigstat>div,#ex .bigstat .bs,#ex .mapwrap .tile{background:#f7f8fa!important;background-image:none!important;box-shadow:none!important;border:1px solid #e3e6eb!important;border-radius:8px!important}
+#ex .bigstat b,#ex .bigstat strong{color:#14202c!important}
+
+#ex .gaugebox *:not(svg *){color:#14202c!important;-webkit-text-fill-color:#14202c!important}
+#ex .gaugebox .note,#ex .gaugebox small,#ex .gaugebox .l{color:#6b7785!important;-webkit-text-fill-color:#6b7785!important}
+#ex select{background-color:#fff!important;border:1px solid #d5dae1!important}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1065,7 +1180,7 @@ window.addEventListener('storage',e=>{if(e.key===K){try{S=JSON.parse(e.newValue)
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<body id="ex"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="mSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a555c"/><stop offset=".18" stop-color="#9aa6ad"/><stop offset=".38" stop-color="#e9eef1"/><stop offset=".55" stop-color="#8d989f"/><stop offset=".8" stop-color="#5d686f"/><stop offset="1" stop-color="#2f383d"/></linearGradient>
 <linearGradient id="mDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c2226"/><stop offset=".3" stop-color="#4b565d"/><stop offset=".45" stop-color="#6e7a81"/><stop offset=".7" stop-color="#2f383d"/><stop offset="1" stop-color="#14191c"/></linearGradient>
 <linearGradient id="mChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#b9c4ca"/><stop offset=".5" stop-color="#f4f7f8"/><stop offset=".72" stop-color="#8f9ba2"/><stop offset="1" stop-color="#dfe5e8"/></linearGradient>
@@ -1282,6 +1397,7 @@ function diverge(w,labels,vals,h=220){
 }
 /* speedometer: p as fraction, scale 0..1.5 */
 function speedo(p,size=260){
+  return dialGX({size:Math.min(size,240),v:p==null?null:p*100,min:0,max:150,a0:-90,a1:90,majors:[0,50,100,150].map(v=>[v,String(v)]),zones:[[0,80,'#ff3b30'],[80,100,'#ffb020'],[100,150,'#2fd17a']],title:'Achievement',read:pct(p)});
   const W=size,RD=p!=null&&size>=200,H=size*0.64+(RD?40:0),cx=W/2,cy=size*0.64-14,R0=W/2-6,r=R0-22,max=1.5,uid='sp'+Math.random().toString(36).slice(2,7);
   const pt=(f,rr=r)=>{const a=Math.PI*(1-Math.min(Math.max(f,0),max)/max);return [cx+rr*Math.cos(a),cy-rr*Math.sin(a)]};
   const arc=(f1,f2,c,w,rr=r)=>{const [x1,y1]=pt(f1,rr),[x2,y2]=pt(f2,rr);return `<path d="M${x1} ${y1}A${rr} ${rr} 0 0 1 ${x2} ${y2}" stroke="${c}" stroke-width="${w}" fill="none"/>`};
@@ -1306,7 +1422,7 @@ function ring(p,size=76,label,fix){
   const C=size/2,holes=size>=70?[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return `<circle cx="${(C+(r-11)*Math.cos(a)).toFixed(1)}" cy="${(C+(r-11)*Math.sin(a)).toFixed(1)}" r="${(size/60).toFixed(1)}" fill="#b8c3cb"/>`}).join(''):'';
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label||pct(p))}"><circle cx="${C}" cy="${C}" r="${r+4}" fill="#e3e9ed" stroke="#c4ced5" stroke-width="1.5"/>${holes}<circle cx="${C}" cy="${C}" r="${Math.max(4,r-17)}" fill="#fff" stroke="#c4ced5" stroke-width="1.5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-dasharray="${c*f} ${c}" stroke-linecap="round" transform="rotate(-90 ${size/2} ${size/2})" class="arc" style="--c:${c}"/>${p!=null&&p>1?`<circle cx="${size/2}" cy="${size/2}" r="${r-8}" fill="none" stroke="var(--y)" stroke-width="3" stroke-dasharray="${2*Math.PI*(r-8)*Math.min(p-1,1)} 999" transform="rotate(-90 ${size/2} ${size/2})"/>`:''}<text x="${size/2}" y="${size/2+5}" text-anchor="middle" class="lbl" style="font-size:${size/5.4}px">${esc(label||(p==null?'–':Math.round(p*100)+'%'))}</text></svg>`;
 }
-function donut(parts,size=150){
+function donut(parts,size=150){return donutX(parts,size);
   const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]),0)||1,r=size/2-14,c=2*Math.PI*r;let off=0;
   const C=size/2,n=20,ro=C-1,ri=C-7;let g='';for(let i=0;i<n*2;i++){const a0=i*Math.PI/n,a1=(i+1)*Math.PI/n,rr=i%2?ri:ro;g+=(i?'L':'M')+(C+rr*Math.cos(a0+.04)).toFixed(1)+' '+(C+rr*Math.sin(a0+.04)).toFixed(1)+'L'+(C+rr*Math.cos(a1-.04)).toFixed(1)+' '+(C+rr*Math.sin(a1-.04)).toFixed(1)}
   let s=`<svg class="gdonut" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img"><path d="${g}Z" fill="#d7dee3" stroke="#fff" stroke-width="2"/><circle cx="${C}" cy="${C}" r="${r+12}" fill="#eef2f5" stroke="#c4ced5" stroke-width="2"/>`;
@@ -1317,7 +1433,7 @@ function regPill(r){try{const P=period(),rs=r==='all'?REG():[r],a=agg(rs,P.month
 function pairBars(rows){const mx=Math.max(1,...rows.map(r=>r[1]||0));return `<div class="pb">${rows.map(([n,v,c])=>`<div><span>${esc(n)}</span><div class="pt"><i style="width:${(v||0)/mx*100}%;background:linear-gradient(90deg,${c},color-mix(in srgb,${c} 60%,#fff))" title="${esc(n+': '+fmtRs(v))}"></i></div><b>${esc(fmtRs(v))}</b></div>`).join('')}</div>`}
 const GM={'#22c1c3':'#2f8a57','#8e5cf7':'#1f5c3a','#ff9a3c':'#8fcf9f','#2f80ed':'#5fb27a','#f2507b':'#b7d9a8','#27c46b':'#3f7f5a','#c3cad3':'#e2e8df'};
 const K=c=>document.body&&document.body.classList.contains('th-green')?(GM[c]||c):c;
-const RC=['#22c1c3','#8e5cf7','#ff9a3c','#2f80ed','#f2507b',K('#27c46b')];
+const RC=['#1f4e79','#2a8c8c','#c8963e','#6a8caf','#8b6f8e',K('#4a8f5a')];
 function donutBlock(title,parts,fmt=fmtRs){if(parts.length===2)return `<h3>${esc(title)}</h3>`+differential(parts[0][1],parts[1][1],parts[0][0],parts[1][0],parts[0][2],parts[1][2],fmt);const tot=parts.reduce((s,p)=>s+p[1],0)||1;return `<h3>${esc(title)}</h3><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="position:relative;width:150px;height:150px">${donut(parts)}<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><span class="note" style="font-size:12px">Total</span><b style="font:800 20px 'Barlow Semi Condensed',sans-serif">${esc(fmt(tot).split(' · ')[0])}</b></div></div><div style="display:grid;gap:10px;flex:1;min-width:190px">${parts.map(([n,v,c])=>`<div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${c};flex:none"></span><span style="flex:1">${esc(n)}<br><span class="note">${esc(fmt(v))}</span></span><b style="font:800 20px 'Barlow Semi Condensed',sans-serif">${Math.round(v/tot*100)}%</b></div>`).join('')}</div></div>`}
 const BUS=(fill)=>`<svg width="26" height="18" viewBox="0 0 46 30" aria-hidden="true"><rect x="1" y="3" width="44" height="20" rx="4" fill="${fill}"/><rect x="5" y="7" width="8" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="16" y="7" width="8" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="27" y="7" width="8" height="6" rx="1" fill="#fff" opacity=".85"/><circle cx="11" cy="24" r="4" fill="#22313a"/><circle cx="35" cy="24" r="4" fill="#22313a"/></svg>`;
 function busRow(a,t,n=10){return '';const f=t?Math.round(Math.min(a/t,1.5)*n):0;let s='';for(let i=0;i<Math.max(n,f);i++)s+=BUS(i<f?(i>=n?'var(--y)':'var(--sl)'):'var(--line)');return `<div class="buses" title="${esc(fmtN(a)+' of '+fmtN(t))}">${s}</div>`}
@@ -1419,7 +1535,7 @@ function techIcon(f){f=Math.max(0,Math.min(1,f||0));const id='tc'+Math.random().
   <g clip-path="url(#${id})"><rect width="34" height="44" fill="#dfe7eb"/><rect class="fill" y="${y}" width="34" height="${44-y}" fill="${f>=.8?'#1ea0c8':f>=.6?'#e0a800':'#d71920'}"/></g>
   <path d="M10 6h14l-2-4h-10z" fill="#173f50"/></svg>`}
 function bays(rows){return `<div class="bays">${rows.map(r=>`<div class="bay"><span class="nm">${esc(r.l)}<small>${r.n} technician${r.n>1?'s':''}</small></span><div class="crew">${techIcon(r.p)}<b class="crewn">× ${r.n}</b></div><b class="pv" style="color:${r.p>=.8?'var(--sl)':r.p>=.6?'#9a7000':'var(--red)'}">${pct(r.p)}</b></div>`).join('')}</div>`}
-function fleet(rows){const mx=Math.max(1,...rows.map(r=>Math.max(r.v,r.t||0)))*1.05;return `<div class="fleet2">${rows.map(r=>{const f=r.v/mx,tf=r.t?r.t/mx:null,p=r.t?r.v/r.t:null;return `<div class="fl2"><span class="nm">${esc(r.l)}</span><div class="road"><i class="fill" style="width:${(f*100).toFixed(1)}%;background:${stc(p)}"></i><span class="bus1" style="left:${(f*100).toFixed(1)}%">${COACH(stc(p))}</span>${tf!=null?`<span class="flag" style="left:${(tf*100).toFixed(1)}%" title="Target ${fmtN(r.t)}"></span>`:''}</div><b>${fmtN(r.v)}<small class="tg">Target ${r.t==null?'–':fmtN(r.t)}</small></b></div>`}).join('')}</div>`}
+function fleet(rows){return fleetX(rows);const mx=Math.max(1,...rows.map(r=>Math.max(r.v,r.t||0)))*1.05;return `<div class="fleet2">${rows.map(r=>{const f=r.v/mx,tf=r.t?r.t/mx:null,p=r.t?r.v/r.t:null;return `<div class="fl2"><span class="nm">${esc(r.l)}</span><div class="road"><i class="fill" style="width:${(f*100).toFixed(1)}%;background:${stc(p)}"></i><span class="bus1" style="left:${(f*100).toFixed(1)}%">${COACH(stc(p))}</span>${tf!=null?`<span class="flag" style="left:${(tf*100).toFixed(1)}%" title="Target ${fmtN(r.t)}"></span>`:''}</div><b>${fmtN(r.v)}<small class="tg">Target ${r.t==null?'–':fmtN(r.t)}</small></b></div>`}).join('')}</div>`}
 function hoursText(A,P){const mo=P.annual?12:P.months.length;return `${fmtN(A.monthAvail)} hrs a month × ${mo} month${mo>1?'s':''}`}
 
 /* ---------- VIEWS ---------- */
@@ -1453,7 +1569,7 @@ const VIEWS={},AFTER={};
 
 /* ===== Bus instrument cluster + workshop graphics ===== */
 let _cu=0;const uidG=()=>'cl'+(++_cu)+Math.random().toString(36).slice(2,5);
-function dialG(o){
+function dialG(o){return dialGX(o);
   /* o: v (value in scale units or null), min, max, a0,a1 (deg, 0=up, clockwise), majors [[val,label]], minor step, zones [[from,to,col]], size, title, read, sub, icon, lo, hi */
   const S=o.size||220,cx=S/2,cy=S/2,R=S/2-4,r=R-16,id=uidG();
   const ang=v=>o.a0+(Math.min(Math.max(v,o.min),o.max)-o.min)/(o.max-o.min)*(o.a1-o.a0);
@@ -1514,7 +1630,7 @@ function cluster(d){
    </div>
    <div class="clsmrow">${W(fuel,'Annual target used',null,'',pc(d.fuel),S2(d.yInc,d.yT))}${W(temp,'Warranty vs target',d.wAch,'',null,S2(d.wA,d.wT))}${W(batt,'Cash labour vs target',d.cAch,'',null,S2(d.cA,d.cT))}${W(oil,'Vehicles vs target',d.vehA,'',null,S2(d.veh,d.vehT,fmtN))}</div></section>`;
 }
-function gearFill(p,label,val,col,tg){
+function gearFill(p,label,val,col,tg){return gearFillX(p,label,val,col,tg);
   const id=uidG(),S=120,c=S/2,f=Math.min(Math.max(p||0,0),1.5)/1.5,teeth=12,ro=54,ri=44;let d='';
   for(let i=0;i<teeth*2;i++){const a0=i*Math.PI/teeth,a1=(i+1)*Math.PI/teeth,rr=i%2?ri:ro;d+=(i?'L':'M')+(c+rr*Math.cos(a0+.06)).toFixed(1)+' '+(c+rr*Math.sin(a0+.06)).toFixed(1)+'L'+(c+rr*Math.cos(a1-.06)).toFixed(1)+' '+(c+rr*Math.sin(a1-.06)).toFixed(1)}
   d+='Z';const y=S-(S*f),cl=p==null?'#c3cad3':p>=1?'#2fb36b':p>=.8?'#f0a91c':'#ef4b4b';
@@ -1525,7 +1641,7 @@ function gearFill(p,label,val,col,tg){
    <circle cx="${c}" cy="${c}" r="20" fill="#fff" stroke="#b8c3cb" stroke-width="2"/><text x="${c}" y="${c+5}" text-anchor="middle" style="font:800 14px Rajdhani,sans-serif;fill:#1d2b34">${p==null?'–':Math.round(p*100)+'%'}</text><title>${esc(label+': '+val+' · '+pct(p)+' of target (dashed line = 100%)')}</title></svg>
    <b>${esc(label)}</b><small>${esc(val)}</small>${tg?`<small class="tg">Target ${esc(tg)}</small>`:''}</div>`;
 }
-function pistons(rows){
+function pistons(rows){return pistonsX(rows);
   /* rows: {l, p, sub} ; piston height by achievement, cylinder = 150% */
   return `<div class="pistons">${rows.map(r=>{const f=Math.min(Math.max(r.p||0,0),1.5)/1.5,cl=r.col||(r.p==null?'#c3cad3':r.p>=1?'#2fb36b':r.p>=.8?'#f0a91c':'#ef4b4b'),H=150,ph=Math.max(14,H*f);
    return `<div class="pst2" title="${esc(r.l+': '+pct(r.p)+' of target · '+r.sub)}"><svg width="64" height="${H+40}" viewBox="0 0 64 ${H+40}" role="img" aria-label="${esc(r.l+' '+pct(r.p))}">
@@ -1548,7 +1664,7 @@ function injector(p,label,sub,col){
    <path d="M${W+18} 14l22 6v4l-22 6z" fill="url(#mSteel)"/><path d="M${W+40} 22l8-5M${W+40} 22l9 0M${W+40} 22l8 5" stroke="${cl}" stroke-width="2" stroke-linecap="round" opacity="${p>0?1:0}"/>
    </svg><em class="${p==null||col?'':stCls(p)}">${pct(p)}</em></div>`;
 }
-function differential(a,b,la,lb,ca,cb,f){
+function differential(a,b,la,lb,ca,cb,f){return differentialX(a,b,la,lb,ca,cb,f);
   const t=(a||0)+(b||0)||1,fa=(a||0)/t,S=230;const ang=fa*360;
   const big=(cx,cy,R,n,col)=>{let d='';for(let i=0;i<n*2;i++){const a0=i*Math.PI/n,a1=(i+1)*Math.PI/n,rr=i%2?R-8:R;d+=(i?'L':'M')+(cx+rr*Math.cos(a0)).toFixed(1)+' '+(cy+rr*Math.sin(a0)).toFixed(1)+'L'+(cx+rr*Math.cos(a1)).toFixed(1)+' '+(cy+rr*Math.sin(a1)).toFixed(1)}return `<path d="${d}Z" fill="${col}" stroke="#fff" stroke-width="2"/>`};
   return `<div class="diff"><svg width="${S}" height="150" viewBox="0 0 ${S} 150" role="img" aria-label="${esc(la+' '+Math.round(fa*100)+'%, '+lb+' '+Math.round((1-fa)*100)+'%')}">
@@ -1645,7 +1761,7 @@ function partsBand(){const all=PGEN.map(g=>`<div class="pgsys" style="--sc:${g.c
  return `<section class="panel pband"><h3>Workshop parts · Yutong Nova · ${n} parts</h3><div class="pgwrap"><div class="pgtrack">${all}${all}</div></div></section>`}
 
 /* ===== Data-driven part infographics ===== */
-const stc=p=>p==null?'#c3cad3':p>=1?'#2fb36b':p>=.8?'#f0a91c':'#ef4b4b';
+const stc=p=>p==null?'#b8c0ca':p>=1?'#2e8b57':p>=.8?'#d49a1f':'#c0392b';
 function pAirSpring(p){const f=Math.min(Math.max(p||0,0),1.5)/1.5,H=40+70*f,y0=118-H,c=stc(p);let d=`M14 ${y0+6}`;const n=3,h=H/n;for(let i=0;i<n;i++){const y=y0+6+i*h;d+=`Q2 ${y+h/2} 14 ${y+h}`}d+=`H56`;for(let i=n-1;i>=0;i--){const y=y0+6+i*h;d+=`Q68 ${y+h/2} 56 ${y}`}d+='Z';
  return `<svg width="70" height="130" viewBox="0 0 70 130"><rect x="10" y="${y0-2}" width="50" height="8" rx="3" fill="url(#mSteel)"/><path d="${d}" fill="${c}"/><path d="${d}" fill="url(#pshine)" opacity=".5"/><rect x="10" y="118" width="50" height="8" rx="3" fill="url(#mSteel)"/><line x1="0" y1="${118-46.7-6}" x2="70" y2="${118-46.7-6}" stroke="#1d2b34" stroke-dasharray="3 3" opacity=".4"/></svg>`}
 function pRadiator(p){const f=Math.min(Math.max(p||0,0),1.5)/1.5,c=stc(p),n=10;let s=`<svg width="74" height="130" viewBox="0 0 74 130"><rect x="4" y="8" width="66" height="112" rx="6" fill="url(#mChromeL)" stroke="#9aa7ae" stroke-width="2"/><rect x="58" y="0" width="10" height="10" rx="3" fill="url(#mDark)"/>`;
@@ -1656,14 +1772,14 @@ function pBattery(p){const f=Math.min(Math.max(p||0,0),1.5)/1.5,c=stc(p),n=6;let
  return s+`<path d="M38 40l-8 18h8l-6 18" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/></svg>`}
 function pShock(v,mx,t){const f=Math.min((v||0)/mx,1),L=40+70*f,c=t?stc(v/t):'#2f80ed',top=124-L;
  return `<svg width="54" height="130" viewBox="0 0 54 130"><circle cx="27" cy="${top}" r="5" fill="none" stroke="#6b7880" stroke-width="3"/><rect x="19" y="${top+5}" width="16" height="${L*.45}" rx="3" fill="url(#mChrome)" stroke="#6b7880" stroke-width="2"/>${[...Array(6)].map((_,i)=>`<path d="M9 ${top+8+i*L*.13}l36 ${L*.05}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join('')}<rect x="23" y="${top+5+L*.45}" width="8" height="${L*.5-10}" fill="url(#mSteel)"/><circle cx="27" cy="${124-4}" r="5" fill="none" stroke="#6b7880" stroke-width="3"/>${t?`<line x1="0" y1="${124-(40+70*Math.min(t/mx,1))}" x2="54" y2="${124-(40+70*Math.min(t/mx,1))}" stroke="#d71920" stroke-dasharray="3 2" stroke-width="1.5"/>`:''}</svg>`}
-function pClutch(parts,fmt){const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]||0),0)||1,C=90,R=80,r=40;let a=-Math.PI/2,s=`<svg width="180" height="180" viewBox="0 0 180 180" role="img"><circle cx="${C}" cy="${C}" r="${R+6}" fill="#f3d9a6" stroke="#b07d2a" stroke-width="2"/>`;
+function pClutch(parts,fmt){return pClutchX(parts,fmt);const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]||0),0)||1,C=90,R=80,r=40;let a=-Math.PI/2,s=`<svg width="180" height="180" viewBox="0 0 180 180" role="img"><circle cx="${C}" cy="${C}" r="${R+6}" fill="#f3d9a6" stroke="#b07d2a" stroke-width="2"/>`;
  parts.forEach(([n,v,col])=>{const f=Math.max(0,v||0)/tot,b=a+f*2*Math.PI,lg=f>.5?1:0,P=(an,rr)=>[(C+rr*Math.cos(an)).toFixed(1),(C+rr*Math.sin(an)).toFixed(1)];const [x1,y1]=P(a+.02,R),[x2,y2]=P(b-.02,R),[x3,y3]=P(b-.02,r),[x4,y4]=P(a+.02,r);
   s+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${lg} 0 ${x4} ${y4}Z" fill="${col}"><title>${esc(n+': '+fmt(v)+' · '+Math.round(f*100)+'%')}</title></path>`;
   for(let k=0;k<Math.max(1,Math.round(f*16));k++){const am=a+(k+.5)*(b-a)/Math.max(1,Math.round(f*16));const [ax,ay]=P(am,R-6),[bx,by]=P(am,r+6);s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`}a=b});
  return s+`<circle cx="${C}" cy="${C}" r="${r-4}" fill="#fff" stroke="#b07d2a" stroke-width="2"/>${[...Array(12)].map((_,i)=>`<rect x="${C-2.5}" y="${C-r+6}" width="5" height="8" rx="1" fill="url(#mSteel)" transform="rotate(${i*30} ${C} ${C})"/>`).join('')}<circle cx="${C}" cy="${C}" r="14" fill="url(#mSteel)"/></svg>`}
-function pBeam(v,mx,col){const f=Math.min((v||0)/mx,1),L=30+190*f;
+function pBeam(v,mx,col){return pBeamX(v,mx,col);const f=Math.min((v||0)/mx,1),L=30+190*f;
  return `<svg width="100%" height="44" viewBox="0 0 280 44" preserveAspectRatio="xMinYMid meet"><defs><linearGradient id="bm${col.replace('#','')}" x1="0" x2="1"><stop offset="0" stop-color="${col}" stop-opacity=".85"/><stop offset="1" stop-color="${col}" stop-opacity=".05"/></linearGradient></defs><rect x="2" y="6" width="34" height="32" rx="9" fill="url(#mSteel)"/><circle cx="24" cy="22" r="11" fill="#fff8d6" stroke="#3d474d" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="#f0c419"/><path d="M34 14L${34+L} 4V40L34 30z" fill="url(#bm${col.replace('#','')})"/></svg>`}
-function partGrid(title,rows,draw,legend){return `<div class="panel pinfo"><h3>${esc(title)}</h3><div class="pirow">${rows.map(r=>`<div class="pic2" title="${esc(r.l+': '+(r.tip||''))}">${draw(r)}<b>${esc(r.l)}</b><span class="${r.cls||''}">${esc(r.val)}</span>${r.sub?`<small>${esc(r.sub)}</small>`:''}${r.tg!=null?`<small class="tg">Target ${esc(r.tg)}</small>`:''}</div>`).join('')}</div>${legend?`<p class="pileg">${legend}</p>`:''}</div>`}
+function partGrid(title,rows,draw,legend){return partGridX(title,rows,draw,legend);return `<div class="panel pinfo"><h3>${esc(title)}</h3><div class="pirow">${rows.map(r=>`<div class="pic2" title="${esc(r.l+': '+(r.tip||''))}">${draw(r)}<b>${esc(r.l)}</b><span class="${r.cls||''}">${esc(r.val)}</span>${r.sub?`<small>${esc(r.sub)}</small>`:''}${r.tg!=null?`<small class="tg">Target ${esc(r.tg)}</small>`:''}</div>`).join('')}</div>${legend?`<p class="pileg">${legend}</p>`:''}</div>`}
 
 /* ===== more data-driven parts ===== */
 function pTank(f,col){f=Math.min(Math.max(f||0,0),1);const h=96*f;return `<svg width="64" height="130" viewBox="0 0 64 130"><rect x="22" y="2" width="20" height="10" rx="3" fill="url(#mDark)"/><rect x="6" y="12" width="52" height="112" rx="14" fill="#eaf4f8" stroke="#9aa7ae" stroke-width="2"/><rect x="10" y="${120-h}" width="44" height="${h}" rx="10" fill="${col}" opacity=".85"/><path d="M10 ${120-h+6}q11-6 22 0t22 0" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>${[.25,.5,.75].map(t=>`<line x1="48" y1="${120-96*t}" x2="56" y2="${120-96*t}" stroke="#6b7880" stroke-width="1.5"/>`).join('')}</svg>`}
@@ -1692,7 +1808,7 @@ VIEWS.overview=()=>{
    const TMx=trendMonths(P).map(m=>({m,a:agg(R,[m]),t:tgt(R,1)}));const mxS=Math.max(1,...TMx.map(x=>Math.max(x.a.overall||0,x.t.overall||0)));
    const jc=[['Cash',A.jcCash,'#2f80ed'],['Yutong warranty',A.jcW,'#8e5cf7'],['Other',Math.max(0,A.veh-A.jcCash-A.jcW),'#9aa7ae']],mxJ=Math.max(1,...jc.map(j=>j[1]));
    return `<div class="grid g3">${partGrid('Cash labour vs target',mk('cash',fmtRs),r=>pAirSpring(r.p))}${partGrid('Warranty vs target',mk('warranty',fmtRs),r=>pRadiator(r.p))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN),r=>pBattery(r.p))}</div>
-   <div class="grid g3"><div class="panel pinfo" style="grid-column:span 2"><h3>Monthly income vs target</h3><div class="pirow">${TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return `<div class="pic2" title="${esc(mShort(x.m))}">${pShock(x.a.overall,mxS,x.t.overall)}<b>${esc(mShort(x.m))}</b><span class="${stCls(p)}">${pct(p)}</span><small>${esc(fmtRs(x.a.overall))}</small><small class="tg">Target ${x.t.overall==null?'–':esc(fmtRs(x.t.overall))}</small></div>`}).join('')}</div></div>
+   <div class="grid g3"><div class="panel pinfo" style="grid-column:span 2"><h3>Monthly income vs target</h3>${xBarsX(TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return {l:mShort(x.m),p,cls:stCls(p),val:pct(p),sub:fmtRs(x.a.overall),tg:x.t.overall==null?'–':fmtRs(x.t.overall)}}))}</div>
    <div class="panel pinfo"><h3>Income share by region</h3><div class="clw">${pClutch(RR.map(({r,a},i)=>[r,a.overall,K(RC[i%RC.length])]),fmtRs)}<div class="cll">${RR.map(({r,a,t},i)=>`<span><i style="background:${K(RC[i%RC.length])}"></i>${esc(r)}<b>${esc(fmtRs(a.overall))}<small class="tg"> / ${t.overall==null?'–':esc(fmtRs(t.overall))}</small></b></span>`).join('')}</div></div></div></div>
    <div class="panel pinfo"><h3>Job cards by type</h3>${jc.map(([n,v,c])=>`<div class="beam"><span>${esc(n)}</span>${pBeam(v,mxJ,c)}<b>${fmtN(v)}</b></div>`).join('')}<div class="beam tgrow"><span>Total</span><span></span><b>${fmtN(A.veh)}<small class="tg"> / Target ${fmtN(T.veh)}</small></b></div></div>`})()}
   <div class="grid wshop">
@@ -1981,7 +2097,7 @@ VIEWS.settlements=()=>{
   return `<div class="tiles">${['Yutong','Weichai'].map(m=>{const a=tot(m);return `<div class="tile"><span class="l">${m} received · ${fyLabel(nowM())}</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(a,'usd'))}</div><div class="t">${fmtRs(sum(a,'pkr'))} · ${a.length} settlements</div></div></div>`}).join('')}
    <div class="tile"><span class="l">Total received</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(S,'usd'))}</div><div class="t">${fmtRs(sum(S,'pkr'))}</div></div></div></div>
   <div class="grid g2">${clutchPanel('Received by manufacturer',[['Yutong',sum(tot('Yutong'),'usd'),'#2f80ed'],['Weichai',sum(tot('Weichai'),'usd'),'#ef4b4b']],fmtUSD)}
-  ${(()=>{const ms=[...new Set(S.map(x=>x.month))].sort();const vals=ms.map(m=>({m,v:sum(S.filter(x=>x.month===m),'usd')}));const mx=Math.max(1,...vals.map(x=>x.v));return `<div class="panel pinfo"><h3>Received by month</h3><div class="pirow">${vals.map(x=>`<div class="pic2">${pShock(x.v,mx,null)}<b>${esc(mShort(x.m))}</b><span>${esc(fmtUSD(x.v))}</span></div>`).join('')}</div></div>`})()}</div>
+  ${(()=>{const ms=[...new Set(S.map(x=>x.month))].sort();const vals=ms.map(m=>({m,v:sum(S.filter(x=>x.month===m),'usd')}));const mx=Math.max(1,...vals.map(x=>x.v));return `<div class="panel pinfo"><h3>Received by month</h3>${xBarsX(vals.map(x=>({l:mShort(x.m),f:mx?x.v/mx:0,col:'#1f4e79',val:fmtUSD(x.v)})))}</div>`})()}</div>
   ${canEdit?`<form class="panel" id="stF" novalidate><h3>Add a settlement</h3><div class="form">
    <label>Manufacturer<select id="s_make"><option>Yutong</option><option>Weichai</option></select></label>
    <label>Month<input type="month" id="s_month" value="${nowM()}" min="${START}"></label>
@@ -2043,7 +2159,7 @@ AFTER.export=()=>document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=
 
 /* ---------- db helpers ---------- */
 async function audit(action,target,detail){if(!db)return;try{await db.collection('audit').add({at:new Date().toISOString(),by:ME.id,action,target,detail:detail||''})}catch(e){console.warn(e)}}
-const needDb=()=>db?'':`<div class="empty"><b>View-only copy.</b>Entry and approvals are in the live app.</div>`;
+const needDb=()=>db?'':`<div class="empty"><b>Data entry is not available in this view.</b>Open the app signed in to claude.ai with Contributor or Editor access.</div>`;
 const myRegionLocked=()=>!ME.admin&&ME.region;
 
 /* MRM entry: same layout as the regional MRM sheet */
@@ -2269,6 +2385,43 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error('data.json '+r.status);retu
   d.mrm=d.mrm.filter(x=>x.month>=START);D=d;for(const x of D.mrm)BASE[x.region+'|'+x.month]=x;buildCfg();route();
   if(window.claude?.use)connect().catch(e=>console.warn(e));
 }).catch(e=>{$('#view').innerHTML=`<div class="empty"><b>The data did not load.</b>${esc(e.message)}. Reload the page to try again.</div>`});
+
+/* ===== Executive restyle: flat, professional renderers (override earlier definitions) ===== */
+function dialGX(o){
+  const S=o.size||220,cx=S/2,cy=S/2,r=S/2-14,w=S>180?12:9;
+  const ang=v=>o.a0+(Math.min(Math.max(v,o.min),o.max)-o.min)/(o.max-o.min)*(o.a1-o.a0);
+  const P=(a,rr)=>{const t=(a-90)*Math.PI/180;return [cx+rr*Math.cos(t),cy+rr*Math.sin(t)]};
+  const arc=(v1,v2,rr,col,sw,cap='butt')=>{const a1=ang(v1),a2=ang(v2);if(a2-a1<.1)return '';const [x1,y1]=P(a1,rr),[x2,y2]=P(a2,rr);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${rr} ${rr} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="${sw}" fill="none" stroke-linecap="${cap}"/>`};
+  const zc=c=>c==='#ff3b30'?'#e8b4ae':c==='#ffb020'?'#efd9a6':c==='#2fd17a'?'#b4d8c2':c;
+  const Hh=(o.a1-o.a0)<=150?Math.round(cy+22):S;let s=`<svg class="dialg flat" width="${S}" height="${Hh}" viewBox="0 0 ${S} ${Hh}" role="img" aria-label="${esc(o.title+': '+(o.read||''))}">`;
+  s+=arc(o.min,o.max,r,'#e7eaef',w);
+  (o.zones||[]).forEach(z=>s+=arc(z[0],z[1],r+w/2+3,zc(z[2]),3));
+  if(o.v!=null){const col=(o.zones||[]).find(z=>o.v>=z[0]&&o.v<=z[1]);s+=arc(o.min,Math.max(o.min,Math.min(o.v,o.max)),r,col?({'#ff3b30':'#c0392b','#ffb020':'#d49a1f','#2fd17a':'#2e8b57'}[col[2]]||'#1f4e79'):'#1f4e79',w)}
+  (o.majors||[]).forEach(([v,l])=>{const a=ang(v),[x1,y1]=P(a,r-w/2-2),[x2,y2]=P(a,r-w/2-7),[tx,ty]=P(a,r-w/2-(S>180?19:15));s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#9aa5b1" stroke-width="1.2"/>`;if(l!==''&&S>180)s+=`<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" style="font:500 11px Inter,system-ui,sans-serif;fill:#8a96a3">${esc(l)}</text>`});
+  if(o.lo){const [x,y]=P(o.a0,r);s+=`<text x="${x.toFixed(1)}" y="${(y+16).toFixed(1)}" text-anchor="middle" style="font:500 10px Inter,sans-serif;fill:#8a96a3">${o.lo}</text>`}
+  if(o.hi){const [x,y]=P(o.a1,r);s+=`<text x="${x.toFixed(1)}" y="${(y+16).toFixed(1)}" text-anchor="middle" style="font:500 10px Inter,sans-serif;fill:#8a96a3">${o.hi}</text>`}
+  if(o.v!=null){const a=ang(o.v),L=r-w/2-4;s+=`<g class="cneedle" style="--na:${(o.a0-a)}deg;transform-origin:${cx}px ${cy}px"><g transform="rotate(${a} ${cx} ${cy})"><polygon points="${cx-2},${cy} ${cx-.6},${cy-L} ${cx+.6},${cy-L} ${cx+2},${cy}" fill="#22313f"/></g></g>`}
+  return s+`<circle cx="${cx}" cy="${cy}" r="${S*.035}" fill="#22313f"/><title>${esc(o.title+': '+(o.read||'–')+(o.sub?' · '+o.sub:''))}</title></svg>`;
+}
+function xBarsX(rows){
+  return `<div class="xbars">${rows.map(r=>{const hasP=r.p!==undefined&&r.p!==null&&(r.tg!=null||r.f==null&&r.sh==null&&r.u==null);
+    const f=hasP?Math.min(Math.max(r.p,0),1.5)/1.5:Math.min(Math.max(r.f??r.sh??r.u??0,0),1);
+    const col=hasP?stc(r.p):(r.col||'#1f4e79');
+    return `<div class="xb" title="${esc(r.l+(r.tip?': '+r.tip:''))}"><span class="xl">${esc(r.l)}</span><div class="xt"><i style="width:${(f*100).toFixed(1)}%;background:${col}"></i>${hasP?'<em style="left:66.67%"></em>':''}</div><span class="xv"><b class="${r.cls||''}">${esc(r.val)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}${r.tg!=null?`<small class="tg">Target ${esc(r.tg)}</small>`:''}</span></div>`}).join('')}</div>`;
+}
+function partGridX(title,rows,draw,legend){return `<div class="panel pinfo xflat"><h3>${esc(title)}</h3>${xBarsX(rows)}</div>`}
+function pistonsX(rows){return xBarsX(rows.map(r=>({...r,val:r.val??pct(r.p),tg:r.tg??(r.col?null:undefined)})))}
+function fleetX(rows){return `<div class="xbars">${rows.map(r=>{const mx=Math.max(1,...rows.map(q=>Math.max(q.v,q.t||0)))*1.05,f=r.v/mx,tf=r.t?r.t/mx:null,p=r.t?r.v/r.t:null;return `<div class="xb"><span class="xl">${esc(r.l)}</span><div class="xt"><i style="width:${(f*100).toFixed(1)}%;background:${stc(p)}"></i>${tf!=null?`<em style="left:${(tf*100).toFixed(1)}%"></em>`:''}</div><span class="xv"><b>${fmtN(r.v)}</b><small class="tg">Target ${r.t==null?'–':fmtN(r.t)}</small></span></div>`}).join('')}</div>`}
+function pBeamX(v,mx,col){const f=Math.min((v||0)/mx,1);return `<div class="xt sm"><i style="width:${(f*100).toFixed(1)}%;background:${col||'#1f4e79'}"></i></div>`}
+function ringSvg(parts,size){const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]||0),0)||1,r=size/2-12,c=2*Math.PI*r;let off=0,s=`<svg class="xring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#eef0f3" stroke-width="16"/>`;
+  parts.forEach(p=>{const L=Math.max(0,p[1]||0)/tot*c;if(L>0)s+=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p[2]}" stroke-width="16" stroke-dasharray="${Math.max(L-2,0.1).toFixed(2)} ${(c-Math.max(L-2,0.1)).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"><title>${esc(p[0])}</title></circle>`;off+=L});return s}
+function pClutchX(parts,fmt){return ringSvg(parts,190)+'</svg>'}
+function gearFillX(p,label,val,col,tg){const S=120,r=46,c=2*Math.PI*r,f=Math.min(Math.max(p||0,0),1);return `<div class="xgf"><svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#eef0f3" stroke-width="10"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${stc(p)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" style="font:700 20px Inter,system-ui,sans-serif;fill:#1d2733">${esc(pct(p))}</text></svg><b>${esc(label)}</b><span>${esc(val)}</span>${tg!=null?`<small class="tg">Target ${esc(tg)}</small>`:''}</div>`}
+function differentialX(a,b,la,lb,ca,cb,f){const t=(a||0)+(b||0)||1,fa=(a||0)/t;f=f||fmtRs;return `<div class="xdiff"><div class="xdl"><span><i style="background:#1f4e79"></i>${esc(la)}</span><b>${esc(f(a||0))}</b><small>${Math.round(fa*100)}%</small></div><div class="xt big"><i style="width:${(fa*100).toFixed(1)}%;background:#1f4e79"></i><i style="width:${((1-fa)*100).toFixed(1)}%;background:#8fb0cf"></i></div><div class="xdl r"><span><i style="background:#8fb0cf"></i>${esc(lb)}</span><b>${esc(f(b||0))}</b><small>${Math.round((1-fa)*100)}%</small></div></div>`}
+
+function donutX(parts,size=150){return ringSvg(parts,size)+"</svg>"}
+
+
 }
 </script>
 </body>
