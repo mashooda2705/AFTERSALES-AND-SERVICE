@@ -1332,8 +1332,8 @@ function cols(w,{labels,series,stack=false,target=null,fmt=fmtRs,h=260,valTop=fa
   let s=`<svg width="${w}" height="${h}" role="img">`;
   for(let k=0;k<=4;k++){const v=mx*k/4;s+=`<line x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${esc(short(fmt)(v))}</text>`}
   labels.forEach((lb,i)=>{const x0=L+gw*i+gw/2;let acc=0;
-    series.forEach((se,j)=>{const v=Math.max(0,se.values[i]||0);if(stack){const top=y(acc+v);s+=`<rect x="${x0-bw/2}" y="${top}" width="${bw}" height="${Math.max(0,y(acc)-top)}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" stroke="#fff" stroke-width="1.5" rx="${j===series.length-1?4:0}"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`;acc+=v}
-      else{const x=x0-(bw*series.length)/2+bw*j;s+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${Math.max(0,T+ch-y(v))}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" rx="4"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`}});
+    series.forEach((se,j)=>{const v=Math.max(0,se.values[i]||0);if(stack){const top=y(acc+v);s+=`<rect x="${x0-bw/2}" y="${top}" width="${bw}" height="${Math.max(0,y(acc)-top)}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" stroke="#fff" stroke-width="1.5" rx="${j===series.length-1?4:0}"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`;const hh=y(acc)-top;if(v>0&&hh>=13&&bw>=26)s+=`<text class="lbl sv" x="${x0}" y="${top+hh/2+4}" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2px">${esc(short(fmt)(v))}</text>`;acc+=v}
+      else{const x=x0-(bw*series.length)/2+bw*j;s+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${Math.max(0,T+ch-y(v))}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" rx="4"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`;if(!valTop&&v>0)s+=`<text class="lbl" x="${x+(bw-2)/2}" y="${y(v)-4}" text-anchor="middle" style="font-size:${bw>=22?10:8}px">${esc(short(fmt)(v))}</text>`}});
     if(valTop&&n<=14&&tot[i]>0)s+=`<text class="lbl" x="${x0}" y="${y(tot[i])-6}" text-anchor="middle">${esc(short(fmt)(tot[i]))}</text>`;
     if(target&&target[i]!=null)s+=`<line x1="${x0-gw*.42}" x2="${x0+gw*.42}" y1="${y(target[i])}" y2="${y(target[i])}" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 3"><title>${esc('Target: '+fmt(target[i]))}</title></line>`;
     if(n<=14||i%Math.ceil(n/12)===0)s+=`<text x="${x0}" y="${h-8}" text-anchor="middle">${esc(lb)}</text>`});
@@ -1351,7 +1351,7 @@ function lines(w,{labels,series,fmt=pct,h=260,ref=null}){
   labels.forEach((lb,i)=>{s+=`<text x="${x(i)}" y="${h-8}" text-anchor="middle">${esc(lb)}</text>`});
   const ends=[];
   series.forEach(se=>{let d='';se.values.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+x(i)+' '+y(v)});s+=`<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${se.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-    se.values.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#fff" stroke="${se.color}" stroke-width="2.5"><title>${esc(se.name+' '+labels[i]+': '+fmt(v))}</title></circle>`});
+    se.values.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#fff" stroke="${se.color}" stroke-width="2.5"><title>${esc(se.name+' '+labels[i]+': '+fmt(v))}</title></circle>`+(series.length<=3?`<text class="lbl" x="${x(i)}" y="${y(v)-9}" text-anchor="middle" style="font-size:10px">${esc(fmt(v))}</text>`:'')});
     let li=se.values.length-1;while(li>=0&&se.values[li]==null)li--;if(li>=0)ends.push({y:y(se.values[li]),x:x(li),t:se.name,c:se.color})});
   ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
   ends.forEach(e=>{s+=`<text x="${e.x+9}" y="${e.y+4}" style="fill:${e.c};font-weight:700">${esc(e.t)}</text>`});
