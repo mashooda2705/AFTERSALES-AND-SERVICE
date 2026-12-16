@@ -1142,6 +1142,7 @@ body[data-pg=overview] .rp small{display:none}
 .mhtop .u b{color:#1f9d55}.mhtop .n b{color:#6b7280}
 .mhh{margin:14px 0 6px;font-size:13px;font-weight:700}
 @media(max-width:520px){.mhtop{grid-template-columns:1fr}}
+.techs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.techs span{background:#f4f6f8;border-radius:12px;padding:6px 12px;font-size:13px;display:flex;gap:6px;align-items:baseline}.techs b{font-size:16px;font-weight:800}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1895,7 +1896,7 @@ AFTER.vehicles=()=>{
 VIEWS.productivity=()=>{
   const P=period(),R=selRegs(),A=agg(R,P.months,P.annual),Rt=CFG.rates;$('#sub').textContent=P.label+' · '+(F.region==='all'?'all regions':F.region);
   return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-   <div class="gaugebox"><span class="note" style="font-weight:700">${esc(P.short)} · productivity</span>${ring(A.prod,170,null,CFG.prodTarget?null:'#4aa3b8')}<div class="row"><div><small>Target</small><strong>${CFG.prodTarget?pct(CFG.prodTarget):'Not set'}</strong></div><div><small>Technicians</small><strong>${R.reduce((s,r)=>s+num(rcfg(r).techs),0)}</strong></div></div></div>
+   <div class="gaugebox"><span class="note" style="font-weight:700">${esc(P.short)} · productivity</span>${ring(A.prod,170,null,CFG.prodTarget?null:'#4aa3b8')}<div class="row"><div><small>Target</small><strong>${CFG.prodTarget?pct(CFG.prodTarget):'Not set'}</strong></div><div><small>Technicians</small><strong>${R.reduce((s,r)=>s+num(rcfg(r).techs),0)}</strong></div></div>${R.length>1?`<div class="techs">${R.map(r=>`<span><b>${num(rcfg(r).techs)}</b>${esc(r)}</span>`).join('')}</div>`:''}</div>
    <div class="panel"><h3>Man-hours</h3>
     <div class="mhtop"><div><small>Available</small><b>${fmtN(A.avail)} hrs</b><span>${esc(hoursText(A,P))}</span></div><div class="u"><small>Used</small><b>${fmtN(A.cons)} hrs</b><span>Warranty + cash + allowance</span></div><div class="n"><small>Unused</small><b>${fmtN(A.unused)} hrs</b><span>${A.avail?pct(A.unused/A.avail):'–'} of available</span></div></div>
     <h4 class="mhh">Where used hours went</h4>
