@@ -1148,6 +1148,7 @@ body[data-pg=overview] .rp small{display:none}
 .tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:1000px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:520px){.tiles.t4{grid-template-columns:1fr!important}}
 @media(min-width:1001px){.tiles.t4.t3x{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .rg5.cl3 .xv{display:flex!important;justify-content:flex-end}
+table.heat td.l,table.heat th.l{min-width:260px}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1445,15 +1446,15 @@ const stBadge=s=>`<span class="badge ${s==='Rejected'?'red':s==='Approved'?'ok':
 /* ---------- navigation ---------- */
 const PAGES=[
  ['Analytics',[['overview','Executive dashboard'],['regions','Region-wise performance'],['productivity','Productivity']]],
- ['Yutong warranty',[['warranty','Yutong analytics'],['yutong-claims','Yutong claims data']]],
- ['Weichai warranty',[['weichai','Weichai analytics'],['weichai-claims','Weichai claims data']]],
+ ['Yutong warranty',[['warranty','Yutong analytics'],['yutong-analysis','Yutong claims analysis'],['yutong-claims','Yutong claims data']]],
+ ['Weichai warranty',[['weichai','Weichai analytics'],['weichai-analysis','Weichai claims analysis'],['weichai-claims','Weichai claims data']]],
  ['Settlements',[['settlements','Settlements']]],
  ['Data entry',[['mrm-entry','MRM data entry'],['claims-entry','Warranty claims entry'],['approvals','Head office approvals']]],
  ['Admin',[['export','Export data'],['settings','Settings and targets']]]];
 const PT=Object.fromEntries(PAGES.flatMap(g=>g[1]));
 const IC={gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.5"/>',pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',layers:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 17v3M16 17v3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',fileplus:'<path d="M14 3H6v18h12V7l-4-4z"/><path d="M12 11v6M9 14h6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',coins:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.gauge}</svg>`;
-const NAVIC={overview:'gauge',regions:'pin',categories:'layers',vehicles:'bus',productivity:'clock',warranty:'shield',weichai:'gear','yutong-claims':'grid','weichai-claims':'grid',settlements:'receipt','mrm-entry':'grid','claims-entry':'fileplus',approvals:'check',export:'dl',settings:'gear'};
+const NAVIC={overview:'gauge',regions:'pin',categories:'layers',vehicles:'bus',productivity:'clock',warranty:'shield',weichai:'gear','yutong-claims':'grid','weichai-claims':'grid','yutong-analysis':'wrench','weichai-analysis':'wrench',settlements:'receipt','mrm-entry':'grid','claims-entry':'fileplus',approvals:'check',export:'dl',settings:'gear'};
 function renderNav(){
   const pend=Object.keys(INBOX).filter(id=>stOf(id,INBOX[id].status)==='Submitted').length;
   $('#nav').innerHTML=PAGES.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,t])=>`<a href="#${k}" ${k===page?'aria-current="page"':''}>${icon(NAVIC[k])}${t}${k==='approvals'&&pend&&ME.admin?`<span class="n">${pend}</span>`:''}</a>`).join('')).join('');
@@ -1924,8 +1925,8 @@ function wFiltered(){
 }
 const ftKey=f=>(f||'Not recorded').trim().toLowerCase().replace(/\s+/g,' ');
 VIEWS.warranty=()=>{
-  W.make=page==='weichai'?'Weichai':'Yutong';if(W.make==='Weichai')W.ytype='all';const YU=W.make==='Yutong';
-  $('#sub').textContent=fyLabel(nowM())+' · '+(YU?'Yutong · CMI and Repair':'Weichai');
+  W.make=page.startsWith('weichai')?'Weichai':'Yutong';const AN=page.endsWith('-analysis');if(W.make==='Weichai')W.ytype='all';const YU=W.make==='Yutong';
+  $('#sub').textContent=fyLabel(nowM())+' · '+(YU?'Yutong · CMI and Repair':'Weichai')+(AN?' · claims analysis':'');
   const cl=wFiltered(),sum=k=>cl.reduce((s,c)=>s+(c[k]||0),0),tot=sum('total');
   const fy0=fyStartOf(nowM()),months=range(fy0,nowM());
   const regs=REG();
@@ -1940,7 +1941,7 @@ VIEWS.warranty=()=>{
    ${YU?`<div class="frow"><span class="lb" style="width:110px">Claim type</span>${fb('ytype','all','CMI and Repair')}${fb('ytype','CMI','CMI')}${fb('ytype','Repair','Repair')}</div>`:''}
    
    <div class="frow"><span class="lb" style="width:110px">Filters</span><select id="wMon" aria-label="Month"><option value="all">All months</option>${months.map(m=>`<option value="${m}" ${W.month===m?'selected':''}>${mLabel(m)}</option>`).join('')}</select><select id="wReg" aria-label="Region"><option value="all">All regions</option>${regs.map(r=>`<option ${W.region===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
-    <select id="wSt" aria-label="Claim status"><option value="all">All statuses</option>${['Not recorded','Submitted','Pending','Preserved','Approved','Rejected'].map(s=>`<option ${W.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn" id="wReset">Reset</button></div></div>
+    <select id="wSt" aria-label="Claim status"><option value="all">All statuses</option>${['Not recorded','Submitted','Pending','Preserved','Approved','Rejected'].map(s=>`<option ${W.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn" id="wReset">Reset</button></div></div>${AN?claimsAnalysis(cl,YU?'fault':'part'):''}${AN?'<!--AN-->':''}
   <div class="tiles ${W.region==='all'?'t4':'t4 t3x'}">
    ${kpiS('Claims',YU?'shield':'gear','#173f50',fmtN(cl.length),YU?`${fmtN(cl.filter(c=>c.type==='CMI').length)} CMI · ${fmtN(cl.filter(c=>c.type==='Repair').length)} Repair`:`${fmtN(cl.filter(c=>c.status==='Approved').length)} approved · ${fmtN(cl.filter(c=>c.status==='Preserved').length)} preserved`)}
    ${kpiS('Claimed value','coins','#178fb6',pk(tot),'',`<div class="br"><div><span>Labour (incl. travel and other)</span><b>${both(sum('labour'))}</b></div><div><span>Parts</span><b>${both(sum('parts'))}</b></div></div>`)}
@@ -1952,7 +1953,7 @@ VIEWS.warranty=()=>{
    ${YU?`<div class="panel">${donutBlock('CMI against Repair',[['CMI',cl.filter(c=>c.type==='CMI').reduce((s,c)=>s+c.total,0),'var(--te)'],['Repair',cl.filter(c=>c.type==='Repair').reduce((s,c)=>s+c.total,0),'var(--sl)']],both)}<p class="note" style="margin-top:8px">Average claim: CMI ${both(avg('CMI'))}, Repair ${both(avg('Repair'))}</p></div>`:`<div class="panel"><h3>Average claim</h3><div class="v" style="font:800 30px 'Barlow Semi Condensed',sans-serif">${pk(avg('Weichai'))}</div></div>`}</div>
   ${W.month==='all'?`<div class="panel"><h3>Claimed against received, by month</h3><div id="wc2"></div>${legend([['Claimed','var(--gr)'],['Received','var(--sl)']])}</div>`:''}
   ${YU?'':(()=>{const F=[['No claim number',c=>!c.claimNo||c.claimNo.startsWith('(')],['No status',c=>c.status==='Not recorded'],['Preserved, amounts not entered yet',c=>c.status==='Preserved'&&!c.total],['Receiving date missing',c=>!c.recv]].map(([t,f])=>[t,cl.filter(f)]).filter(x=>x[1].length);return F.length?`<div class="panel"><h3>Data to check</h3><div class="alert">${F.map(([t,a])=>`<div><b>${esc(t)} · ${a.length}</b>${esc(a.slice(0,4).map(c=>(c.customer||c.claimNo)+' ('+(c.region||'–')+')').join(', '))}${a.length>4?' …':''}</div>`).join('')}</div></div>`:''})()}
-  ${claimsAnalysis(cl,YU?'fault':'part')}
+  
   <div class="panel actions" style="justify-content:space-between"><div><h3 style="margin:0">All ${esc(W.make)} claims, row by row</h3><p class="note" style="margin:4px 0 0">${fmtN(cl.length)} claims for these filters, in a spreadsheet view with export.</p></div><a class="btn pri" href="#${YU?'yutong-claims':'weichai-claims'}" style="text-decoration:none;display:inline-flex;align-items:center">Open ${esc(W.make)} claims data</a></div>`;
 };
 function claimsAnalysis(cl,fk='fault'){
@@ -1964,7 +1965,7 @@ function claimsAnalysis(cl,fk='fault'){
   const V={};cl.forEach(c=>{if(!c.vin)return;(V[c.vin]=V[c.vin]||[]).push(c)});
   const rv=Object.entries(V).filter(([,a])=>a.length>1).sort((a,b)=>b[1].length-a[1].length).slice(0,10);
   const sh=s=>s.length>34?s.slice(0,32)+'…':s;
-  return `<div class="panel"><h2>Claims analysis</h2><div class="grid g2">
+  return `<div class="panel"><h2>Claims analysis</h2><div class="grid" style="grid-template-columns:1fr">
    <div><h3>${fk==='part'?'Most claimed parts':'Most repeated faults'}</h3>${hbars(top.map(f=>({l:sh(f.f),v:f.n,txt:f.n+' · '+both(f.v)})),{fmt:fmtN})}</div>
    ${W.month!=='all'?'':`<div><h3>Repeat faults by month</h3><div class="scroll"><table class="heat"><thead><tr><th class="l">Fault</th>${ms.map(m=>`<th>${mShort(m)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${top.map(f=>`<tr><td class="l">${esc(sh(f.f))}</td>${ms.map(m=>{const n=f.m[m]||0;return `<td style="background:${n?`rgba(242,194,0,${.2+.8*n/mx})`:'transparent'}">${n||''}</td>`}).join('')}<td><b>${f.n}</b></td></tr>`).join('')}</tbody></table></div></div>`}</div>
    <h3 style="margin-top:18px">Vehicles with repeat claims</h3>${rv.length?`<div class="scroll"><table class="stack"><thead><tr><th>VIN</th><th>Claims</th><th class="l">Faults</th><th>Value</th></tr></thead><tbody>${rv.map(([v,a])=>`<tr><td>${esc(v)}</td><td>${a.length}</td><td class="l">${esc([...new Set(a.map(c=>c.type==='CMI'?'CMI service':(c.fault||'–')))].join('; '))}</td><td>${both(a.reduce((s,c)=>s+c.total,0))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No vehicle has more than one claim for these filters.</div>'}</div>`;
@@ -1984,6 +1985,7 @@ AFTER.warranty=()=>{
 };
 
 VIEWS.weichai=()=>VIEWS.warranty();AFTER.weichai=()=>AFTER.warranty();
+for(const k of ['yutong-analysis','weichai-analysis']){VIEWS[k]=()=>VIEWS.warranty().split('<!--AN-->')[0];AFTER[k]=()=>AFTER.warranty()}
 for(const k of ['yutong-claims','weichai-claims']){VIEWS[k]=()=>VIEWS['claims-log']();AFTER[k]=()=>AFTER['claims-log']()}
 /* Claims log: spreadsheet view of every claim, for the people who enter them */
 const LG={sec:'CMI',month:'all',region:'all',q:'',mine:false};
