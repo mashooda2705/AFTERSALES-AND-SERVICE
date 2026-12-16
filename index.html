@@ -1079,6 +1079,35 @@ body.th-clay .maphero::before,body.th-clay .maphero::after,body.th-clay .gaugebo
 #pp .pic2 svg{transform:none;max-width:100%;height:auto;max-height:110px}
 #pp .kart{display:none!important}
 #pp .panel>h3{margin-bottom:12px!important}
+
+/* basic charts */
+.xbars{display:grid;gap:14px;padding:4px 2px}
+.xb{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"l v" "t t";row-gap:6px;column-gap:12px;align-items:center}
+.xb .xl{grid-area:l;font:600 13px Inter,system-ui,sans-serif;color:#1f2937;white-space:nowrap}
+.xb .xv{grid-area:v;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:flex-end;text-align:right}
+.xb .xt{grid-area:t}
+.xt{position:relative;height:12px;background:rgba(17,24,39,.07);border-radius:999px;display:flex}
+.xt.sm{height:10px;flex:1} .xt.big{height:18px;overflow:hidden}
+.xt i{display:block;height:100%;border-radius:999px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.xt.big i{border-radius:0}
+.xt em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1f2937;border-radius:1px}
+.xv b{font:800 14px Inter,system-ui,sans-serif;color:#111827}
+.xv small{font:500 12px Inter,system-ui,sans-serif;color:#6b7280}
+.xv small.tg{color:#374151;font-weight:600}
+.xgf{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.xgf b{font:600 13px Inter,sans-serif;color:#1f2937} .xgf span{font:800 14px Inter,sans-serif;color:#111827} .xgf small{font:500 12px Inter,sans-serif;color:#6b7280}
+.xdiff{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:8px 0}
+.xdl{display:flex;flex-direction:column;gap:2px;min-width:110px} .xdl.r{text-align:right;align-items:flex-end}
+.xdl span{font:500 13px Inter,sans-serif;color:#4b5563;display:flex;gap:6px;align-items:center} .xdl span i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.xdl b{font:800 16px Inter,sans-serif;color:#111827} .xdl small{font:600 12px Inter,sans-serif;color:#6b7280}
+.fleet2{display:none!important}
+#pp .panel:has(>.injs){display:none!important}
+#pp .beam{display:grid!important;grid-template-columns:minmax(110px,auto) minmax(0,1fr) auto;gap:14px;align-items:center;margin:6px 0}
+#pp .beam>span{font:600 13px Inter,sans-serif;color:#1f2937} #pp .beam b{font:800 14px Inter,sans-serif;color:#111827}
+.clw{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.cll span{display:flex;gap:8px;align-items:center;font:500 13px Inter,sans-serif;color:#374151;margin:4px 0} .cll span b{margin-left:auto;padding-left:16px;color:#111827}
+.cll span i{width:10px;height:10px;border-radius:3px;display:inline-block}
+@media(max-width:700px){.xdiff{grid-template-columns:1fr}.xb .xv{justify-content:flex-start}}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1350,7 +1379,7 @@ function ring(p,size=76,label,fix){
   const C=size/2,holes=size>=70?[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return `<circle cx="${(C+(r-11)*Math.cos(a)).toFixed(1)}" cy="${(C+(r-11)*Math.sin(a)).toFixed(1)}" r="${(size/60).toFixed(1)}" fill="#b8c3cb"/>`}).join(''):'';
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label||pct(p))}"><circle cx="${C}" cy="${C}" r="${r+4}" fill="#e3e9ed" stroke="#c4ced5" stroke-width="1.5"/>${holes}<circle cx="${C}" cy="${C}" r="${Math.max(4,r-17)}" fill="#fff" stroke="#c4ced5" stroke-width="1.5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-dasharray="${c*f} ${c}" stroke-linecap="round" transform="rotate(-90 ${size/2} ${size/2})" class="arc" style="--c:${c}"/>${p!=null&&p>1?`<circle cx="${size/2}" cy="${size/2}" r="${r-8}" fill="none" stroke="var(--y)" stroke-width="3" stroke-dasharray="${2*Math.PI*(r-8)*Math.min(p-1,1)} 999" transform="rotate(-90 ${size/2} ${size/2})"/>`:''}<text x="${size/2}" y="${size/2+5}" text-anchor="middle" class="lbl" style="font-size:${size/5.4}px">${esc(label||(p==null?'–':Math.round(p*100)+'%'))}</text></svg>`;
 }
-function donut(parts,size=150){
+function donut(parts,size=150){return donutX(parts,size);
   const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]),0)||1,r=size/2-14,c=2*Math.PI*r;let off=0;
   const C=size/2,n=20,ro=C-1,ri=C-7;let g='';for(let i=0;i<n*2;i++){const a0=i*Math.PI/n,a1=(i+1)*Math.PI/n,rr=i%2?ri:ro;g+=(i?'L':'M')+(C+rr*Math.cos(a0+.04)).toFixed(1)+' '+(C+rr*Math.sin(a0+.04)).toFixed(1)+'L'+(C+rr*Math.cos(a1-.04)).toFixed(1)+' '+(C+rr*Math.sin(a1-.04)).toFixed(1)}
   let s=`<svg class="gdonut" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img"><path d="${g}Z" fill="#d7dee3" stroke="#fff" stroke-width="2"/><circle cx="${C}" cy="${C}" r="${r+12}" fill="#eef2f5" stroke="#c4ced5" stroke-width="2"/>`;
@@ -1463,7 +1492,7 @@ function techIcon(f){f=Math.max(0,Math.min(1,f||0));const id='tc'+Math.random().
   <g clip-path="url(#${id})"><rect width="34" height="44" fill="#dfe7eb"/><rect class="fill" y="${y}" width="34" height="${44-y}" fill="${f>=.8?'#1ea0c8':f>=.6?'#e0a800':'#d71920'}"/></g>
   <path d="M10 6h14l-2-4h-10z" fill="#173f50"/></svg>`}
 function bays(rows){return `<div class="bays">${rows.map(r=>`<div class="bay"><span class="nm">${esc(r.l)}<small>${r.n} technician${r.n>1?'s':''}</small></span><div class="crew">${techIcon(r.p)}<b class="crewn">× ${r.n}</b></div><b class="pv" style="color:${r.p>=.8?'var(--sl)':r.p>=.6?'#9a7000':'var(--red)'}">${pct(r.p)}</b></div>`).join('')}</div>`}
-function fleet(rows){const mx0=Math.max(1,...rows.map(r=>Math.max(r.v,r.t||0)))*1.05;return `<div class="fbars">${rows.map(r=>{const p=r.t?r.v/r.t:null;return `<div class="fbr"><span class="nm">${esc(r.l)}</span><div class="ftk"><i style="width:${(r.v/mx0*100).toFixed(1)}%;background:${stc(p)}"></i>${r.t?`<em style="left:${(r.t/mx0*100).toFixed(1)}%"></em>`:''}</div><b>${fmtN(r.v)}<small class="tg"> Target ${r.t==null?'–':fmtN(r.t)}</small></b></div>`}).join('')}</div>`;const mx=Math.max(1,...rows.map(r=>Math.max(r.v,r.t||0)))*1.05;return `<div class="fleet2">${rows.map(r=>{const f=r.v/mx,tf=r.t?r.t/mx:null,p=r.t?r.v/r.t:null;return `<div class="fl2"><span class="nm">${esc(r.l)}</span><div class="road"><i class="fill" style="width:${(f*100).toFixed(1)}%;background:${stc(p)}"></i><span class="bus1" style="left:${(f*100).toFixed(1)}%">${COACH(stc(p))}</span>${tf!=null?`<span class="flag" style="left:${(tf*100).toFixed(1)}%" title="Target ${fmtN(r.t)}"></span>`:''}</div><b>${fmtN(r.v)}<small class="tg">Target ${r.t==null?'–':fmtN(r.t)}</small></b></div>`}).join('')}</div>`}
+function fleet(rows){return fleetX(rows);const mx0=Math.max(1,...rows.map(r=>Math.max(r.v,r.t||0)))*1.05;return `<div class="fbars">${rows.map(r=>{const p=r.t?r.v/r.t:null;return `<div class="fbr"><span class="nm">${esc(r.l)}</span><div class="ftk"><i style="width:${(r.v/mx0*100).toFixed(1)}%;background:${stc(p)}"></i>${r.t?`<em style="left:${(r.t/mx0*100).toFixed(1)}%"></em>`:''}</div><b>${fmtN(r.v)}<small class="tg"> Target ${r.t==null?'–':fmtN(r.t)}</small></b></div>`}).join('')}</div>`;const mx=Math.max(1,...rows.map(r=>Math.max(r.v,r.t||0)))*1.05;return `<div class="fleet2">${rows.map(r=>{const f=r.v/mx,tf=r.t?r.t/mx:null,p=r.t?r.v/r.t:null;return `<div class="fl2"><span class="nm">${esc(r.l)}</span><div class="road"><i class="fill" style="width:${(f*100).toFixed(1)}%;background:${stc(p)}"></i><span class="bus1" style="left:${(f*100).toFixed(1)}%">${COACH(stc(p))}</span>${tf!=null?`<span class="flag" style="left:${(tf*100).toFixed(1)}%" title="Target ${fmtN(r.t)}"></span>`:''}</div><b>${fmtN(r.v)}<small class="tg">Target ${r.t==null?'–':fmtN(r.t)}</small></b></div>`}).join('')}</div>`}
 function hoursText(A,P){const mo=P.annual?12:P.months.length;return `${fmtN(A.monthAvail)} hrs a month × ${mo} month${mo>1?'s':''}`}
 
 /* ---------- VIEWS ---------- */
@@ -1558,7 +1587,7 @@ function cluster(d){
    </div>
    <div class="clsmrow">${W(fuel,'Annual target used',null,'',pc(d.fuel),S2(d.yInc,d.yT))}${W(temp,'Warranty vs target',d.wAch,'',null,S2(d.wA,d.wT))}${W(batt,'Cash labour vs target',d.cAch,'',null,S2(d.cA,d.cT))}${W(oil,'Vehicles vs target',d.vehA,'',null,S2(d.veh,d.vehT,fmtN))}</div></section>`;
 }
-function gearFill(p,label,val,col,tg){
+function gearFill(p,label,val,col,tg){return gearFillX(p,label,val,col,tg);
   const id=uidG(),S=120,c=S/2,f=Math.min(Math.max(p||0,0),1.5)/1.5,teeth=12,ro=54,ri=44;let d='';
   for(let i=0;i<teeth*2;i++){const a0=i*Math.PI/teeth,a1=(i+1)*Math.PI/teeth,rr=i%2?ri:ro;d+=(i?'L':'M')+(c+rr*Math.cos(a0+.06)).toFixed(1)+' '+(c+rr*Math.sin(a0+.06)).toFixed(1)+'L'+(c+rr*Math.cos(a1-.06)).toFixed(1)+' '+(c+rr*Math.sin(a1-.06)).toFixed(1)}
   d+='Z';const y=S-(S*f),cl=p==null?'#c3cad3':p>=1?'#2fb36b':p>=.8?'#f0a91c':'#ef4b4b';
@@ -1569,7 +1598,7 @@ function gearFill(p,label,val,col,tg){
    <circle cx="${c}" cy="${c}" r="20" fill="#fff" stroke="#b8c3cb" stroke-width="2"/><text x="${c}" y="${c+5}" text-anchor="middle" style="font:800 14px Rajdhani,sans-serif;fill:#1d2b34">${p==null?'–':Math.round(p*100)+'%'}</text><title>${esc(label+': '+val+' · '+pct(p)+' of target (dashed line = 100%)')}</title></svg>
    <b>${esc(label)}</b><small>${esc(val)}</small>${tg?`<small class="tg">Target ${esc(tg)}</small>`:''}</div>`;
 }
-function pistons(rows){
+function pistons(rows){return pistonsX(rows);
   /* rows: {l, p, sub} ; piston height by achievement, cylinder = 150% */
   return `<div class="pistons">${rows.map(r=>{const f=Math.min(Math.max(r.p||0,0),1.5)/1.5,cl=r.col||(r.p==null?'#c3cad3':r.p>=1?'#2fb36b':r.p>=.8?'#f0a91c':'#ef4b4b'),H=150,ph=Math.max(14,H*f);
    return `<div class="pst2" title="${esc(r.l+': '+pct(r.p)+' of target · '+r.sub)}"><svg width="64" height="${H+40}" viewBox="0 0 64 ${H+40}" role="img" aria-label="${esc(r.l+' '+pct(r.p))}">
@@ -1592,7 +1621,7 @@ function injector(p,label,sub,col){
    <path d="M${W+18} 14l22 6v4l-22 6z" fill="url(#mSteel)"/><path d="M${W+40} 22l8-5M${W+40} 22l9 0M${W+40} 22l8 5" stroke="${cl}" stroke-width="2" stroke-linecap="round" opacity="${p>0?1:0}"/>
    </svg><em class="${p==null||col?'':stCls(p)}">${pct(p)}</em></div>`;
 }
-function differential(a,b,la,lb,ca,cb,f){
+function differential(a,b,la,lb,ca,cb,f){return differentialX(a,b,la,lb,ca,cb,f);
   const t=(a||0)+(b||0)||1,fa=(a||0)/t,S=230;const ang=fa*360;
   const big=(cx,cy,R,n,col)=>{let d='';for(let i=0;i<n*2;i++){const a0=i*Math.PI/n,a1=(i+1)*Math.PI/n,rr=i%2?R-8:R;d+=(i?'L':'M')+(cx+rr*Math.cos(a0)).toFixed(1)+' '+(cy+rr*Math.sin(a0)).toFixed(1)+'L'+(cx+rr*Math.cos(a1)).toFixed(1)+' '+(cy+rr*Math.sin(a1)).toFixed(1)}return `<path d="${d}Z" fill="${col}" stroke="#fff" stroke-width="2"/>`};
   return `<div class="diff"><svg width="${S}" height="150" viewBox="0 0 ${S} 150" role="img" aria-label="${esc(la+' '+Math.round(fa*100)+'%, '+lb+' '+Math.round((1-fa)*100)+'%')}">
@@ -1700,14 +1729,14 @@ function pBattery(p){const f=Math.min(Math.max(p||0,0),1.5)/1.5,c=stc(p),n=6;let
  return s+`<path d="M38 40l-8 18h8l-6 18" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/></svg>`}
 function pShock(v,mx,t){const f=Math.min((v||0)/mx,1),L=40+70*f,c=t?stc(v/t):'#2f80ed',top=124-L;
  return `<svg width="54" height="130" viewBox="0 0 54 130"><circle cx="27" cy="${top}" r="5" fill="none" stroke="#6b7880" stroke-width="3"/><rect x="19" y="${top+5}" width="16" height="${L*.45}" rx="3" fill="url(#mChrome)" stroke="#6b7880" stroke-width="2"/>${[...Array(6)].map((_,i)=>`<path d="M9 ${top+8+i*L*.13}l36 ${L*.05}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join('')}<rect x="23" y="${top+5+L*.45}" width="8" height="${L*.5-10}" fill="url(#mSteel)"/><circle cx="27" cy="${124-4}" r="5" fill="none" stroke="#6b7880" stroke-width="3"/>${t?`<line x1="0" y1="${124-(40+70*Math.min(t/mx,1))}" x2="54" y2="${124-(40+70*Math.min(t/mx,1))}" stroke="#d71920" stroke-dasharray="3 2" stroke-width="1.5"/>`:''}</svg>`}
-function pClutch(parts,fmt){const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]||0),0)||1,C=90,R=80,r=40;let a=-Math.PI/2,s=`<svg width="180" height="180" viewBox="0 0 180 180" role="img"><circle cx="${C}" cy="${C}" r="${R+6}" fill="#f3d9a6" stroke="#b07d2a" stroke-width="2"/>`;
+function pClutch(parts,fmt){return pClutchX(parts,fmt);const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]||0),0)||1,C=90,R=80,r=40;let a=-Math.PI/2,s=`<svg width="180" height="180" viewBox="0 0 180 180" role="img"><circle cx="${C}" cy="${C}" r="${R+6}" fill="#f3d9a6" stroke="#b07d2a" stroke-width="2"/>`;
  parts.forEach(([n,v,col])=>{const f=Math.max(0,v||0)/tot,b=a+f*2*Math.PI,lg=f>.5?1:0,P=(an,rr)=>[(C+rr*Math.cos(an)).toFixed(1),(C+rr*Math.sin(an)).toFixed(1)];const [x1,y1]=P(a+.02,R),[x2,y2]=P(b-.02,R),[x3,y3]=P(b-.02,r),[x4,y4]=P(a+.02,r);
   s+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${lg} 0 ${x4} ${y4}Z" fill="${col}"><title>${esc(n+': '+fmt(v)+' · '+Math.round(f*100)+'%')}</title></path>`;
   for(let k=0;k<Math.max(1,Math.round(f*16));k++){const am=a+(k+.5)*(b-a)/Math.max(1,Math.round(f*16));const [ax,ay]=P(am,R-6),[bx,by]=P(am,r+6);s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`}a=b});
  return s+`<circle cx="${C}" cy="${C}" r="${r-4}" fill="#fff" stroke="#b07d2a" stroke-width="2"/>${[...Array(12)].map((_,i)=>`<rect x="${C-2.5}" y="${C-r+6}" width="5" height="8" rx="1" fill="url(#mSteel)" transform="rotate(${i*30} ${C} ${C})"/>`).join('')}<circle cx="${C}" cy="${C}" r="14" fill="url(#mSteel)"/></svg>`}
-function pBeam(v,mx,col){const f=Math.min((v||0)/mx,1),L=30+190*f;
+function pBeam(v,mx,col){return pBeamX(v,mx,col);const f=Math.min((v||0)/mx,1),L=30+190*f;
  return `<svg width="100%" height="44" viewBox="0 0 280 44" preserveAspectRatio="xMinYMid meet"><defs><linearGradient id="bm${col.replace('#','')}" x1="0" x2="1"><stop offset="0" stop-color="${col}" stop-opacity=".85"/><stop offset="1" stop-color="${col}" stop-opacity=".05"/></linearGradient></defs><rect x="2" y="6" width="34" height="32" rx="9" fill="url(#mSteel)"/><circle cx="24" cy="22" r="11" fill="#fff8d6" stroke="#3d474d" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="#f0c419"/><path d="M34 14L${34+L} 4V40L34 30z" fill="url(#bm${col.replace('#','')})"/></svg>`}
-function partGrid(title,rows,draw,legend){return `<div class="panel pinfo"><h3>${esc(title)}</h3><div class="pirow">${rows.map(r=>`<div class="pic2" title="${esc(r.l+': '+(r.tip||''))}">${draw(r)}<b>${esc(r.l)}</b><span class="${r.cls||''}">${esc(r.val)}</span>${r.sub?`<small>${esc(r.sub)}</small>`:''}${r.tg!=null?`<small class="tg">Target ${esc(r.tg)}</small>`:''}</div>`).join('')}</div>${legend?`<p class="pileg">${legend}</p>`:''}</div>`}
+function partGrid(title,rows,draw,legend){return partGridX(title,rows,draw,legend);return `<div class="panel pinfo"><h3>${esc(title)}</h3><div class="pirow">${rows.map(r=>`<div class="pic2" title="${esc(r.l+': '+(r.tip||''))}">${draw(r)}<b>${esc(r.l)}</b><span class="${r.cls||''}">${esc(r.val)}</span>${r.sub?`<small>${esc(r.sub)}</small>`:''}${r.tg!=null?`<small class="tg">Target ${esc(r.tg)}</small>`:''}</div>`).join('')}</div>${legend?`<p class="pileg">${legend}</p>`:''}</div>`}
 
 /* ===== more data-driven parts ===== */
 function pTank(f,col){f=Math.min(Math.max(f||0,0),1);const h=96*f;return `<svg width="64" height="130" viewBox="0 0 64 130"><rect x="22" y="2" width="20" height="10" rx="3" fill="url(#mDark)"/><rect x="6" y="12" width="52" height="112" rx="14" fill="#eaf4f8" stroke="#9aa7ae" stroke-width="2"/><rect x="10" y="${120-h}" width="44" height="${h}" rx="10" fill="${col}" opacity=".85"/><path d="M10 ${120-h+6}q11-6 22 0t22 0" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>${[.25,.5,.75].map(t=>`<line x1="48" y1="${120-96*t}" x2="56" y2="${120-96*t}" stroke="#6b7880" stroke-width="1.5"/>`).join('')}</svg>`}
@@ -1736,7 +1765,7 @@ VIEWS.overview=()=>{
    const TMx=trendMonths(P).map(m=>({m,a:agg(R,[m]),t:tgt(R,1)}));const mxS=Math.max(1,...TMx.map(x=>Math.max(x.a.overall||0,x.t.overall||0)));
    const jc=[['Cash',A.jcCash,'#2f80ed'],['Yutong warranty',A.jcW,'#8e5cf7'],['Other',Math.max(0,A.veh-A.jcCash-A.jcW),'#9aa7ae']],mxJ=Math.max(1,...jc.map(j=>j[1]));
    return `<div class="grid g3">${partGrid('Cash labour vs target',mk('cash',fmtRs),r=>pAirSpring(r.p))}${partGrid('Warranty vs target',mk('warranty',fmtRs),r=>pRadiator(r.p))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN),r=>pBattery(r.p))}</div>
-   <div class="grid g3"><div class="panel pinfo" style="grid-column:span 2"><h3>Monthly income vs target</h3><div class="pirow">${TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return `<div class="pic2" title="${esc(mShort(x.m))}">${pShock(x.a.overall,mxS,x.t.overall)}<b>${esc(mShort(x.m))}</b><span class="${stCls(p)}">${pct(p)}</span><small>${esc(fmtRs(x.a.overall))}</small><small class="tg">Target ${x.t.overall==null?'–':esc(fmtRs(x.t.overall))}</small></div>`}).join('')}</div></div>
+   <div class="grid g3"><div class="panel pinfo" style="grid-column:span 2"><h3>Monthly income vs target</h3>${xBarsX(TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return {l:mShort(x.m),p,cls:stCls(p),val:pct(p),sub:fmtRs(x.a.overall),tg:x.t.overall==null?'–':fmtRs(x.t.overall)}}))}</div>
    <div class="panel pinfo"><h3>Income share by region</h3><div class="clw">${pClutch(RR.map(({r,a},i)=>[r,a.overall,K(RC[i%RC.length])]),fmtRs)}<div class="cll">${RR.map(({r,a,t},i)=>`<span><i style="background:${K(RC[i%RC.length])}"></i>${esc(r)}<b>${esc(fmtRs(a.overall))}<small class="tg"> / ${t.overall==null?'–':esc(fmtRs(t.overall))}</small></b></span>`).join('')}</div></div></div></div>
    <div class="panel pinfo"><h3>Job cards by type</h3>${jc.map(([n,v,c])=>`<div class="beam"><span>${esc(n)}</span>${pBeam(v,mxJ,c)}<b>${fmtN(v)}</b></div>`).join('')}<div class="beam tgrow"><span>Total</span><span></span><b>${fmtN(A.veh)}<small class="tg"> / Target ${fmtN(T.veh)}</small></b></div></div>`})()}
   <div class="grid wshop">
@@ -2025,7 +2054,7 @@ VIEWS.settlements=()=>{
   return `<div class="tiles">${['Yutong','Weichai'].map(m=>{const a=tot(m);return `<div class="tile"><span class="l">${m} received · ${fyLabel(nowM())}</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(a,'usd'))}</div><div class="t">${fmtRs(sum(a,'pkr'))} · ${a.length} settlements</div></div></div>`}).join('')}
    <div class="tile"><span class="l">Total received</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(S,'usd'))}</div><div class="t">${fmtRs(sum(S,'pkr'))}</div></div></div></div>
   <div class="grid g2">${clutchPanel('Received by manufacturer',[['Yutong',sum(tot('Yutong'),'usd'),'#2f80ed'],['Weichai',sum(tot('Weichai'),'usd'),'#ef4b4b']],fmtUSD)}
-  ${(()=>{const ms=[...new Set(S.map(x=>x.month))].sort();const vals=ms.map(m=>({m,v:sum(S.filter(x=>x.month===m),'usd')}));const mx=Math.max(1,...vals.map(x=>x.v));return `<div class="panel pinfo"><h3>Received by month</h3><div class="pirow">${vals.map(x=>`<div class="pic2">${pShock(x.v,mx,null)}<b>${esc(mShort(x.m))}</b><span>${esc(fmtUSD(x.v))}</span></div>`).join('')}</div></div>`})()}</div>
+  ${(()=>{const ms=[...new Set(S.map(x=>x.month))].sort();const vals=ms.map(m=>({m,v:sum(S.filter(x=>x.month===m),'usd')}));const mx=Math.max(1,...vals.map(x=>x.v));return `<div class="panel pinfo"><h3>Received by month</h3>${xBarsX(vals.map((x,i)=>({l:mShort(x.m),f:mx?x.v/mx:0,col:RC[i%RC.length],val:fmtUSD(x.v)})))}</div>`})()}</div>
   ${canEdit?`<form class="panel" id="stF" novalidate><h3>Add a settlement</h3><div class="form">
    <label>Manufacturer<select id="s_make"><option>Yutong</option><option>Weichai</option></select></label>
    <label>Month<input type="month" id="s_month" value="${nowM()}" min="${START}"></label>
@@ -2313,6 +2342,25 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error('data.json '+r.status);retu
   d.mrm=d.mrm.filter(x=>x.month>=START);D=d;for(const x of D.mrm)BASE[x.region+'|'+x.month]=x;buildCfg();route();
   if(window.claude?.use)connect().catch(e=>console.warn(e));
 }).catch(e=>{$('#view').innerHTML=`<div class="empty"><b>The data did not load.</b>${esc(e.message)}. Reload the page to try again.</div>`});
+
+/* ===== Basic charts (replace part-shaped charts) ===== */
+function xBarsX(rows){
+  return `<div class="xbars">${rows.map(r=>{const hasP=r.p!=null&&(r.tg!=null||!r.col)&&r.f==null&&r.sh==null&&r.u==null;
+    const f=hasP?Math.min(Math.max(r.p,0),1.5)/1.5:Math.min(Math.max(r.f??r.sh??r.u??r.p??0,0),1);
+    const col=hasP?stc(r.p):(r.col||'#1f4e79');
+    return `<div class="xb" title="${esc(r.l+(r.tip?': '+r.tip:''))}"><span class="xl">${esc(r.l)}</span><div class="xt"><i style="width:${(f*100).toFixed(1)}%;background:${col}"></i>${hasP?'<em style="left:66.67%"></em>':''}</div><span class="xv"><b class="${r.cls||''}">${esc(r.val)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}${r.tg!=null?`<small class="tg">Target ${esc(r.tg)}</small>`:''}</span></div>`}).join('')}</div>`;
+}
+function partGridX(title,rows,draw,legend){return `<div class="panel pinfo xflat"><h3>${esc(title)}</h3>${xBarsX(rows)}</div>`}
+function pistonsX(rows){return xBarsX(rows.map(r=>({...r,val:r.val??pct(r.p),tg:r.tg??(r.col?null:undefined)})))}
+function fleetX(rows){return `<div class="xbars">${rows.map(r=>{const mx=Math.max(1,...rows.map(q=>Math.max(q.v,q.t||0)))*1.05,f=r.v/mx,tf=r.t?r.t/mx:null,p=r.t?r.v/r.t:null;return `<div class="xb"><span class="xl">${esc(r.l)}</span><div class="xt"><i style="width:${(f*100).toFixed(1)}%;background:${stc(p)}"></i>${tf!=null?`<em style="left:${(tf*100).toFixed(1)}%"></em>`:''}</div><span class="xv"><b>${fmtN(r.v)}</b><small class="tg">Target ${r.t==null?'–':fmtN(r.t)}</small></span></div>`}).join('')}</div>`}
+function pBeamX(v,mx,col){const f=Math.min((v||0)/mx,1);return `<div class="xt sm"><i style="width:${(f*100).toFixed(1)}%;background:${col||'#1f4e79'}"></i></div>`}
+function ringSvg(parts,size){const tot=parts.reduce((s,p)=>s+Math.max(0,p[1]||0),0)||1,r=size/2-12,c=2*Math.PI*r;let off=0,s=`<svg class="xring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#eef0f3" stroke-width="16"/>`;
+  parts.forEach(p=>{const L=Math.max(0,p[1]||0)/tot*c;if(L>0)s+=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p[2]}" stroke-width="16" stroke-dasharray="${Math.max(L-2,0.1).toFixed(2)} ${(c-Math.max(L-2,0.1)).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"><title>${esc(p[0])}</title></circle>`;off+=L});return s}
+function pClutchX(parts,fmt){return ringSvg(parts,190)+'</svg>'}
+function gearFillX(p,label,val,col,tg){const S=120,r=46,c=2*Math.PI*r,f=Math.min(Math.max(p||0,0),1);return `<div class="xgf"><svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#eef0f3" stroke-width="10"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${stc(p)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" style="font:700 20px Inter,system-ui,sans-serif;fill:#1d2733">${esc(pct(p))}</text></svg><b>${esc(label)}</b><span>${esc(val)}</span>${tg!=null?`<small class="tg">Target ${esc(tg)}</small>`:''}</div>`}
+function differentialX(a,b,la,lb,ca,cb,f){const t=(a||0)+(b||0)||1,fa=(a||0)/t;f=f||fmtRs;return `<div class="xdiff"><div class="xdl"><span><i style="background:${ca||'#1f4e79'}"></i>${esc(la)}</span><b>${esc(f(a||0))}</b><small>${Math.round(fa*100)}%</small></div><div class="xt big"><i style="width:${(fa*100).toFixed(1)}%;background:${ca||'#1f4e79'}"></i><i style="width:${((1-fa)*100).toFixed(1)}%;background:${cb||'#8fb0cf'}"></i></div><div class="xdl r"><span><i style="background:${cb||'#8fb0cf'}"></i>${esc(lb)}</span><b>${esc(f(b||0))}</b><small>${Math.round((1-fa)*100)}%</small></div></div>`}
+function donutX(parts,size=150){return ringSvg(parts,size)+'</svg>'}
+
 }
 </script>
 </body>
