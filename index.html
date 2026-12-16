@@ -1779,7 +1779,7 @@ VIEWS.overview=()=>{
     veh:A.veh,vehT:T.veh,vehA:vA,cA:A.cash,cT:T.cash,cAch:ach(A.cash,T.cash).p,wA:A.warranty,wT:T.warranty,wAch:ach(A.warranty,T.warranty).p,
     lA:A.labour,lT:T.labour,lAch:ach(A.labour,T.labour).p,pA:A.parts,pT:T.parts,pAch:ach(A.parts,T.parts).p,wl:A.wLabour,wp:A.wParts,cons:A.cons,avail:A.avail,
     onT:regRows.filter(r=>r.p>=1).length,nReg:regRows.length,alerts:alerts.length})}
-  ${ALL?`<div class="grid g3">${partGrid('Cash vs target',mk('cash',fmtRs))}${partGrid('Warranty vs target',mk('warranty',fmtRs))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN))}</div>`:''}
+  ${ALL?`<div class="grid g3">${partGrid('Cash vs target',mk('cash',fmtRs))}${partGrid('Warranty vs target',mk('warranty',fmtRs))}${partGrid('Labour vs target',mk('labour',fmtRs))}</div><div class="grid g2">${partGrid('Parts vs target',mk('parts',fmtRs))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN))}</div>`:''}
   ${F.mode==='ytd'?`<div class="panel pinfo"><h3>Monthly income vs target</h3>${xBarsX(TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return {l:mShort(x.m),p,cls:stCls(p),val:pct(p),sub:fmtRs(x.a.overall),tg:x.t.overall==null?'–':fmtRs(x.t.overall)}}))}</div>`:''}
   <div class="panel pinfo"><h3>Job cards by type</h3>${jc.map(([n,v,c])=>`<div class="beam"><span>${esc(n)}</span>${pBeam(v,mxJ,c)}<b>${fmtN(v)}</b></div>`).join('')}<div class="beam tgrow"><span>Total</span><span></span><b>${fmtN(A.veh)}<small class="tg"> / Target ${fmtN(T.veh)}</small></b></div></div>`;
 };
