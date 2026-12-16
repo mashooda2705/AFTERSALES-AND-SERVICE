@@ -1956,10 +1956,16 @@ VIEWS.warranty=()=>{
   
   <div class="panel actions" style="justify-content:space-between"><div><h3 style="margin:0">All ${esc(W.make)} claims, row by row</h3><p class="note" style="margin:4px 0 0">${fmtN(cl.length)} claims for these filters, in a spreadsheet view with export.</p></div><a class="btn pri" href="#${YU?'yutong-claims':'weichai-claims'}" style="text-decoration:none;display:inline-flex;align-items:center">Open ${esc(W.make)} claims data</a></div>`;
 };
+function shortFault(t){if(!t)return 'Not recorded';let s=String(t).replace(/\([^)]*\)/g,' ');
+ s=s.split(/[,;]| - |\.(\s|$)/)[0];
+ s=s.replace(/\b(both|only|claim|claimed|incl\.?|including|included|labou?r|parts?|&|and|double|replaced|replacement|replace|repaired|repair|changed|change|issue|support)\b/gi,' ');
+ s=s.replace(/\bdue to\b.*$/i,'').replace(/\b(qty|nos?)\b.*$/i,'').replace(/\s{2,}/g,' ').trim().replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g,'');
+ if(!s)s=String(t).split(/[,;.]/)[0].trim();
+ s=s.toLowerCase().replace(/\b(ac|led|usb|abs|ecu|rhs|lhs|cmi)\b/g,m=>m.toUpperCase());const w=s.split(' ');if(w.length>6)s=w.slice(0,6).join(' ');return s.charAt(0).toUpperCase()+s.slice(1)}
 function claimsAnalysis(cl,fk='fault'){
   const rep=cl.filter(c=>c.type!=='CMI').map(c=>({...c,fault:c[fk]||c.fault}));
   if(!rep.length)return `<div class="panel"><h3>Claims analysis</h3><div class="empty">No repair or Weichai claims for these filters.</div></div>`;
-  const F={};rep.forEach(c=>{const k=ftKey(c.fault);F[k]=F[k]||{f:(c.fault||'Not recorded').trim(),n:0,v:0,m:{},type:c.type};F[k].n++;F[k].v+=c.total;F[k].m[c.sheetMonth]=(F[k].m[c.sheetMonth]||0)+1});
+  const F={};rep.forEach(c=>{const sf=shortFault(c.fault);const k=sf.toLowerCase();F[k]=F[k]||{f:sf,n:0,v:0,m:{},type:c.type};F[k].n++;F[k].v+=c.total;F[k].m[c.sheetMonth]=(F[k].m[c.sheetMonth]||0)+1});
   const top=Object.values(F).sort((a,b)=>b.n-a.n||b.v-a.v).slice(0,10);
   const ms=[...new Set(rep.map(c=>c.sheetMonth))].sort();const mx=Math.max(1,...top.flatMap(f=>Object.values(f.m)));
   const V={};cl.forEach(c=>{if(!c.vin)return;(V[c.vin]=V[c.vin]||[]).push(c)});
@@ -1968,7 +1974,7 @@ function claimsAnalysis(cl,fk='fault'){
   return `<div class="panel"><h2>Claims analysis</h2><div class="grid" style="grid-template-columns:1fr">
    <div><h3>${fk==='part'?'Most claimed parts':'Most repeated faults'}</h3>${hbars(top.map(f=>({l:sh(f.f),v:f.n,txt:f.n+' · '+both(f.v)})),{fmt:fmtN})}</div>
    ${W.month!=='all'?'':`<div><h3>Repeat faults by month</h3><div class="scroll"><table class="heat"><thead><tr><th class="l">Fault</th>${ms.map(m=>`<th>${mShort(m)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${top.map(f=>`<tr><td class="l">${esc(sh(f.f))}</td>${ms.map(m=>{const n=f.m[m]||0;return `<td style="background:${n?`rgba(242,194,0,${.2+.8*n/mx})`:'transparent'}">${n||''}</td>`}).join('')}<td><b>${f.n}</b></td></tr>`).join('')}</tbody></table></div></div>`}</div>
-   <h3 style="margin-top:18px">Vehicles with repeat claims</h3>${rv.length?`<div class="scroll"><table class="stack"><thead><tr><th>VIN</th><th>Claims</th><th class="l">Faults</th><th>Value</th></tr></thead><tbody>${rv.map(([v,a])=>`<tr><td>${esc(v)}</td><td>${a.length}</td><td class="l">${esc([...new Set(a.map(c=>c.type==='CMI'?'CMI service':(c.fault||'–')))].join('; '))}</td><td>${both(a.reduce((s,c)=>s+c.total,0))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No vehicle has more than one claim for these filters.</div>'}</div>`;
+   <h3 style="margin-top:18px">Vehicles with repeat claims</h3>${rv.length?`<div class="scroll"><table class="stack"><thead><tr><th>VIN</th><th>Claims</th><th class="l">Faults</th><th>Value</th></tr></thead><tbody>${rv.map(([v,a])=>`<tr><td>${esc(v)}</td><td>${a.length}</td><td class="l">${esc([...new Set(a.map(c=>c.type==='CMI'?'CMI service':shortFault(c[fk]||c.fault)))].join(', '))}</td><td>${both(a.reduce((s,c)=>s+c.total,0))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No vehicle has more than one claim for these filters.</div>'}</div>`;
 }
 AFTER.warranty=()=>{
   document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W[b.dataset.w]=b.dataset.v;if(b.dataset.w==='make'&&b.dataset.v==='Weichai')W.ytype='all';W.page=0;go()});
