@@ -1134,6 +1134,14 @@ body[data-pg=overview] .rp small{display:none}
 .cluster.mini .mrow{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px}.cluster.mini .mrow .dg svg{max-width:100%;height:auto}
 @media(max-width:1100px){.cluster.mini .mrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:600px){.cluster.mini .mrow{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+.mhtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+.mhtop>div{background:#f4f6f8;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.mhtop small{font-size:12px;font-weight:700;color:var(--mut,#6b7280);text-transform:uppercase;letter-spacing:.06em}
+.mhtop b{font-size:22px;font-weight:800}.mhtop span{font-size:12px;color:var(--mut,#6b7280)}
+.mhtop .u b{color:#1f9d55}.mhtop .n b{color:#6b7280}
+.mhh{margin:14px 0 6px;font-size:13px;font-weight:700}
+@media(max-width:520px){.mhtop{grid-template-columns:1fr}}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1889,10 +1897,10 @@ VIEWS.productivity=()=>{
   return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
    <div class="gaugebox"><span class="note" style="font-weight:700">${esc(P.short)} · productivity</span>${ring(A.prod,170,null,CFG.prodTarget?null:'#4aa3b8')}<div class="row"><div><small>Target</small><strong>${CFG.prodTarget?pct(CFG.prodTarget):'Not set'}</strong></div><div><small>Technicians</small><strong>${R.reduce((s,r)=>s+num(rcfg(r).techs),0)}</strong></div></div></div>
    <div class="panel"><h3>Man-hours</h3>
-    <dl class="kv"><dt>Available</dt><dd>${fmtN(A.avail)} hrs <span class="note">(${esc(hoursText(A,P))})</span></dd>
-    <dt>Consumed</dt><dd>${fmtN(A.cons)} hrs</dd><dt style="padding-left:14px">Warranty</dt><dd>${fmtN(A.wh)} hrs</dd><dt style="padding-left:14px">Cash</dt><dd>${fmtN(A.ch)} hrs</dd><dt style="padding-left:14px">Wastage allowance</dt><dd>${fmtN(A.allow)} hrs (${Rt.wastage*100}%)</dd>
-    <dt>Unused</dt><dd>${fmtN(A.unused)} hrs</dd></dl>
-    <div style="display:flex;height:30px;border-radius:6px;overflow:hidden;margin-top:14px;font-size:13px;font-weight:700;color:#fff">${[['Warranty',A.wh,'var(--sl)'],['Cash',A.ch,'var(--te)'],['Allowance',A.allow,'#178fb6'],['Unused',A.unused,'var(--gr)']].map(([n,v,c])=>`<span style="width:${A.avail?v/A.avail*100:0}%;background:${c};display:flex;align-items:center;padding:0 6px;overflow:hidden;white-space:nowrap" title="${esc(n+': '+fmtN(v)+' hrs')}">${esc(n)}</span>`).join('')}</div></div></div>
+    <div class="mhtop"><div><small>Available</small><b>${fmtN(A.avail)} hrs</b><span>${esc(hoursText(A,P))}</span></div><div class="u"><small>Used</small><b>${fmtN(A.cons)} hrs</b><span>Warranty + cash + allowance</span></div><div class="n"><small>Unused</small><b>${fmtN(A.unused)} hrs</b><span>${A.avail?pct(A.unused/A.avail):'–'} of available</span></div></div>
+    <h4 class="mhh">Where used hours went</h4>
+    ${xBarsX([['Warranty',A.wh,'#8e5cf7'],['Cash',A.ch,'#22c1c3'],['Wastage allowance',A.allow,'#2f80ed']].map(([l,v,c])=>({l,f:A.cons?v/A.cons:0,col:c,val:fmtN(v)+' hrs',sub:(A.cons?pct(v/A.cons):'–')+' of used'})))}
+   </div></div>
 `;
 };
 AFTER.productivity=()=>{if(!document.getElementById('pc1'))return;
