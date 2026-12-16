@@ -1212,6 +1212,40 @@ body[data-pg=regions] .maphero .pkmap{max-width:620px;max-height:460px;margin:0 
 #pp .mrmf .form input:disabled{background:#f4f1ec;color:var(--ink);opacity:1}
 #pp .mrmf .mcalc output{display:block;padding:9px 12px;border-radius:12px;background:#efeaf9;font-weight:800;font-size:16px}
 #pp .mrmf .actions select{min-width:150px}
+
+/* ===== refinement: type, headers, tables, forms (2026-12-16) ===== */
+#pp{--ink2:#2a2540;--mut2:#6b6784}
+#pp .panel h3{font-size:15px;font-weight:700;color:var(--ink2);letter-spacing:-.01em;margin:0 0 14px}
+#pp .panel h4{font-size:13px;font-weight:700;color:var(--mut2);letter-spacing:.01em}
+#pp .panel .note{color:var(--mut2)}
+#pp button[aria-pressed=true] .badge{background:rgba(255,255,255,.28);color:#fff;border:0}
+#pp .badge{font-variant-numeric:tabular-nums}
+#pp table{font-variant-numeric:tabular-nums}
+#pp table thead th{font-size:11px;font-weight:700;letter-spacing:.04em}
+#pp table tbody td{border-bottom:1px solid rgba(90,80,130,.08)}
+#pp .form label{font-size:13px;font-weight:600;color:#4a4560}
+#pp .form input,#pp .form select,#pp .actions select,#pp .actions input[type=search],#pp td input,#pp .frow select{border:1px solid rgba(90,80,130,.16);border-radius:12px}
+#pp input:focus-visible,#pp select:focus-visible,#pp textarea:focus-visible,#pp button:focus-visible{outline:2px solid #8b6cf0;outline-offset:2px}
+#pp .form fieldset legend{font-size:15px;font-weight:700;color:var(--ink2)}
+#pp .btn{font-weight:700;letter-spacing:.01em}
+#pp .btn.pri{padding-left:22px;padding-right:22px}
+#pp .lbl{font-size:13px;color:#4a4560}
+#pp #nav a,#pp #nav button{border-radius:12px}
+#pp .lb{font-size:12px;font-weight:700;color:var(--mut2)}
+
+/* ===== light gauge cluster ===== */
+#pp .clrow,#pp .clsmrow,#pp .cluster.mini .mrow,#pp .cluster.one .clone{background:radial-gradient(ellipse at 50% 0,#ffffff,#f4f1fb 75%)!important;box-shadow:inset 0 2px 10px rgba(90,70,160,.08),0 0 0 1px #e6e1f3!important}
+#pp .cluster.one .clrow,#pp .cluster.one .clsmrow{background:none!important;box-shadow:none!important}
+#pp .dgc{color:#6b6784}
+#pp .dgs{color:#6b6784!important}
+#pp .dgv{color:#5b3fd0;text-shadow:none}
+#pp .dgv.ok{color:#1f9d55}#pp .dgv.am{color:#c27c00}#pp .dgv.bad{color:#d93b30}
+#pp .dgs.tg,#pp .cluster .tg{color:#a3660a!important}
+#pp .lcd{background:linear-gradient(180deg,#ffffff,#f3f0fb);border:1px solid #ddd6f0;color:#3a2f7a;box-shadow:inset 0 1px 6px rgba(90,70,160,.08)}
+#pp .lcd span{color:#7a7398}
+#pp .lcdt b{color:#2a2540;text-shadow:none}
+#pp .lcdr b{color:#2a2540}
+#pp .lcdr b.lpos{color:#1f9d55}#pp .lcdr b.lneg{color:#d93b30}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1638,17 +1672,17 @@ function dialG(o){
   const arc=(v1,v2,rr,col,w)=>{const a1=ang(v1),a2=ang(v2),[x1,y1]=P(a1,rr),[x2,y2]=P(a2,rr);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${rr} ${rr} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="butt"/>`};
   let s=`<svg class="dialg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(o.title+': '+(o.read||''))}"><defs>
   <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#b9c3c9"/><stop offset=".55" stop-color="#eef2f4"/><stop offset="1" stop-color="#6b7880"/></linearGradient>
-  <radialGradient id="${id}f" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#26394a"/><stop offset=".75" stop-color="#13212d"/><stop offset="1" stop-color="#0a121a"/></radialGradient>
+  <radialGradient id="${id}f" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f7f4fd"/><stop offset="1" stop-color="#e4def3"/></radialGradient>
   <radialGradient id="${id}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#aab5bb"/><stop offset="1" stop-color="#3d474d"/></radialGradient></defs>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id}b)"/><circle cx="${cx}" cy="${cy}" r="${R-6}" fill="url(#${id}f)"/>`;
   (o.zones||[]).forEach(z=>s+=arc(z[0],z[1],r+2,z[2],5));
-  if(o.minor){for(let v=o.min;v<=o.max+1e-9;v+=o.minor){const a=ang(v),[x1,y1]=P(a,r-5),[x2,y2]=P(a,r);s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#9fb3c2" stroke-width="1"/>`}}
-  (o.majors||[]).forEach(([v,l])=>{const a=ang(v),[x1,y1]=P(a,r-11),[x2,y2]=P(a,r),[tx,ty]=P(a,r-(S>180?24:20));s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fff" stroke-width="2.4"/>`;if(l!==''&&S>180)s+=`<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" style="font:700 ${S>180?13:11}px Rajdhani,'Barlow Semi Condensed',sans-serif;fill:#e9f1f6">${esc(l)}</text>`});
-  if(o.lo){const [x,y]=P(o.a0,r-24);s+=`<text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" style="font:800 12px Rajdhani,sans-serif;fill:#ff6b6b">${o.lo}</text>`}
-  if(o.hi){const [x,y]=P(o.a1,r-24);s+=`<text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" style="font:800 12px Rajdhani,sans-serif;fill:#7fe3a5">${o.hi}</text>`}
-  if(o.icon&&S>180)s+=`<g transform="translate(${cx-11} ${cy-S*.3}) scale(.92)" fill="none" stroke="#7fd3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${o.icon}</g>`;
+  if(o.minor){for(let v=o.min;v<=o.max+1e-9;v+=o.minor){const a=ang(v),[x1,y1]=P(a,r-5),[x2,y2]=P(a,r);s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#b3abcf" stroke-width="1"/>`}}
+  (o.majors||[]).forEach(([v,l])=>{const a=ang(v),[x1,y1]=P(a,r-11),[x2,y2]=P(a,r),[tx,ty]=P(a,r-(S>180?24:20));s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#4a4366" stroke-width="2.4"/>`;if(l!==''&&S>180)s+=`<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" style="font:700 ${S>180?13:11}px Rajdhani,'Barlow Semi Condensed',sans-serif;fill:#3a3456">${esc(l)}</text>`});
+  if(o.lo){const [x,y]=P(o.a0,r-24);s+=`<text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" style="font:800 12px Rajdhani,sans-serif;fill:#d93b30">${o.lo}</text>`}
+  if(o.hi){const [x,y]=P(o.a1,r-24);s+=`<text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" style="font:800 12px Rajdhani,sans-serif;fill:#1f9d55">${o.hi}</text>`}
+  if(o.icon&&S>180)s+=`<g transform="translate(${cx-11} ${cy-S*.3}) scale(.92)" fill="none" stroke="#7b5cf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${o.icon}</g>`;
 
-  const rw=S>180?.32:.48,ry=S>180?.17:.24;if(o.read&&!o.hideRead)s+=`<rect x="${cx-S*rw/2}" y="${cy+S*ry}" width="${S*rw}" height="${S>180?28:20}" rx="6" fill="#061017" stroke="#2c4252"/><text x="${cx}" y="${cy+S*ry+(S>180?20:14.5)}" text-anchor="middle" style="font:700 ${S>180?17:13}px 'Share Tech Mono',Rajdhani,monospace;fill:#5ef0ff">${esc(o.read)}</text>`;
+  const rw=S>180?.32:.48,ry=S>180?.17:.24;if(o.read&&!o.hideRead)s+=`<rect x="${cx-S*rw/2}" y="${cy+S*ry}" width="${S*rw}" height="${S>180?28:20}" rx="6" fill="#f1eefa" stroke="#d8d1ee"/><text x="${cx}" y="${cy+S*ry+(S>180?20:14.5)}" text-anchor="middle" style="font:700 ${S>180?17:13}px 'Share Tech Mono',Rajdhani,monospace;fill:#3a2f7a">${esc(o.read)}</text>`;
   if(o.v!=null){const a=ang(o.v),L=r-6;s+=`<g class="cneedle" style="--na:${(o.a0-a)}deg;transform-origin:${cx}px ${cy}px"><g transform="rotate(${a} ${cx} ${cy})"><polygon points="${cx-3.5},${cy+14} ${cx-1},${cy-L} ${cx+1},${cy-L} ${cx+3.5},${cy+14}" fill="#ff3b30"/><polygon points="${cx-1},${cy-L} ${cx+1},${cy-L} ${cx},${cy-L-3}" fill="#ffd2cf"/></g></g>`}
   return s+`<circle cx="${cx}" cy="${cy}" r="${S*.06}" fill="url(#${id}h)" stroke="#2a3238"/><circle cx="${cx}" cy="${cy}" r="${S*.022}" fill="#111"/>${o.v==null?'':''}<title>${esc(o.title+': '+(o.read||'–')+(o.sub?' · '+o.sub:''))}</title></svg>`;
 }
