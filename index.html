@@ -1149,6 +1149,63 @@ body[data-pg=overview] .rp small{display:none}
 @media(min-width:1001px){.tiles.t4.t3x{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .rg5.cl3 .xv{display:flex!important;justify-content:flex-end}
 table.heat td.l,table.heat th.l{min-width:260px}
+
+/* ===== looks polish + every device (2026-12-16) ===== */
+#pp .mh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+#pp .mh .chip{white-space:nowrap}
+#pp .pkmap{overflow:visible}
+#pp .mapgrid>div:first-child{padding:0 14px}
+#pp .panel{min-width:0}
+#pp .panel h3{display:flex;align-items:center;gap:8px;line-height:1.3}
+#pp .panel h3 .phi{flex:none}
+#pp .grid>.panel,#pp .rg5>.panel{height:100%}
+#pp .grid,#pp .rg5{align-items:stretch}
+#pp .tiles .tile small b,#pp .tiles .tile small span,#pp .kpi small b{white-space:nowrap}
+#pp .race .pct,#pp .race b,#pp .race .badge{white-space:nowrap}
+#pp .chips,#pp .seg,#pp .filters,#pp .fbar{flex-wrap:wrap}
+#pp table{border-collapse:separate;border-spacing:0}
+#pp table th{white-space:nowrap}
+#pp table td,#pp table th{padding:7px 10px;vertical-align:middle}
+#pp table tbody tr:hover td{background:rgba(120,110,200,.06)}
+#pp .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#pp img,#pp svg{max-width:100%}
+#pp .cluster svg,#pp .pkmap{max-width:none}
+@media(max-width:900px){
+ #pp main{padding-left:14px;padding-right:14px}
+ #pp .menu{min-height:40px;min-width:40px}
+ #pp #nav a,#pp #nav button{min-height:40px}
+ #pp main{overflow-x:hidden}
+}
+@media(max-width:600px){
+ #pp .panel{padding:14px}
+ #pp .panel h3{font-size:14px}
+ #pp .tiles .tile .v,#pp .kpi .v{font-size:22px}
+ #pp .mapgrid>div:first-child{padding:0 22px}
+ #pp select,#pp input,#pp textarea{font-size:16px}
+}
+
+/* even region chips, centred map, no floating strip */
+#pp .tabs:has(.rp){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex-wrap:nowrap}
+#pp .tabs:has(.rp)>button{width:100%;min-width:0;margin:0;justify-content:flex-start}
+#pp .tabs:has(.rp) .rp b,#pp .tabs:has(.rp) .rp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-pg=regions] .maphero .mapband{grid-template-columns:minmax(0,1fr)!important}
+body[data-pg=regions] .maphero .mapband>div:nth-child(2){display:none!important}
+body[data-pg=regions] .maphero .pkmap{max-width:620px;max-height:460px;margin:0 auto}
+@media(max-width:1199px){#pp .tabs:has(.rp){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#pp .tabs:has(.rp){grid-template-columns:repeat(2,minmax(0,1fr))}#pp .tabs:has(.rp) .rp small{white-space:normal}}
+
+#pp .frow:has(.rp){display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:8px;align-items:center}
+#pp .frow:has(.rp)>.lb{grid-row:1/span 3}
+#pp .frow:has(.rp)>button{width:100%;min-width:0;margin:0;justify-content:flex-start}
+#pp .frow:has(.rp) .rp b,#pp .frow:has(.rp) .rp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1199px){#pp .frow:has(.rp){grid-template-columns:auto repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#pp .frow:has(.rp){grid-template-columns:repeat(2,minmax(0,1fr))}#pp .frow:has(.rp)>.lb{grid-row:auto;grid-column:1/-1}#pp .frow:has(.rp) .rp small{white-space:normal}}
+#pp .bigstat.cbr{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){#pp .bigstat.cbr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:700px){#pp .tiles:not(.t4):has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+#pp .frow:has(.rp) .rp small,#pp .tabs:has(.rp) .rp small{white-space:normal;overflow:visible}
+#pp .frow:has(.rp)>button,#pp .tabs:has(.rp)>button{height:100%;align-items:flex-start}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
