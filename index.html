@@ -1356,8 +1356,8 @@ function cols(w,{labels,series,stack=false,target=null,fmt=fmtRs,h=260,valTop=fa
   for(let k=0;k<=4;k++){const v=mx*k/4;s+=`<line x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${esc(short(fmt)(v))}</text>`}
   labels.forEach((lb,i)=>{const x0=L+gw*i+gw/2;let acc=0;
     series.forEach((se,j)=>{const v=Math.max(0,se.values[i]||0);if(stack){const top=y(acc+v);s+=`<rect x="${x0-bw/2}" y="${top}" width="${bw}" height="${Math.max(0,y(acc)-top)}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" stroke="#fff" stroke-width="1.5" rx="${j===series.length-1?4:0}"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`;const hh=y(acc)-top;if(v>0&&hh>=13&&bw>=26)s+=`<text class="lbl sv" x="${x0}" y="${top+hh/2+4}" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2px">${esc(short(fmt)(v))}</text>`;acc+=v}
-      else{const x=x0-(bw*series.length)/2+bw*j;s+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${Math.max(0,T+ch-y(v))}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" rx="4"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`;if(!valTop&&v>0)s+=`<text class="lbl" x="${x+(bw-2)/2}" y="${y(v)-4}" text-anchor="middle" style="font-size:${bw>=22?10:8}px">${esc(short(fmt)(v))}</text>`+(fmt2?`<text class="lbl" x="${x+(bw-2)/2}" y="${y(v)-15}" text-anchor="middle" style="font-size:${bw>=22?9:7}px;fill:#6b7280">${esc(fmt2(v))}</text>`:'')}});
-    if(valTop&&n<=14&&tot[i]>0)s+=`<text class="lbl" x="${x0}" y="${y(tot[i])-6}" text-anchor="middle">${esc(short(fmt)(tot[i]))}</text>`+(fmt2?`<text class="lbl" x="${x0}" y="${y(tot[i])-19}" text-anchor="middle" style="font-size:10px;fill:#6b7280">${esc(fmt2(tot[i]))}</text>`:'');
+      else{const x=x0-(bw*series.length)/2+bw*j;s+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${Math.max(0,T+ch-y(v))}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" rx="4"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`;if(!valTop&&v>0)s+=`<text class="lbl" x="${x+(bw-2)/2}" y="${y(v)-4}" text-anchor="middle" style="font-size:${bw>=22?10:8}px">${esc(short(fmt)(v))}</text>`+(fmt2?`<text class="lbl" x="${x+(bw-2)/2}" y="${y(v)-15}" text-anchor="middle" style="font-size:${bw>=22?10:8}px">${esc(fmt2(v))}</text>`:'')}});
+    if(valTop&&n<=14&&tot[i]>0)s+=`<text class="lbl" x="${x0}" y="${y(tot[i])-6}" text-anchor="middle">${esc(short(fmt)(tot[i]))}</text>`+(fmt2?`<text class="lbl" x="${x0}" y="${y(tot[i])-19}" text-anchor="middle">${esc(fmt2(tot[i]))}</text>`:'');
     if(target&&target[i]!=null)s+=`<line x1="${x0-gw*.42}" x2="${x0+gw*.42}" y1="${y(target[i])}" y2="${y(target[i])}" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 3"><title>${esc('Target: '+fmt(target[i]))}</title></line>`;
     if(n<=14||i%Math.ceil(n/12)===0)s+=`<text x="${x0}" y="${h-8}" text-anchor="middle">${esc(lb)}</text>`});
   const lt=target?[...target].reverse().find(v=>v!=null):null;
@@ -1481,7 +1481,7 @@ window.addEventListener('hashchange',route);
 $('#menu').onclick=()=>$('#side').classList.toggle('open');
 
 /* ---------- tiles ---------- */
-const kpiS=(l,ic,ac,v,t,extra='')=>`<div class="tile kpi" style="--ac:${ac}"><div class="kh"><span class="ic">${icon(ic)}</span><span class="l">${esc(l)}</span></div><div class="v">${esc(v)}</div><div class="t">${esc(t)}</div>${extra}</div>`;
+const kpiS=(l,ic,ac,v,t,extra='')=>`<div class="tile kpi" style="--ac:${ac}"><div class="kh"><span class="ic">${icon(ic)}</span><span class="l">${esc(l)}</span></div><div class="v">${String(v).split('|').map(x=>`<span style="display:block">${esc(x)}</span>`).join('')}</div>${t?`<div class="t">${esc(t)}</div>`:''}${extra}</div>`;
 function kpiIcon(l){l=l.toLowerCase();return l.includes('vehicle')?['bus','#173f50']:l.includes('productiv')?['clock','#4aa3b8']:l.startsWith('warranty')?['shield','#173f50']:l.startsWith('labour')?['wrench','#4aa3b8']:l.startsWith('parts')?['gear','#178fb6']:l.startsWith('cash')?['coins','#1b8a4a']:['coins','#d71920']}
 const stCls=p=>p==null?'na':p>=1?'ok':p>=.8?'am':'bad';
 const stCol=p=>p==null?'var(--gr)':p>=1?'var(--ok)':p>=.8?'#e0a800':'var(--red)';
@@ -1938,9 +1938,9 @@ VIEWS.warranty=()=>{
     <select id="wSt" aria-label="Claim status"><option value="all">All statuses</option>${['Not recorded','Submitted','Pending','Preserved','Approved','Rejected'].map(s=>`<option ${W.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn" id="wReset">Reset</button></div></div>
   <div class="tiles t4">
    ${kpiS('Claims',YU?'shield':'gear','#173f50',fmtN(cl.length),YU?`${fmtN(cl.filter(c=>c.type==='CMI').length)} CMI · ${fmtN(cl.filter(c=>c.type==='Repair').length)} Repair`:`${fmtN(cl.filter(c=>c.status==='Approved').length)} approved · ${fmtN(cl.filter(c=>c.status==='Preserved').length)} preserved`)}
-   ${kpiS('Claimed value','coins','#178fb6',fmtUSD(tot),pk(tot),`<div class="br"><div><span>Labour (incl. travel and other)</span><b>${both(sum('labour'))}</b></div><div><span>Parts</span><b>${both(sum('parts'))}</b></div></div>`)}
-   ${kpiS('Approved by '+W.make,'check','#4aa3b8',fmtUSD(appr),pk(appr)+' · '+apprC.length+' claims')}
-   ${kpiS('Received from '+W.make,'receipt','#1b8a4a',fmtUSD(recv),fmtRs(recvP)+' · '+sett.length+' settlements')}</div>
+   ${kpiS('Claimed value','coins','#178fb6',fmtUSD(tot)+'|'+pk(tot),'',`<div class="br"><div><span>Labour (incl. travel and other)</span><b>${both(sum('labour'))}</b></div><div><span>Parts</span><b>${both(sum('parts'))}</b></div></div>`)}
+   ${kpiS('Approved by '+W.make,'check','#4aa3b8',fmtUSD(appr)+'|'+pk(appr),apprC.length+' claims')}
+   ${kpiS('Received from '+W.make,'receipt','#1b8a4a',fmtUSD(recv)+'|'+fmtRs(recvP),sett.length+' settlements')}</div>
   <div class="grid g2">${clutchPanel('Claimed value by region',regs.map((r,i)=>[r,cl.filter(c=>c.region===r).reduce((s,c)=>s+c.total,0),K(RC[i%RC.length])]),both)}
    ${(()=>{const cnt=regs.map(r=>({l:r,v:cl.filter(c=>c.region===r).length}));const mx=Math.max(1,...cnt.map(x=>x.v));return partGrid('Claims by region',cnt.map((x,i)=>({l:x.l,f:x.v/mx,col:K(RC[i%RC.length]),val:fmtN(x.v)+' claims',sub:''})),r=>pTank(r.f,r.col))})()}
 </div>
@@ -2041,10 +2041,10 @@ VIEWS.settlements=()=>{
   $('#sub').textContent='Yutong and Weichai';
   const S=allSettlements();const tot=m=>S.filter(s=>s.make===m);const sum=(a,k)=>a.reduce((s,x)=>s+num(x[k]),0);
   const canEdit=ME.admin&&db;
-  return `<div class="tiles">${['Yutong','Weichai'].map(m=>{const a=tot(m);return `<div class="tile"><span class="l">${m} received · ${fyLabel(nowM())}</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(a,'usd'))}</div><div class="t">${fmtRs(sum(a,'pkr'))} · ${a.length} settlements</div></div></div>`}).join('')}
-   <div class="tile"><span class="l">Total received</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(S,'usd'))}</div><div class="t">${fmtRs(sum(S,'pkr'))}</div></div></div></div>
+  return `<div class="tiles">${['Yutong','Weichai'].map(m=>{const a=tot(m);return `<div class="tile"><span class="l">${m} received · ${fyLabel(nowM())}</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(a,'usd'))}<span style="display:block">${fmtRs(sum(a,'pkr'))}</span></div><div class="t">${a.length} settlements</div></div></div>`}).join('')}
+   <div class="tile"><span class="l">Total received</span><div style="grid-column:1/-1"><div class="v">${fmtUSD(sum(S,'usd'))}<span style="display:block">${fmtRs(sum(S,'pkr'))}</span></div></div></div></div>
   <div class="grid g2">${clutchPanel('Received by manufacturer',[['Yutong',sum(tot('Yutong'),'usd'),'#2f80ed'],['Weichai',sum(tot('Weichai'),'usd'),'#ef4b4b']],v=>fmtUSD(v)+' · '+fmtRs(v===sum(tot('Yutong'),'usd')?sum(tot('Yutong'),'pkr'):sum(tot('Weichai'),'pkr')))}
-  ${(()=>{const ms=[...new Set(S.map(x=>x.month))].sort();const vals=ms.map(m=>({m,v:sum(S.filter(x=>x.month===m),'usd'),r:sum(S.filter(x=>x.month===m),'pkr')}));const mx=Math.max(1,...vals.map(x=>x.v));return `<div class="panel pinfo"><h3>Received by month</h3>${xBarsX(vals.map((x,i)=>({l:mShort(x.m),f:mx?x.v/mx:0,col:RC[i%RC.length],val:fmtUSD(x.v),sub:fmtRs(x.r)})))}</div>`})()}</div>
+  ${(()=>{const ms=[...new Set(S.map(x=>x.month))].sort();const vals=ms.map(m=>({m,v:sum(S.filter(x=>x.month===m),'usd'),r:sum(S.filter(x=>x.month===m),'pkr')}));const mx=Math.max(1,...vals.map(x=>x.v));return `<div class="panel pinfo"><h3>Received by month</h3>${xBarsX(vals.map((x,i)=>({l:mShort(x.m),f:mx?x.v/mx:0,col:RC[i%RC.length],val:fmtUSD(x.v)+' · '+fmtRs(x.r)})))}</div>`})()}</div>
   ${canEdit?`<form class="panel" id="stF" novalidate><h3>Add a settlement</h3><div class="form">
    <label>Manufacturer<select id="s_make"><option>Yutong</option><option>Weichai</option></select></label>
    <label>Month<input type="month" id="s_month" value="${nowM()}" min="${START}"></label>
