@@ -11,6 +11,6 @@ A single-page dashboard for the After-Sales Bus Division: income against target 
 
 Open it through any static web server (GitHub Pages, or `python3 -m http.server` in this folder, then visit http://localhost:8000). Opening `index.html` straight from disk will not load `data.json` in most browsers.
 
-## View-only copy
+## Data entry in this copy
 
-This copy is view-only. Dashboards, filters and CSV/Excel export work. Data entry, claim editing and approvals need the live app's database, so those pages show a short "view-only" notice here.
+All pages work here, including MRM entry, claims entry, Edit, Approve, approvals and settings. Entries are saved in the browser you use (localStorage), so each person and each browser keeps its own entries. They are not shared with other users or with the live app.

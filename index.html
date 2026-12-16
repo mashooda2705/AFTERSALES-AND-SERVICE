@@ -1036,6 +1036,33 @@ body.th-clay .maphero::before,body.th-clay .maphero::after,body.th-clay .gaugebo
 
 .rowact{white-space:nowrap;text-align:left!important}.rowact .btn{padding:4px 10px;font-size:12px;margin-left:4px;min-height:0}
 </style>
+<script>
+/* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
+if(!window.claude){(function(){
+const K='asapp_db_v1';let S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
+const L=[];const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){console.warn(e)}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const split=p=>{const i=p.indexOf('/');return [p.slice(0,i),p.slice(i+1)]};
+const fire=()=>setTimeout(()=>L.forEach(f=>f()),0);
+const docSnap=(c,id)=>({id,exists:!!(S[c]&&S[c][id]),data:()=>S[c]&&S[c][id]?clone(S[c][id]):undefined});
+function coll(c,ord,lim){return {
+  orderBy(f,dir){return coll(c,{f,dir},lim)},limit(n){return coll(c,ord,n)},
+  doc(id){return docRef(c+'/'+id)},
+  async add(d){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);(S[c]=S[c]||{})[id]=clone(d);save();fire();return docRef(c+'/'+id)},
+  onSnapshot(cb){const run=()=>{let ids=Object.keys(S[c]||{});let docs=ids.map(id=>docSnap(c,id));
+    if(ord)docs.sort((a,b)=>{const x=a.data()[ord.f]??'',y=b.data()[ord.f]??'';return (x<y?-1:x>y?1:0)*(ord.dir==='desc'?-1:1)});
+    if(lim)docs=docs.slice(0,lim);cb({docs,size:docs.length,empty:!docs.length})};L.push(run);run();return ()=>{const i=L.indexOf(run);if(i>=0)L.splice(i,1)}}}}
+function docRef(path){const [c,id]=split(path);return {id,
+  async set(d){(S[c]=S[c]||{})[id]=clone(d);save();fire()},
+  async get(){return docSnap(c,id)},
+  async delete(){if(S[c])delete S[c][id];save();fire()},
+  onSnapshot(cb){const run=()=>cb(docSnap(c,id));L.push(run);run();return ()=>{const i=L.indexOf(run);if(i>=0)L.splice(i,1)}}}}
+const db={doc:docRef,collection:c=>coll(c)};
+const user={id:async()=>'demo',canEdit:async()=>true,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:i==='demo'?'Head office':''}])),search:async()=>[]};
+window.claude={use:async k=>{if(k==='db')return db;if(k==='user')return user;throw Object.assign(new Error('not available'),{code:'unavailable'})}};
+window.addEventListener('storage',e=>{if(e.key===K){try{S=JSON.parse(e.newValue)||{}}catch(_){S={}}fire()}});
+})()}
+</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
