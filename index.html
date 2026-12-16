@@ -1607,7 +1607,7 @@ function cluster(d){
         <div class="lcdr"><span>TARGET</span><b>${d.target==null?'–':esc(fmtRs(d.target))}</b></div>
         <div class="lcdr"><span>${(d.surplus||0)>=0?'SURPLUS':'DEFICIT'}</span><b class="${(d.surplus||0)<0?'lneg':'lpos'}">${d.surplus==null?'–':esc(fmtRs(Math.abs(d.surplus)))}</b></div></div>
     </div>
-    <div class="clbig">${W(tach,'Productivity',null,'big',pc(d.prod),esc(fmtN(d.cons||0))+' / '+esc(fmtN(d.avail||0))+' hrs')}</div>
+    <div class="clbig">${W(tach,'Productivity',null,'big',pc(d.prod),esc(fmtN(d.cons||0))+' / '+esc(fmtN(d.avail||0))+' hrs · '+(d.techs??'–')+(d.techs===1?' technician':' technicians'))}</div>
    </div>
    <div class="clsmrow">
     ${W(sm(d.cAch,'Cash'),'Cash',d.cAch,'',null,S2(d.cA,d.cT),'Cash labour')}
@@ -1799,7 +1799,7 @@ VIEWS.overview=()=>{
   </section>`:''}
   ${cluster({annual:!!P.annual,x:x.p,income:A.overall,target:T.overall,surplus:x.d,prod:A.prod,prodT:CFG.prodTarget||null,fuel:Tyr.overall?Ay.overall/Tyr.overall:null,yInc:Ay.overall,yT:Tyr.overall,
     veh:A.veh,vehT:T.veh,vehA:vA,cA:A.cash,cT:T.cash,cAch:ach(A.cash,T.cash).p,wA:A.warranty,wT:T.warranty,wAch:ach(A.warranty,T.warranty).p,
-    lA:A.labour,lT:T.labour,lAch:ach(A.labour,T.labour).p,pA:A.parts,pT:T.parts,pAch:ach(A.parts,T.parts).p,wl:A.wLabour,wp:A.wParts,cons:A.cons,avail:A.avail,
+    lA:A.labour,lT:T.labour,lAch:ach(A.labour,T.labour).p,pA:A.parts,pT:T.parts,pAch:ach(A.parts,T.parts).p,wl:A.wLabour,wp:A.wParts,cons:A.cons,avail:A.avail,techs:R.reduce((t,r)=>t+num(rcfg(r).techs),0),
     onT:regRows.filter(r=>r.p>=1).length,nReg:regRows.length,alerts:alerts.length})}
   ${ALL?`<div class="rg5">${partGrid('Cash vs target',mk('cash',fmtRs))}${partGrid('Warranty vs target',mk('warranty',fmtRs))}${partGrid('Labour vs target',mk('labour',fmtRs))}${partGrid('Parts vs target',mk('parts',fmtRs))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN))}</div>`:''}
   ${F.mode==='ytd'?`<div class="panel pinfo"><h3>Monthly income vs target</h3>${xBarsX(TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return {l:mShort(x.m),p,cls:stCls(p),val:pct(p),sub:fmtRs(x.a.overall),tg:x.t.overall==null?'–':fmtRs(x.t.overall)}}))}</div>`:''}
