@@ -1446,8 +1446,8 @@ const stBadge=s=>`<span class="badge ${s==='Rejected'?'red':s==='Approved'?'ok':
 /* ---------- navigation ---------- */
 const PAGES=[
  ['Analytics',[['overview','Executive dashboard'],['regions','Region-wise performance'],['productivity','Productivity']]],
- ['Yutong warranty',[['warranty','Yutong analytics'],['yutong-analysis','Yutong claims analysis'],['yutong-claims','Yutong claims data']]],
- ['Weichai warranty',[['weichai','Weichai analytics'],['weichai-analysis','Weichai claims analysis'],['weichai-claims','Weichai claims data']]],
+ ['Yutong warranty',[['warranty','Yutong analytics'],['yutong-analysis','Yutong fault analysis'],['yutong-claims','Yutong claims data']]],
+ ['Weichai warranty',[['weichai','Weichai analytics'],['weichai-analysis','Weichai fault analysis'],['weichai-claims','Weichai claims data']]],
  ['Settlements',[['settlements','Settlements']]],
  ['Data entry',[['mrm-entry','MRM data entry'],['claims-entry','Warranty claims entry'],['approvals','Head office approvals']]],
  ['Admin',[['export','Export data'],['settings','Settings and targets']]]];
@@ -1926,7 +1926,7 @@ function wFiltered(){
 const ftKey=f=>(f||'Not recorded').trim().toLowerCase().replace(/\s+/g,' ');
 VIEWS.warranty=()=>{
   W.make=page.startsWith('weichai')?'Weichai':'Yutong';const AN=page.endsWith('-analysis');if(W.make==='Weichai')W.ytype='all';const YU=W.make==='Yutong';
-  $('#sub').textContent=fyLabel(nowM())+' · '+(YU?'Yutong · CMI and Repair':'Weichai')+(AN?' · claims analysis':'');
+  $('#sub').textContent=fyLabel(nowM())+' · '+(YU?'Yutong · CMI and Repair':'Weichai')+(AN?' · fault analysis':'');
   const cl=wFiltered(),sum=k=>cl.reduce((s,c)=>s+(c[k]||0),0),tot=sum('total');
   const fy0=fyStartOf(nowM()),months=range(fy0,nowM());
   const regs=REG();
@@ -1964,17 +1964,17 @@ function shortFault(t){if(!t)return 'Not recorded';let s=String(t).replace(/\([^
  s=s.toLowerCase().replace(/\b(ac|led|usb|abs|ecu|rhs|lhs|cmi)\b/g,m=>m.toUpperCase());const w=s.split(' ');if(w.length>6)s=w.slice(0,6).join(' ');return s.charAt(0).toUpperCase()+s.slice(1)}
 function claimsAnalysis(cl,fk='fault'){
   const rep=cl.filter(c=>c.type!=='CMI').map(c=>({...c,fault:c[fk]||c.fault}));
-  if(!rep.length)return `<div class="panel"><h3>Claims analysis</h3><div class="empty">No repair or Weichai claims for these filters.</div></div>`;
-  const F={};rep.forEach(c=>{const sf=shortFault(c.fault);const k=sf.toLowerCase();F[k]=F[k]||{f:sf,n:0,v:0,m:{},type:c.type};F[k].n++;F[k].v+=c.total;F[k].m[c.sheetMonth]=(F[k].m[c.sheetMonth]||0)+1});
+  if(!rep.length)return `<div class="panel"><h3>Fault analysis</h3><div class="empty">No repair or Weichai claims for these filters.</div></div>`;
+  const F={};rep.forEach(c=>{const sf=shortFault(c.fault);const k=sf.toLowerCase();F[k]=F[k]||{f:sf,n:0,v:0,hv:false,m:{},type:c.type};F[k].n++;if(c.total){F[k].v+=c.total;F[k].hv=true}F[k].m[c.sheetMonth]=(F[k].m[c.sheetMonth]||0)+1});
   const top=Object.values(F).sort((a,b)=>b.n-a.n||b.v-a.v).slice(0,10);
   const ms=[...new Set(rep.map(c=>c.sheetMonth))].sort();const mx=Math.max(1,...top.flatMap(f=>Object.values(f.m)));
   const V={};cl.forEach(c=>{if(!c.vin)return;(V[c.vin]=V[c.vin]||[]).push(c)});
   const rv=Object.entries(V).filter(([,a])=>a.length>1).sort((a,b)=>b[1].length-a[1].length).slice(0,10);
   const sh=s=>s.length>34?s.slice(0,32)+'…':s;
-  return `<div class="panel"><h2>Claims analysis</h2><div class="grid" style="grid-template-columns:1fr">
-   <div><h3>${fk==='part'?'Most claimed parts':'Most repeated faults'}</h3>${hbars(top.map(f=>({l:sh(f.f),v:f.n,txt:f.n+' · '+both(f.v)})),{fmt:fmtN})}</div>
+  return `<div class="panel"><h2>Fault analysis</h2><div class="grid" style="grid-template-columns:1fr">
+   <div><h3>${fk==='part'?'Most claimed parts':'Most repeated faults'}</h3><div class="scroll"><table class="stack ftab"><thead><tr><th class="l">${fk==='part'?'Part':'Fault'}</th><th class="l" style="width:40%"></th><th>Claims</th><th>Amount (Rs)</th></tr></thead><tbody>${top.map(f=>`<tr><td class="l">${esc(sh(f.f))}</td><td class="l"><div class="xt"><i style="width:${(f.n/top[0].n*100).toFixed(1)}%;background:#6c4fd0"></i></div></td><td><b>${f.n}</b></td><td>${f.hv?esc(fmtN(Math.round(f.v*CFG.fx))):'–'}</td></tr>`).join('')}</tbody></table></div></div>
    ${W.month!=='all'?'':`<div><h3>Repeat faults by month</h3><div class="scroll"><table class="heat"><thead><tr><th class="l">Fault</th>${ms.map(m=>`<th>${mShort(m)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${top.map(f=>`<tr><td class="l">${esc(sh(f.f))}</td>${ms.map(m=>{const n=f.m[m]||0;return `<td style="background:${n?`rgba(242,194,0,${.2+.8*n/mx})`:'transparent'}">${n||''}</td>`}).join('')}<td><b>${f.n}</b></td></tr>`).join('')}</tbody></table></div></div>`}</div>
-   <h3 style="margin-top:18px">Vehicles with repeat claims</h3>${rv.length?`<div class="scroll"><table class="stack"><thead><tr><th>VIN</th><th>Claims</th><th class="l">Faults</th><th>Value</th></tr></thead><tbody>${rv.map(([v,a])=>`<tr><td>${esc(v)}</td><td>${a.length}</td><td class="l">${esc([...new Set(a.map(c=>c.type==='CMI'?'CMI service':shortFault(c[fk]||c.fault)))].join(', '))}</td><td>${both(a.reduce((s,c)=>s+c.total,0))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No vehicle has more than one claim for these filters.</div>'}</div>`;
+   <h3 style="margin-top:18px">Vehicles with repeat claims</h3>${rv.length?`<div class="scroll"><table class="stack"><thead><tr><th>VIN</th><th>Claims</th><th class="l">Faults</th><th>Value</th></tr></thead><tbody>${rv.map(([v,a])=>`<tr><td>${esc(v)}</td><td>${a.length}</td><td class="l">${esc([...new Set(a.map(c=>c.type==='CMI'?'CMI service':shortFault(c[fk]||c.fault)))].join(', '))}</td><td>${a.some(c=>c.total)?both(a.reduce((s,c)=>s+(c.total||0),0)):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No vehicle has more than one claim for these filters.</div>'}</div>`;
 }
 AFTER.warranty=()=>{
   document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W[b.dataset.w]=b.dataset.v;if(b.dataset.w==='make'&&b.dataset.v==='Weichai')W.ytype='all';W.page=0;go()});
