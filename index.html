@@ -2343,7 +2343,7 @@ AFTER.approvals=()=>{
 /* Settings */
 let NAMES={};
 VIEWS.settings=()=>{
-  $('#sub').textContent=ME.admin?'Regions, targets, rates and who enters data for which region.':'Only Editors of this app can change settings.';
+  $('#sub').textContent=ME.admin?'Regions, targets and rates.':'Only Editors of this app can change settings.';
   const dis=ME.admin&&db?'':'disabled';const R=CFG.rates;
   return `<div class="panel"><h3>Year and rates</h3><div class="form">
    <label>Financial year starts in<select id="sFy" ${dis}>${MN.map((m,i)=>`<option value="${i+1}" ${CFG.fyStart===i+1?'selected':''}>${m}</option>`).join('')}</select></label>
@@ -2356,9 +2356,6 @@ VIEWS.settings=()=>{
   <div class="panel"><h3>Regions, technicians and monthly targets</h3><div class="scroll"><table><thead><tr><th>Region</th><th>Technicians</th><th>Vehicles / month</th><th>Cash labour</th><th>Warranty labour</th><th>Warranty parts</th><th>Income / month</th>${dis?'':'<th></th>'}</tr></thead><tbody>
    ${CFG.regions.map((r,i)=>`<tr><td><input type="text" data-rgi="${i}" data-k="name" value="${esc(r.name)}" ${dis} style="width:120px"></td><td><input type="number" data-rgi="${i}" data-k="techs" value="${esc(r.techs??'')}" ${dis} style="width:80px"></td>${['vehicles','cashLabour','wLabour','wParts'].map(k=>`<td><input type="number" data-rgi="${i}" data-t="${k}" value="${esc(r.targets?.[k]??'')}" ${dis} style="width:120px"></td>`).join('')}<td>${fmtRs(['cashLabour','wLabour','wParts'].reduce((s,k)=>s+num(r.targets?.[k]),0))}</td>${dis?'':`<td><button class="btn" data-del="${i}">Remove</button></td>`}</tr>`).join('')}</tbody></table></div>
    ${dis?'':'<div class="actions" style="margin-top:10px"><button class="btn" id="sAddR">Add region</button></div>'}</div>
-  <div class="panel"><h3>People and regions</h3><p class="note">Share the app as Contributor for regional entry and as Editor for head office. Assign each regional person their region so their forms lock to it.</p>
-   ${Object.keys(CFG.users).length?`<div class="scroll"><table><thead><tr><th>Person</th><th>Region</th>${dis?'':'<th></th>'}</tr></thead><tbody>${Object.entries(CFG.users).map(([id,u])=>`<tr><td>${esc(NAMES[id]||'Someone')}</td><td><select data-ur="${esc(id)}" ${dis}><option value="">Head office / all</option>${REG().map(r=>`<option ${u.region===r?'selected':''}>${esc(r)}</option>`).join('')}</select></td>${dis?'':`<td><button class="btn" data-ud="${esc(id)}">Remove</button></td>`}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No one assigned yet.</div>'}
-   ${dis?'':`<div class="actions" style="margin-top:12px"><input type="search" id="uQ" placeholder="Find a colleague by name" aria-label="Find a colleague"><div id="uRes" class="chips"></div></div>`}</div>
   ${dis?'':'<div class="actions"><button class="btn pri" id="sSave">Save settings</button></div>'}`;
 };
 AFTER.settings=()=>{
@@ -2368,7 +2365,7 @@ AFTER.settings=()=>{
   $('#sAddR').onclick=()=>{draft.regions.push({name:'New region',techs:null,targets:{}});CFG=draft;go()};
   document.querySelectorAll('[data-ur]').forEach(s=>s.onchange=()=>{draft.users[s.dataset.ur]={region:s.value||null}});
   document.querySelectorAll('[data-ud]').forEach(b=>b.onclick=()=>{delete draft.users[b.dataset.ud];saveCfg(draft)});
-  const q=$('#uQ');let t;q.onfocus=q.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{if(!user?.search){$('#uRes').textContent='Search is not available.';return}const hits=await user.search(q.value||'').catch(()=>[]);
+  const q=$('#uQ');let t;if(q)q.onfocus=q.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{if(!user?.search){$('#uRes').textContent='Search is not available.';return}const hits=await user.search(q.value||'').catch(()=>[]);
     $('#uRes').innerHTML='';(hits||[]).slice(0,8).forEach(h=>{const b=document.createElement('button');b.className='pill';b.textContent='+ '+(h.name||'Someone');b.onclick=()=>{draft.users[h.id]={region:null};NAMES[h.id]=h.name;saveCfg(draft)};$('#uRes').appendChild(b)})},250)};
   $('#sSave').onclick=()=>{const v=id=>$(id).value;Object.assign(draft,{fyStart:+v('#sFy'),fx:+v('#sFx')||280,prodTarget:null,rates:{cash:+v('#sRc')||2500,warranty:+v('#sRw')||5600,wastage:(+v('#sRa')||0)/100,days:+v('#sRd')||22,hours:+v('#sRh')||8}});
     if(draft.regions.some(r=>!r.name)){toast('Every region needs a name.');return}saveCfg(draft)};
