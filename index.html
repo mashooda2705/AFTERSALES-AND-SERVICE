@@ -1120,6 +1120,20 @@ body.one-reg .xr,body.one-mon .xm,.xr1{display:none!important}
 .dgb{display:block;color:#9fb3c2;font-size:11.5px;margin-top:2px;text-align:center}
 @media(max-width:700px){.cluster.one .clsmrow{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 body[data-pg=overview] .rp small{display:none}
+
+.rg5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:stretch}
+.rg5>.panel{margin:0!important;height:100%;box-sizing:border-box}
+.rg5 .xb{grid-template-columns:minmax(70px,1fr) auto}
+.rg5 .xv{display:grid!important;grid-template-columns:64px 72px 124px;justify-items:end;align-items:baseline;gap:0 8px;white-space:nowrap}
+.rg5 .xv small{margin:0!important}
+.rg5 .xv b:only-of-type{grid-column:1}
+@media(max-width:760px){.rg5{grid-template-columns:1fr}.rg5 .xv{grid-template-columns:54px 62px 112px}}
+.cluster.one .clsmrow{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:700px){.cluster.one .clsmrow{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:430px){.cluster.one .clsmrow{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.cluster.mini .mrow{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px}.cluster.mini .mrow .dg svg{max-width:100%;height:auto}
+@media(max-width:1100px){.cluster.mini .mrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:600px){.cluster.mini .mrow{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -1779,7 +1793,7 @@ VIEWS.overview=()=>{
     veh:A.veh,vehT:T.veh,vehA:vA,cA:A.cash,cT:T.cash,cAch:ach(A.cash,T.cash).p,wA:A.warranty,wT:T.warranty,wAch:ach(A.warranty,T.warranty).p,
     lA:A.labour,lT:T.labour,lAch:ach(A.labour,T.labour).p,pA:A.parts,pT:T.parts,pAch:ach(A.parts,T.parts).p,wl:A.wLabour,wp:A.wParts,cons:A.cons,avail:A.avail,
     onT:regRows.filter(r=>r.p>=1).length,nReg:regRows.length,alerts:alerts.length})}
-  ${ALL?`<div class="grid g3">${partGrid('Cash vs target',mk('cash',fmtRs))}${partGrid('Warranty vs target',mk('warranty',fmtRs))}${partGrid('Labour vs target',mk('labour',fmtRs))}</div><div class="grid g2">${partGrid('Parts vs target',mk('parts',fmtRs))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN))}</div>`:''}
+  ${ALL?`<div class="rg5">${partGrid('Cash vs target',mk('cash',fmtRs))}${partGrid('Warranty vs target',mk('warranty',fmtRs))}${partGrid('Labour vs target',mk('labour',fmtRs))}${partGrid('Parts vs target',mk('parts',fmtRs))}${partGrid('Vehicles repaired vs target',mk('veh',fmtN))}</div>`:''}
   ${F.mode==='ytd'?`<div class="panel pinfo"><h3>Monthly income vs target</h3>${xBarsX(TMx.map(x=>{const p=q(x.a.overall,x.t.overall);return {l:mShort(x.m),p,cls:stCls(p),val:pct(p),sub:fmtRs(x.a.overall),tg:x.t.overall==null?'–':fmtRs(x.t.overall)}}))}</div>`:''}
   <div class="panel pinfo"><h3>Job cards by type</h3>${jc.map(([n,v,c])=>`<div class="beam"><span>${esc(n)}</span>${pBeam(v,mxJ,c)}<b>${fmtN(v)}</b></div>`).join('')}<div class="beam tgrow"><span>Total</span><span></span><b>${fmtN(A.veh)}<small class="tg"> / Target ${fmtN(T.veh)}</small></b></div></div>`;
 };
@@ -1799,16 +1813,14 @@ VIEWS.regions=()=>{
   const q=(a,t)=>ach(a,t).p;
   const prow=sub.reg==='all'?REG().map(r=>({l:r,a:agg([r],P.months,P.annual),t:tgt([r],P.tn)})):trendMonths(P).map(m=>({l:mShort(m),a:agg(fr,[m]),t:tgt(fr,1)}));
   const pr=(k,f)=>prow.map(({l,a,t})=>{const p=q(a[k],t[k]);return {l,p,val:pct(p),cls:stCls(p),sub:f(a[k]),tg:t[k]==null?'–':f(t[k])}});
-  const pinfoR=`<div class="grid g3">${partGrid('Overall income vs target',pr('overall',fmtRs),r=>pTank(Math.min(r.p||0,1.5)/1.5,stc(r.p)))}${partGrid('Parts vs target',pr('wParts',fmtRs),r=>pFilt(r.p))}${partGrid('Labour vs target',pr('labour',fmtRs),r=>pThermo(r.p))}</div>`;
-  const sl=(a,t)=>fmtRs(a)+' / '+(t==null?'–':fmtRs(t));const mc0=miniCluster([{t:'Overall income',p:fx.p,sub:sl(FA.overall,FT.overall)},{t:'Cash',p:q(FA.cash,FT.cash),sub:sl(FA.cash,FT.cash)},{t:'Warranty labour',p:q(FA.wLabour,FT.wLabour),sub:sl(FA.wLabour,FT.wLabour)},{t:'Parts',p:q(FA.wParts,FT.wParts),sub:sl(FA.wParts,FT.wParts)},{t:'Vehicles repaired',p:q(FA.veh,FT.veh),sub:fmtN(FA.veh)+' / '+fmtN(FT.veh)},{t:'Productivity',p:FA.prod,max:120,zones:[[100,120,'#ff3b30']],sub:fmtN(FA.cons)+' / '+fmtN(FA.avail)+' hrs'}],'Region gauges');const mc=mc0+pinfoR;
+  const pinfoR=`<div class="rg5">${partGrid('Cash vs target',pr('cash',fmtRs))}${partGrid('Warranty vs target',pr('warranty',fmtRs))}${partGrid('Labour vs target',pr('labour',fmtRs))}${partGrid('Parts vs target',pr('parts',fmtRs))}${partGrid('Vehicles repaired vs target',pr('veh',fmtN))}</div>`;
+  const sl=(a,t)=>fmtRs(a)+' / '+(t==null?'–':fmtRs(t));const mc0=miniCluster([{t:'Overall income',p:fx.p,sub:sl(FA.overall,FT.overall)},{t:'Cash',p:q(FA.cash,FT.cash),sub:sl(FA.cash,FT.cash)},{t:'Warranty',p:q(FA.warranty,FT.warranty),sub:sl(FA.warranty,FT.warranty)},{t:'Labour',p:q(FA.labour,FT.labour),sub:sl(FA.labour,FT.labour)},{t:'Parts',p:q(FA.parts,FT.parts),sub:sl(FA.parts,FT.parts)},{t:'Vehicles',p:q(FA.veh,FT.veh),sub:fmtN(FA.veh)+' / '+fmtN(FT.veh)},{t:'Productivity',p:FA.prod,max:120,zones:[[100,120,'#ff3b30']],sub:fmtN(FA.cons)+' / '+fmtN(FA.avail)+' hrs'}],'Region gauges');const mc=mc0+pinfoR;
   const tabs=tabs0+`<div class="panel maphero ${sub.reg==='all'?'':'xr1'}"><div class="mapband"><div>${mapViz(mrows,{click:true,sel:sub.reg==='all'?null:sub.reg,routes:sub.reg==='all'})}</div>
    <div style="display:grid;gap:14px"><div class="mh"><h3 style="font-size:26px">${sub.reg==='all'?'All regions':esc(sub.reg)}</h3><span class="chip ${stCls(fx.p)}">${fx.p==null?'':esc(fx.txt)+' of target'}</span></div>
-   <div class="bigstat"><div><small>Overall income</small><b>${esc(fmtRs(FA.overall))}</b></div><div><small>${(fx.d||0)>=0?'Surplus':'Deficit'}</small><b style="color:${(fx.d||0)<0?'var(--red)':'var(--ok)'}">${fx.d==null?'–':esc(fmtRs(Math.abs(fx.d)))}</b></div>
-   <div><small>Vehicles repaired</small><b>${fmtN(FA.veh)}</b></div><div><small>Productivity</small><b>${pct(FA.prod)}</b></div></div></div></div></div>`;
+   </div></div></div>`;
   if(sub.reg==='all'){
     const rows=REG().map(r=>({r,a:agg([r],P.months,P.annual),t:tgt([r],P.tn)}));const tot={r:'Network',a:agg(REG(),P.months,P.annual),t:tgt(REG(),P.tn)};
-    return tabs+mc+`<div class="rgcards">${rows.map(({r,a,t})=>{const x=ach(a.overall,t.overall);return `<button class="rgc" data-r="${esc(r)}" style="cursor:pointer"><b>${esc(r)}</b>${ring(x.p,96)}<span class="num" style="font-size:22px;font-weight:800">${esc(fmtRs(a.overall))}</span><span class="note">of ${t.overall==null?'–':esc(fmtRs(t.overall))}</span><span class="${(x.d||0)<0?'neg':'pos'}" style="font-weight:700;font-size:14px">${x.d==null?'':(x.d>=0?'+':'')+esc(fmtRs(x.d))}</span></button>`}).join('')}</div>
-    <div class="panel"><h3>Region race · overall income against target</h3>${raceTrack(rows.map(({r,a,t})=>{const q=ach(a.overall,t.overall);return {l:r,p:q.p,txt:q.txt,sub:fmtRs(a.overall)}}).sort((x,y)=>(y.p||0)-(x.p||0)))}</div>
+    return tabs+mc+`    <div class="panel"><h3>Region race · overall income against target</h3>${raceTrack(rows.map(({r,a,t})=>{const q=ach(a.overall,t.overall);return {l:r,p:q.p,txt:q.txt,sub:fmtRs(a.overall)}}).sort((x,y)=>(y.p||0)-(x.p||0)))}</div>
     <div class="panel"><h3>All-region comparison · ${esc(P.short)}</h3><div class="scroll"><table>
     <thead><tr><th>Region</th><th>Overall</th><th>Target</th><th>Ach.</th><th>Surplus / deficit</th><th>Cash labour</th><th>Ach.</th><th>Warranty labour</th><th>Ach.</th><th>Warranty parts</th><th>Ach.</th><th>Vehicles</th><th>Ach.</th><th>Productivity</th></tr></thead>
     <tbody>${[...rows,tot].map(({r,a,t},i)=>{const x=ach(a.overall,t.overall);const c=(v,tt)=>{const q=ach(v,tt);return `<td class="${(q.d||0)<0?'neg':''}">${esc(q.txt)}</td>`};return `<tr class="${i===rows.length?'tot':''}"><td>${esc(r)}</td><td>${fmtRs(a.overall)}</td><td>${t.overall==null?'–':fmtRs(t.overall)}</td><td class="${(x.d||0)<0?'neg':''}"><b>${esc(x.txt)}</b></td><td class="${(x.d||0)<0?'neg':''}">${x.d==null?'–':fmtRs(x.d)}</td>
