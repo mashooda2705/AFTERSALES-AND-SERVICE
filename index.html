@@ -2352,7 +2352,6 @@ VIEWS.settings=()=>{
    <label>Wastage allowance (%)<input type="number" id="sRa" value="${R.wastage*100}" ${dis}></label>
    <label>Working days a month<input type="number" id="sRd" value="${R.days}" ${dis}></label>
    <label>Hours a day<input type="number" id="sRh" value="${R.hours}" ${dis}></label>
-   <label>Productivity target (%)<input type="number" id="sPt" value="${CFG.prodTarget!=null?CFG.prodTarget*100:''}" placeholder="Not set" ${dis}></label>
    <label>PKR per USD<input type="number" id="sFx" value="${CFG.fx}" ${dis}></label></div></div>
   <div class="panel"><h3>Regions, technicians and monthly targets</h3><div class="scroll"><table><thead><tr><th>Region</th><th>Technicians</th><th>Vehicles / month</th><th>Cash labour</th><th>Warranty labour</th><th>Warranty parts</th><th>Income / month</th>${dis?'':'<th></th>'}</tr></thead><tbody>
    ${CFG.regions.map((r,i)=>`<tr><td><input type="text" data-rgi="${i}" data-k="name" value="${esc(r.name)}" ${dis} style="width:120px"></td><td><input type="number" data-rgi="${i}" data-k="techs" value="${esc(r.techs??'')}" ${dis} style="width:80px"></td>${['vehicles','cashLabour','wLabour','wParts'].map(k=>`<td><input type="number" data-rgi="${i}" data-t="${k}" value="${esc(r.targets?.[k]??'')}" ${dis} style="width:120px"></td>`).join('')}<td>${fmtRs(['cashLabour','wLabour','wParts'].reduce((s,k)=>s+num(r.targets?.[k]),0))}</td>${dis?'':`<td><button class="btn" data-del="${i}">Remove</button></td>`}</tr>`).join('')}</tbody></table></div>
@@ -2371,7 +2370,7 @@ AFTER.settings=()=>{
   document.querySelectorAll('[data-ud]').forEach(b=>b.onclick=()=>{delete draft.users[b.dataset.ud];saveCfg(draft)});
   const q=$('#uQ');let t;q.onfocus=q.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{if(!user?.search){$('#uRes').textContent='Search is not available.';return}const hits=await user.search(q.value||'').catch(()=>[]);
     $('#uRes').innerHTML='';(hits||[]).slice(0,8).forEach(h=>{const b=document.createElement('button');b.className='pill';b.textContent='+ '+(h.name||'Someone');b.onclick=()=>{draft.users[h.id]={region:null};NAMES[h.id]=h.name;saveCfg(draft)};$('#uRes').appendChild(b)})},250)};
-  $('#sSave').onclick=()=>{const v=id=>$(id).value;Object.assign(draft,{fyStart:+v('#sFy'),fx:+v('#sFx')||280,prodTarget:v('#sPt')===''?null:+v('#sPt')/100,rates:{cash:+v('#sRc')||2500,warranty:+v('#sRw')||5600,wastage:(+v('#sRa')||0)/100,days:+v('#sRd')||22,hours:+v('#sRh')||8}});
+  $('#sSave').onclick=()=>{const v=id=>$(id).value;Object.assign(draft,{fyStart:+v('#sFy'),fx:+v('#sFx')||280,prodTarget:null,rates:{cash:+v('#sRc')||2500,warranty:+v('#sRw')||5600,wastage:(+v('#sRa')||0)/100,days:+v('#sRd')||22,hours:+v('#sRh')||8}});
     if(draft.regions.some(r=>!r.name)){toast('Every region needs a name.');return}saveCfg(draft)};
 };
 async function saveCfg(c){try{const body={fyStart:c.fyStart,fx:c.fx,prodTarget:c.prodTarget,rates:c.rates,regions:c.regions,users:c.users,updatedAt:new Date().toISOString(),updatedBy:ME.id};
