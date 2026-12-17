@@ -57,17 +57,19 @@ function loader(force){return new Promise(res=>{const g=shell(`<h2>${force?'Repl
 /* ---------- start-up ---------- */
 const READY=(async()=>{
   if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
-  let {data:{session}}=await sb.auth.getSession();
+  let p;
+  if(C.noLogin){UID=localStorage.getItem('asUid')||('web-'+Math.random().toString(36).slice(2,10));localStorage.setItem('asUid',UID);p={id:UID,role:'admin',name:'',active:true}}
+  else{let {data:{session}}=await sb.auth.getSession();
   if(inviteLink&&session){await setPassword()}
   if(!session)session=await loginForm();
   UID=session.user.id;
-  const {data:p,error}=await sb.from('profiles').select('*').eq('id',UID).maybeSingle();
-  if(error||!p||!p.active)await stop('No access yet','Your email is not on the access list. Ask head office to add you.');
+  const r=await sb.from('profiles').select('*').eq('id',UID).maybeSingle();p=r.data;
+  if(r.error||!p||!p.active)await stop('No access yet','Your email is not on the access list. Ask head office to add you.')}
   PROF=p;document.body.classList.toggle('as-viewer',p.role==='viewer');
   let d=await baseData();
   if(new URLSearchParams(location.search).has('load')&&p.role==='admin'){const nd=await loader(true);if(nd)d=nd}
   if(!d){if(p.role!=='admin')await stop('Not ready yet','Head office has not loaded the data yet.');d=await loader(false)}
-  closeGate();addUserBar();return d})();
+  closeGate();if(!C.noLogin)addUserBar();return d})();
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload();if(ev==='PASSWORD_RECOVERY')setPassword()});
 function addUserBar(){const t=()=>document.querySelector('.tools')||document.querySelector('.row1');const add=()=>{const h=t();if(!h){setTimeout(add,200);return}
   const s=document.createElement('span');s.className='asUser';s.innerHTML=`<span>${esc(PROF.name||PROF.email)}${PROF.region?' · '+esc(PROF.region):PROF.role==='admin'?' · Head office':''}</span><button class="btn sm" id="asOut">Sign out</button>`;h.appendChild(s);
@@ -84,7 +86,7 @@ const clone=o=>o==null?o:JSON.parse(JSON.stringify(o));
 const split=p=>{const i=p.indexOf('/');return [p.slice(0,i),p.slice(i+1)]};
 const perm=e=>Object.assign(new Error(e.message||'Not allowed'),{code:/row-level|permission|violat/i.test(e.message||'')?'invalid_argument':(e.code||'failed')});
 async function loadCol(c){if(LOADED[c])return LOADED[c];LOADED[c]=(async()=>{let from=0;for(;;){const {data,error}=await sb.from('docs').select('id,data').eq('col',c).range(from,from+999);if(error)throw error;for(const r of data)CACHE[c].set(r.id,r.data);if(data.length<1000)break;from+=1000}})();return LOADED[c]}
-async function loadProfs(){const {data}=await sb.from('profiles').select('id,name,email,role,region');PROFS={};for(const p of data||[])PROFS[p.id]=p}
+async function loadProfs(){if(C.noLogin)return;const {data}=await sb.from('profiles').select('id,name,email,role,region');PROFS={};for(const p of data||[])PROFS[p.id]=p}
 sb.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},pl=>{const r=pl.new&&pl.new.col?pl.new:pl.old;if(!r||!CACHE[r.col])return;
   if(pl.eventType==='DELETE')CACHE[r.col].delete(r.id);else CACHE[r.col].set(r.id,pl.new.data);fire()}).subscribe();
 const snap=(c,id)=>{const has=CACHE[c].has(id);let d=has?clone(CACHE[c].get(id)):undefined;
