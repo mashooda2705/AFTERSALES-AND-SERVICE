@@ -1353,9 +1353,9 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 #pp .cdocs li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #pp .case select,#pp .case input[type=date]{max-width:100%}
 </style>
-<script src="config.js?v=1797591242"></script>
-<script src="supabase.js?v=1797591242"></script>
-<script src="backend.js?v=1797591242"></script>
+<script src="config.js?v=1797591423"></script>
+<script src="supabase.js?v=1797591423"></script>
+<script src="backend.js?v=1797591423"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3024,6 +3024,113 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
 })();
 
 }
+</script>
+<style id="ai-css">
+#aiBtn{position:fixed;right:22px;bottom:22px;z-index:9000;border:0;border-radius:999px;padding:12px 20px;font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;color:#fff;background:linear-gradient(135deg,#1ea0c8,#7a5cff);box-shadow:0 8px 20px rgba(30,160,200,.35),inset 0 -3px 0 rgba(0,0,0,.12);cursor:pointer;letter-spacing:.3px}
+#aiBtn:hover{transform:translateY(-1px)}
+#aiPanel{position:fixed;right:22px;bottom:80px;z-index:9001;width:min(440px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(23,63,80,.22),inset 0 -4px 0 rgba(23,63,80,.06);font-family:Barlow,sans-serif;color:#1d2a32;overflow:hidden}
+#aiPanel.on{display:flex}
+#aiPanel .aih{display:flex;align-items:center;gap:8px;padding:14px 16px;background:linear-gradient(135deg,#1ea0c8,#7a5cff);color:#fff;font:600 17px "Barlow Semi Condensed",sans-serif}
+#aiPanel .aih span{flex:1}
+#aiPanel .aih button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:4px 10px;cursor:pointer;font-size:14px}
+#aiLog{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#f4f7f9}
+.aim{padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.aim.u{align-self:flex-end;background:#1ea0c8;color:#fff;max-width:85%}
+.aim.a{align-self:flex-start;background:#fff;box-shadow:0 1px 3px rgba(34,49,58,.08);max-width:100%}
+.aim.e{background:#fde4e5;color:#a3141a}
+#aiChips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+#aiChips button{border:1px solid #dde4e9;background:#eef3f6;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:#173f50}
+#aiChips button:hover{background:#e3f4fa;border-color:#1ea0c8}
+#aiForm{display:flex;gap:8px;padding:12px 16px 14px}
+#aiQ{flex:1;border:1px solid #dde4e9;border-radius:12px;padding:9px 11px;font:14px Barlow,sans-serif;resize:none;height:42px}
+#aiGo{border:0;border-radius:12px;padding:0 16px;background:#173f50;color:#fff;font-weight:600;cursor:pointer}
+#aiGo:disabled{opacity:.5;cursor:default}
+@media print{#aiBtn,#aiPanel{display:none!important}}
+</style>
+<script id="ai-js">
+(function(){
+  // Ask AI: answers questions about what is on screen.
+  // In the claude.ai app it uses the page's "sample" capability; on the GitHub/Supabase copy it calls
+  // the Supabase Edge Function "ai-ask", which holds the Anthropic API key on the server.
+  var SYS="You are the After-Sales analyst for a Pakistani bus distributor (Bus Division; principal Yutong, engines Weichai). "+
+    "You are given the text of the dashboard page the user is looking at, plus their question. "+
+    "Rules: amounts are PKR unless marked USD. Cash parts is not After-Sales income. Settlements count in the month a claim was approved. "+
+    "Preserved (not approved) claims are unpaid. Use only figures from the page text; never invent numbers. If the page lacks what is needed, say which page or filter to open. "+
+    "Answer short and direct: a one-line answer first, then up to 6 bullet points with figures. Plain text, no tables, no markdown headings.";
+  var CHIPS=["Summarise this page","Top 3 problems","What should I follow up today?","Compare regions","Write a short note for my manager"];
+  var hist=[],busy=false,ctl=null,samplePromise=null;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function sampleNs(){
+    if(!samplePromise)samplePromise=(window.AS_CONFIG&&window.AS_CONFIG.url)?Promise.resolve(null):(window.claude&&window.claude.use?Promise.race([window.claude.use('sample').catch(function(){return null}),new Promise(function(r){setTimeout(function(){r(null)},15000)})]):Promise.resolve(null));
+    return samplePromise;
+  }
+  function pageText(){
+    var v=document.getElementById('view')||document.querySelector('main')||document.body;
+    var t=(v.innerText||'').replace(/\n{3,}/g,'\n\n').trim();
+    var f=[];
+    document.querySelectorAll('select').forEach(function(s){
+      if(s.offsetParent&&s.selectedIndex>=0&&s.options[s.selectedIndex]){var l=s.id||s.name;f.push(l+': '+s.options[s.selectedIndex].text)}
+    });
+    var active=document.querySelector('nav .on, nav .active, .nav .on, .nav .active');
+    return 'Page: '+(active?active.innerText.trim():document.title)+'\nFilters: '+(f.join('; ')||'none')+'\nToday: '+new Date().toDateString()+'\n\n'+t;
+  }
+  function build(q){
+    var ctx=pageText();
+    // whole page text is sent; a dashboard page is far below the model's limits
+    var msgs=hist.slice(-6);
+    msgs=msgs.concat([{role:'user',content:'PAGE TEXT:\n'+ctx+'\n\nQUESTION: '+q}]);
+    return msgs;
+  }
+  async function viaEdge(msgs,onText,signal){
+    var c=window.AS_CONFIG;if(!c||!c.url)throw new Error('AI is not set up for this copy.');
+    var r=await fetch(c.url.replace(/\/$/,'')+'/functions/v1/ai-ask',{method:'POST',signal:signal,
+      headers:{'Content-Type':'application/json',apikey:c.key,Authorization:'Bearer '+c.key},
+      body:JSON.stringify({system:SYS,messages:msgs})});
+    if(!r.ok){var m='AI is not available ('+r.status+').';try{var j=await r.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
+    var reader=r.body.getReader(),dec=new TextDecoder(),txt='';
+    for(;;){var p=await reader.read();if(p.done)break;txt+=dec.decode(p.value,{stream:true});onText(txt)}
+    return txt;
+  }
+  async function viaSample(s,msgs,onText,signal){
+    var all=[{role:'user',content:SYS+'\n\n'+msgs[0].content}].concat(msgs.slice(1));
+    var r=await s(all,{onText:function(o){onText(o.text)},signal:signal,cache:false});
+    return r.text;
+  }
+  async function ask(q){
+    q=(q||'').trim();if(!q||busy)return;
+    busy=true;go.disabled=true;
+    log.appendChild(el('div','aim u',q));
+    var a=el('div','aim a','Thinking…');log.appendChild(a);log.scrollTop=log.scrollHeight;
+    var msgs=build(q);ctl=new AbortController();
+    var show=function(t){a.textContent=t;log.scrollTop=log.scrollHeight};
+    try{
+      var s=await sampleNs(),out;
+      out=s?await viaSample(s,msgs,show,ctl.signal):await viaEdge(msgs,show,ctl.signal);
+      show(out||'(no answer)');
+      hist.push({role:'user',content:q},{role:'assistant',content:out||''});
+    }catch(e){
+      a.className='aim a e';
+      a.textContent=(e&&e.code==='rate_limited')?'Too many questions just now. Try again in a minute.':(e&&e.code==='not_granted')?'AI was not allowed for this page.':(e&&e.message)||'AI request failed.';
+    }finally{busy=false;go.disabled=false;ctl=null}
+  }
+  var btn=el('button',null,'✦ Ask AI');btn.id='aiBtn';
+  var pn=el('div');pn.id='aiPanel';
+  var hd=el('div','aih');hd.appendChild(el('span',null,'✦ After-Sales AI'));
+  var clr=el('button',null,'New');var cls=el('button',null,'✕');hd.appendChild(clr);hd.appendChild(cls);
+  var log=el('div');log.id='aiLog';
+  var chips=el('div');chips.id='aiChips';
+  CHIPS.forEach(function(c){var b=el('button',null,c);b.onclick=function(){ask(c)};chips.appendChild(b)});
+  var fm=el('form');fm.id='aiForm';var qi=el('textarea');qi.id='aiQ';qi.placeholder='Ask about this page…';
+  var go=el('button',null,'Ask');go.id='aiGo';go.type='submit';fm.appendChild(qi);fm.appendChild(go);
+  fm.onsubmit=function(e){e.preventDefault();var v=qi.value;qi.value='';ask(v)};
+  qi.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();fm.onsubmit(e)}};
+  clr.onclick=function(){if(ctl)ctl.abort();hist=[];log.textContent=''};
+  cls.onclick=function(){pn.classList.remove('on')};
+  btn.onclick=function(){pn.classList.toggle('on');if(pn.classList.contains('on'))qi.focus()};
+  pn.appendChild(hd);pn.appendChild(log);pn.appendChild(chips);pn.appendChild(fm);
+  function mount(){document.body.appendChild(btn);document.body.appendChild(pn)}
+  if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+})();
 </script>
 </body>
 </html>
