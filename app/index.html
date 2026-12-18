@@ -1353,9 +1353,9 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 #pp .cdocs li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #pp .case select,#pp .case input[type=date]{max-width:100%}
 </style>
-<script src="config.js?v=1797593876"></script>
-<script src="supabase.js?v=1797593876"></script>
-<script src="backend.js?v=1797593876"></script>
+<script src="config.js?v=1797594210"></script>
+<script src="supabase.js?v=1797594210"></script>
+<script src="backend.js?v=1797594210"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3023,6 +3023,8 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
 
 })();
 
+/* lets Ask AI read every page of the app */
+window.__AS={pages:function(){return PT},render:function(k){var p0=page;page=k;try{return VIEWS[k]?VIEWS[k]():''}finally{page=p0}},charts:CH,page:function(){return page}};
 }
 </script>
 <style id="ai-css">
@@ -3054,6 +3056,7 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
 .aim.a .aidlb{margin-top:8px;border:0;border-radius:10px;padding:8px 14px;font:600 13px Barlow,sans-serif;color:#fff;background:linear-gradient(135deg,#1ea0c8,#7a5cff);cursor:pointer}
 #aiModelRow{padding:8px 16px 0}
 #aiModelRow select{width:100%;border:1px solid #dde4e9;border-radius:10px;padding:6px 8px;font:13px Barlow,sans-serif;background:#fff;color:#173f50}
+.aim.a .aimodel{margin-top:6px;font-size:11px;color:#5f6e77;white-space:normal}
 @media print{#aiBtn,#aiPanel{display:none!important}}
 </style>
 <script id="ai-js">
@@ -3100,11 +3103,8 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
   // ---- Presentations: the AI writes the outline from the page's own figures, the slides are built here in the browser ----
   async function textAI(prompt){
     var s=await sampleNs();
-    if(s){var o=await s([{role:'user',content:prompt}],{cache:false,modelTier:curTier()});return o.text}
-    if(!window.AS_CONFIG||!window.AS_CONFIG.url)throw new Error('AI is not set up for this copy.');
-    var r=await callFn('ask',{messages:[{role:'user',content:prompt}],model:curModel(),task:'slides'},null,'AI is not switched on yet. Head office needs to add the AI key and the ai-ask function in Supabase (see README).');
-    if(!r.ok){var m='AI is not available ('+r.status+').';try{var j=await r.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
-    return await r.text();
+    if(s){var o=await s([{role:'user',content:prompt}],{cache:false,modelTier:curTier()});lastUsed=modelName(curModel());return o.text}
+    return await askEdge({messages:[{role:'user',content:prompt}],task:'slides'},null,null);
   }
   function loadJs(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
   function loadPptx(){if(window.PptxGenJS)return Promise.resolve();
@@ -3203,6 +3203,7 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     busy=true;go.disabled=true;
     log.appendChild(el('div','aim u',q));
     var a=el('div','aim a','Building presentation…');log.appendChild(a);log.scrollTop=log.scrollHeight;
+    lastUsed='';
     try{
       var t1=await textAI(slidesPrompt(q)),o=parseJSON(t1),t2='';
       if(!okDeck(o)){a.textContent='Building presentation… (second try)';
@@ -3220,7 +3221,7 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
       var ol=el('ol');deck.slides.forEach(function(s){ol.appendChild(el('li',null,s.title||'Slide'))});a.appendChild(ol);
       var b=el('button','aidlb','⬇ Download PowerPoint');b.type='button';
       b.onclick=function(){saveFile(name,blob).then(function(){b.textContent='⬇ Download again'}).catch(function(){b.textContent='Download did not start. Try again'})};
-      a.appendChild(b);log.scrollTop=log.scrollHeight;
+      a.appendChild(b);if(lastUsed)a.appendChild(el('div','aimodel','Written by '+lastUsed));log.scrollTop=log.scrollHeight;
     }catch(e){a.className='aim a e';a.textContent=(e&&e.message)||'Could not make the presentation.'}
     finally{busy=false;go.disabled=false}
   }
@@ -3254,10 +3255,25 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     var t=(v.innerText||'').replace(/\n{3,}/g,'\n\n').trim();
     var f=[];
     document.querySelectorAll('select').forEach(function(s){
-      if(s.offsetParent&&s.selectedIndex>=0&&s.options[s.selectedIndex]){var l=s.id||s.name;f.push(l+': '+s.options[s.selectedIndex].text)}
+      if(s.offsetParent&&!s.closest('#aiPanel')&&s.selectedIndex>=0&&s.options[s.selectedIndex]){var l=s.id||s.name;f.push(l+': '+s.options[s.selectedIndex].text)}
     });
-    var active=document.querySelector('nav .on, nav .active, .nav .on, .nav .active');
-    return 'Page: '+(active?active.innerText.trim():document.title)+'\nFilters: '+(f.join('; ')||'none')+'\nToday: '+new Date().toDateString()+'\n\n'+t;
+    var ttl=document.getElementById('ttl'),pg=(ttl&&ttl.textContent.trim())||document.title,other='';
+    try{other=appText()}catch(e){}
+    return 'CURRENT PAGE ON SCREEN: '+pg+'\nFilters: '+(f.join('; ')||'none')+'\nToday: '+new Date().toDateString()+'\n\n'+t+
+      (other?'\n\nALL OTHER PAGES OF THE APP (same filters). Answer from any of these pages directly; never tell the user to open another page when the figures are here:\n\n'+other:'');
+  }
+  // Renders every other page of the app off screen and reads its text, so the AI can answer about the whole app.
+  function appText(){
+    var A=window.__AS;if(!A||!A.pages)return '';
+    var P=A.pages(),cur=A.page(),n0=A.charts.length,out=[],host=document.createElement('div');
+    var SKIP={'mrm-entry':1,'claims-entry':1,'claims-upload':1,settings:1,home:1,'export':1};
+    host.setAttribute('aria-hidden','true');host.style.cssText='position:absolute;left:-99999px;top:0;width:1200px;pointer-events:none';document.body.appendChild(host);
+    try{Object.keys(P).forEach(function(k){if(SKIP[k]||k===cur)return;var t='';
+      try{host.innerHTML=A.render(k);host.querySelectorAll('select,button,input,textarea,script,style').forEach(function(e){e.remove()});
+        t=(host.innerText||'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()}catch(e){}
+      if(t)out.push('=== PAGE: '+P[k]+' ===\n'+(t.length>8000?t.slice(0,8000)+'\n[more rows on this page]':t))})}
+    finally{host.remove();A.charts.length=n0}
+    return out.join('\n\n');
   }
   function build(q){
     var ctx=pageText();
@@ -3266,18 +3282,38 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     msgs=msgs.concat([{role:'user',content:'PAGE TEXT:\n'+ctx+'\n\nQUESTION: '+q}]);
     return msgs;
   }
-  async function viaEdge(msgs,onText,signal){
-    var c=window.AS_CONFIG;if(!c||!c.url)throw new Error('AI is not set up for this copy.');
-    var r=await callFn('ask',{system:SYS,messages:msgs,model:curModel()},signal,'AI is not switched on yet. Head office needs to add the AI key and the ai-ask function in Supabase (see README).');
-    if(!r.ok){var m='AI is not available ('+r.status+').';try{var j=await r.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
-    var reader=r.body.getReader(),dec=new TextDecoder(),txt='';
-    for(;;){var p=await reader.read();if(p.done)break;txt+=dec.decode(p.value,{stream:true});onText(txt)}
-    return txt;
+  // If a model is busy, over its free limit or fails, the next free model answers instead; the user only sees an error if all fail.
+  var lastUsed='';
+  function modelName(id){var o=[].slice.call(msel.options).filter(function(x){return x.value===id})[0];
+    return (o?o.textContent:String(id).replace(/^or:/,'').replace(/:free$/,'')).replace(/\s*\((free|recommended)[^)]*\)\s*$/i,'')}
+  function modelOrder(){
+    var ids=[].slice.call(msel.options).map(function(o){return o.value}).filter(function(v){return v&&v!=='auto'});
+    var cur=curModel(),out=[];function add(v){if(v&&out.indexOf(v)<0)out.push(v)}
+    if(cur&&cur!=='auto')add(cur);
+    ['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.6-flash'].forEach(function(g){if(!ids.length||ids.indexOf(g)>=0)add(g)});
+    ids.filter(function(v){return /^or:/.test(v)&&/deepseek|qwen|gpt-oss|llama|gemma|glm|mistral/i.test(v)}).slice(0,3).forEach(add);
+    if(ids.some(function(v){return /^or:/.test(v)}))add('or:openrouter/free');
+    return out.slice(0,8);
   }
+  async function askEdge(body,signal,onText){
+    var c=window.AS_CONFIG;if(!c||!c.url)throw new Error('AI is not set up for this copy.');
+    var order=modelOrder();
+    for(var k=0;k<order.length;k++){
+      var r=await callFn('ask',Object.assign({},body,{model:order[k]}),signal,'AI is not switched on yet. Head office needs to add the AI key and the ai-ask function in Supabase (see README).');
+      if(!r.ok){var m='';try{var j=await r.json();m=(j&&j.error)||''}catch(e){}
+        if(r.status===413)throw new Error(m||'This page is too large for AI. Pick a month or region first.');
+        continue}
+      var txt='';try{txt=await r.text()}catch(e){if(e&&e.name==='AbortError')throw e}
+      if(!txt.trim()||txt.trim()==='(no answer)')continue;
+      lastUsed=modelName(order[k]);if(onText)onText(txt);return txt;
+    }
+    throw new Error('All free AI models are busy right now. Please try again in a minute.');
+  }
+  async function viaEdge(msgs,onText,signal){return askEdge({system:SYS,messages:msgs},signal,onText)}
   async function viaSample(s,msgs,onText,signal){
     var all=[{role:'user',content:SYS+'\n\n'+msgs[0].content}].concat(msgs.slice(1));
     var r=await s(all,{onText:function(o){onText(o.text)},signal:signal,cache:false,modelTier:curTier()});
-    return r.text;
+    lastUsed=modelName(curModel());return r.text;
   }
   async function ask(q){
     q=(q||'').trim();if(!q||busy)return;
@@ -3288,12 +3324,12 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     busy=true;go.disabled=true;
     log.appendChild(el('div','aim u',q));
     var a=el('div','aim a','Thinking…');log.appendChild(a);log.scrollTop=log.scrollHeight;
-    var msgs=build(q);ctl=new AbortController();
+    var msgs=build(q);ctl=new AbortController();lastUsed='';
     var show=function(t){a.textContent=t;log.scrollTop=log.scrollHeight};
     try{
       var s=await sampleNs(),out;
       out=s?await viaSample(s,msgs,show,ctl.signal):await viaEdge(msgs,show,ctl.signal);
-      show(out||'(no answer)');
+      show(out||'(no answer)');if(lastUsed)a.appendChild(el('div','aimodel','Answered by '+lastUsed));
       hist.push({role:'user',content:q},{role:'assistant',content:out||''});
     }catch(e){
       a.className='aim a e';
@@ -3319,19 +3355,20 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
   // ---- Model picker: Claude models in the Claude app; free Gemini + free OpenRouter models (DeepSeek, GLM, Llama, Qwen, gpt-oss...) on the online copy ----
   var modelRow=el('div');modelRow.id='aiModelRow';var msel=el('select');msel.id='aiModel';msel.title='AI model';modelRow.appendChild(msel);
   var modelsLoaded=false;
-  function fillModels(list){var saved=null;try{saved=localStorage.getItem('aiModel')}catch(e){}
+  function fillModels(list){var saved=null;try{saved=localStorage.getItem('aiModel2')}catch(e){}
     msel.textContent='';list.forEach(function(m){var o=el('option',null,m.name);o.value=m.id;msel.appendChild(o)});
     if(saved&&list.some(function(m){return m.id===saved}))msel.value=saved}
-  msel.onchange=function(){try{localStorage.setItem('aiModel',msel.value)}catch(e){}};
+  msel.onchange=function(){try{localStorage.setItem('aiModel2',msel.value)}catch(e){}};
   function curModel(){return msel.value||''}
   function curTier(){var v=msel.value;return(v==='quick'||v==='default'||v==='complex')?v:undefined}
   async function loadModels(){if(modelsLoaded)return;modelsLoaded=true;
     fillModels([{id:'',name:'Loading models…'}]);
     var s=await sampleNs();
     if(s){fillModels([{id:'default',name:'Claude Sonnet · Anthropic (balanced)'},{id:'quick',name:'Claude Haiku · Anthropic (fastest)'},{id:'complex',name:'Claude Opus · Anthropic (deepest)'}]);return}
-    fillModels([{id:'gemini-3.8-flash',name:'Gemini 3.8 Flash · Google (free)'}]);
+    var AUTO={id:'auto',name:'Auto · best free model (recommended)'};
+    fillModels([AUTO,{id:'gemini-3.8-flash',name:'Gemini 3.8 Flash · Google (free)'}]);
     if(!window.AS_CONFIG||!window.AS_CONFIG.url)return;
-    try{var r=await callFn('ask',{list:true},null,'-');if(r.ok){var j=await r.json();if(j&&Array.isArray(j.models)&&j.models.length)fillModels(j.models)}}catch(e){}
+    try{var r=await callFn('ask',{list:true},null,'-');if(r.ok){var j=await r.json();if(j&&Array.isArray(j.models)&&j.models.length)fillModels([AUTO].concat(j.models))}}catch(e){}
   }
   pn.appendChild(hd);pn.appendChild(log);pn.appendChild(modes);pn.appendChild(modelRow);pn.appendChild(chips);pn.appendChild(fm);
   function mount(){document.body.appendChild(btn);document.body.appendChild(pn)}
