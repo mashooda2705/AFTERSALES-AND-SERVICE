@@ -1276,6 +1276,72 @@ body[data-pg=regions] .maphero .pkmap{max-width:620px;max-height:460px;margin:0 
 #pp .clrow,#pp .clsmrow,#pp .cluster.mini .mrow,#pp .cluster.one .clone{background:radial-gradient(ellipse at 50% 0,#f9f4ed,#efe7ea 75%)!important;box-shadow:inset 0 2px 10px rgba(110,80,120,.08),0 0 0 1px #e4d9df!important}
 #pp .cluster.one .clrow,#pp .cluster.one .clsmrow{background:none!important;box-shadow:none!important}
 #pp .lcd{background:linear-gradient(180deg,#f8f3ec,#efe7e9)!important;border-color:#e0d4db!important}
+/* ===== sections, tools, tracking ===== */
+#pp .row1{align-items:flex-start}
+#pp .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+#pp .srch{position:relative}
+#pp .srch input{width:300px;max-width:72vw;min-height:38px;border:1px solid #d9d0dd;border-radius:20px;padding:6px 14px;background:#fffdf9;font:inherit;font-size:14px}
+#pp .gsr{position:absolute;right:0;top:44px;width:min(420px,92vw);max-height:60vh;overflow:auto;background:#fffdf9;border:1px solid #e3d9e2;border-radius:14px;box-shadow:0 14px 34px rgba(60,40,80,.18);z-index:40;padding:6px}
+#pp .gsr button,#pp .gsr a{display:grid;grid-template-columns:1fr;gap:1px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+#pp .gsr button:hover,#pp .gsr a:hover{background:#f3ece6}
+#pp .gsr span{font-size:12.5px;color:#6b6475}#pp .gsr em{font-style:normal;font-size:12.5px;color:#3f3a48}#pp .gsr p{margin:8px 10px;color:#6b6475}
+#pp .gsr a.gp{font-weight:600;color:#1f4e79}
+#pp .tools .btn.sm{min-height:38px}
+#pp .tools .btn[aria-pressed="true"]{background:#1f4e79;color:#fff;border-color:#1f4e79}
+#pp .bell{display:inline-flex;gap:6px;align-items:center}#pp .bell b{background:#d93b30;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;line-height:18px}
+#pp #nav .navhome{font-weight:700}
+#pp #nav .secname{margin:10px 12px 2px;font-size:15px;font-weight:800;letter-spacing:.01em}
+#pp .secgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){#pp .secgrid{grid-template-columns:1fr}}
+#pp .seccard{display:flex;flex-direction:column;gap:8px;padding:26px 24px;border-radius:24px;text-decoration:none;color:inherit;background:linear-gradient(160deg,#fffdf9,#f3ecf2);border:1px solid #e6dde6;box-shadow:0 10px 26px rgba(80,60,100,.10);min-height:180px;transition:transform .15s}
+#pp .seccard:hover{transform:translateY(-3px)}
+#pp .seccard b{font-size:22px}#pp .seccard .sl{font-size:13.5px;color:#6b6475;line-height:1.5}
+#pp .seccard .sic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#e9f4f7}
+#pp .seccard:nth-child(2) .sic{background:#f3e9f6}#pp .seccard:nth-child(3) .sic{background:#fdeee6}
+#pp .seccard .sic svg{width:26px;height:26px;fill:none;stroke:#1f4e79;stroke-width:1.8}
+#pp .dtab{display:none}
+body.tblv #pp .cvw,#pp.tblv .cvw{display:none}
+#pp.tblv .dtab{display:block;overflow:auto}
+#pp .steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0 18px;padding:0;counter-reset:s}
+#pp .steps li{position:relative;text-align:center;font-size:12.5px;padding-top:26px}
+#pp .steps li i{position:absolute;top:4px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#e3d9e2;border:3px solid #fffdf9;box-shadow:0 0 0 1px #d5cad6;z-index:1}
+#pp .steps li::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:3px;background:#e3d9e2}
+#pp .steps li:first-child::before{display:none}
+#pp .steps li.done i{background:#1f9d55;box-shadow:0 0 0 1px #1f9d55}#pp .steps li.done::before{background:#1f9d55}
+#pp .steps li.rej i{background:#d93b30;box-shadow:0 0 0 1px #d93b30}
+#pp .steps li b{display:block;font-weight:600}#pp .steps li span{color:#6b6475;font-size:11.5px}
+#pp .dlg>div.cdet{max-width:720px}
+#pp .cdh{display:flex;gap:10px;align-items:center}#pp .cdh h2{margin:0;flex:1;font-size:20px}
+#pp .cdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){#pp .cdg{grid-template-columns:1fr 1fr}#pp .steps li{font-size:11px}#pp .steps li span{display:none}}
+#pp .cdg div,#pp .cdf{background:#f8f3ec;border-radius:10px;padding:8px 10px;min-width:0}
+#pp .cdg small,#pp .cdf small{display:block;font-size:11.5px;color:#6b6475}#pp .cdg b{word-break:break-word}
+#pp .cdf{margin-top:10px}#pp .cdf p{margin:2px 0 0}
+#pp .mrmst{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:900px){#pp .mrmst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#pp .mrmst>div{border-radius:14px;padding:12px;background:#f3ece6;border-left:5px solid #b8adbb}
+#pp .mrmst>div.ok{border-color:#1f9d55;background:#eaf6ef}#pp .mrmst>div.am{border-color:#c27c00;background:#fbf3e2}#pp .mrmst>div.bad{border-color:#d93b30;background:#fbeceb}
+#pp .mrmst b{display:block}#pp .mrmst span{font-size:13px}#pp .mrmst small{display:block;color:#6b6475;font-size:11.5px}
+#pp .dd{display:inline-flex;gap:6px;align-items:center;font-size:13px}#pp .dd input{width:70px;min-height:34px}
+#pp .tkf{display:grid;gap:8px;margin-bottom:14px}
+#pp td.clk,#pp span.clk{cursor:pointer}#pp td.clk b,#pp td.clk{color:#1f4e79;text-decoration:underline;text-decoration-color:#b9c8d6;text-underline-offset:3px}
+#pp span.rf{display:inline-block;background:#f3ece6;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-size:12.5px}
+#pp .rank{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#efe7ea}
+#pp .rank.r1{background:#f6d36b}#pp .rank.r2{background:#dfe3e8}#pp .rank.r3{background:#efc49a}
+#pp .rkn{color:#6b6475;font-size:11.5px}
+#pp .rpbar{justify-content:flex-end;margin-bottom:10px}
+#pp .rpt .rph h2{margin:0 0 2px;font-size:22px}#pp .rpt .rph p{margin:0 0 14px;color:#6b6475}
+body.pdfmode #pp .rpt{background:#fff;padding:6px}body.pdfmode #pp .rpt .panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+#pp .upf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){#pp .upf{grid-template-columns:1fr 1fr}}@media(max-width:600px){#pp .upf{grid-template-columns:1fr}}
+#pp tr.dupr td{opacity:.55}
+@media(max-width:700px){#pp .tools{margin-left:0;width:100%}#pp .srch,#pp .srch input{width:100%;max-width:none}}
+@media print{#side,.top,#gf,.rpbar{display:none!important}main{margin:0!important}}
+#pp .tools [hidden]{display:none!important}
+#pp td.nw{white-space:nowrap}
+#pp table.rptab td:last-child{min-width:260px}#pp table.rptab td:first-child{min-width:170px}
+body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=report] .rp small{display:none}
+@media(max-width:600px){#pp .stack td{padding-inline-start:8.5em!important;text-align:start!important;min-width:0!important}#pp .stack td::before{width:8em!important;margin-inline-start:-8.5em!important;text-align:start;font-size:12px}#pp .stack td.l b,#pp .stack td b{white-space:normal}#pp table.rptab td:last-child,#pp table.rptab td:first-child{min-width:0}}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -2046,6 +2112,7 @@ AFTER.productivity=()=>{if(!document.getElementById('pc1'))return;
 };
 
 /* Warranty analytics */
+const isPres=c=>String(c.status||'').startsWith('Preserved'),noPay=c=>isPres(c)?{...c,total:0,labour:0,parts:0,approved:0}:c;
 function wFiltered(){
   const a=fyStartOf(nowM()),b=addM(a,11);
   return allClaims().filter(c=>{const m=c.sheetMonth;if(!m||m<a||m>b)return false;
@@ -2057,7 +2124,7 @@ const ftKey=f=>(f||'Not recorded').trim().toLowerCase().replace(/\s+/g,' ');
 VIEWS.warranty=()=>{
   W.make=page.startsWith('weichai')?'Weichai':'Yutong';const AN=page.endsWith('-analysis');if(W.make==='Weichai')W.ytype='all';const YU=W.make==='Yutong';
   $('#sub').textContent=fyLabel(nowM())+' · '+(YU?'Yutong · CMI and Repair':'Weichai')+(AN?' · fault analysis':'');
-  const cl=wFiltered(),sum=k=>cl.reduce((s,c)=>s+(c[k]||0),0),tot=sum('total');
+  const cl=wFiltered().map(noPay),sum=k=>cl.reduce((s,c)=>s+(c[k]||0),0),tot=sum('total');
   const fy0=fyStartOf(nowM()),months=range(fy0,nowM());
   const regs=REG();
   const st=s=>cl.filter(c=>c.status===s).length;
@@ -2115,9 +2182,9 @@ AFTER.warranty=()=>{
   const cl=wFiltered().map(c=>({...c,totalPKR:Math.round(c.total*CFG.fx)}));const keys=['claimNo','sheetMonth','type','make','region','date','vin','fault','labour','parts','total','totalPKR','status'];
   
   const fy0=fyStartOf(nowM()),ms=W.month!=='all'?[W.month]:range(fy0,nowM());
-  chart('wc1',w=>cols(w,{labels:ms.map(mShort),stack:true,valTop:true,fmt:pk,series:(W.make==='Weichai'?[['Weichai','var(--y)']]:[['CMI','var(--te)'],['Repair','var(--sl)']]).map(([t,c])=>({name:t,color:c,values:ms.map(m=>cl.filter(x=>x.sheetMonth===m&&x.type===t).reduce((s,x)=>s+x.total,0))}))}));
+  chart('wc1',w=>cols(w,{labels:ms.map(mShort),stack:true,valTop:true,fmt:pk,series:(W.make==='Weichai'?[['Weichai','var(--y)']]:[['CMI','var(--te)'],['Repair','var(--sl)']]).map(([t,c])=>({name:t,color:c,values:ms.map(m=>cl.filter(x=>x.sheetMonth===m&&x.type===t&&!isPres(x)).reduce((s,x)=>s+x.total,0))}))}));
   const S=allSettlements();
-  chart('wc2',w=>cols(w,{labels:ms.map(mShort),fmt:pk,series:[{name:'Claimed',color:'var(--gr)',values:ms.map(m=>cl.filter(x=>x.sheetMonth===m).reduce((s,x)=>s+x.total,0))},{name:'Received',color:'var(--sl)',values:ms.map(m=>S.filter(s=>s.month===m&&(W.make==='all'||s.make===W.make)).reduce((s,x)=>s+num(x.usd),0))}]}));
+  chart('wc2',w=>cols(w,{labels:ms.map(mShort),fmt:pk,series:[{name:'Claimed',color:'var(--gr)',values:ms.map(m=>cl.filter(x=>x.sheetMonth===m&&!isPres(x)).reduce((s,x)=>s+x.total,0))},{name:'Received',color:'var(--sl)',values:ms.map(m=>S.filter(s=>s.month===m&&(W.make==='all'||s.make===W.make)).reduce((s,x)=>s+num(x.usd),0))}]}));
 };
 
 VIEWS.weichai=()=>VIEWS.warranty();AFTER.weichai=()=>AFTER.warranty();
@@ -2489,6 +2556,293 @@ function tagScope(v,page){
     if(MX.test(h))el.classList.add('xm');
   });
 }
+
+/* ===== App sections, warranty tracking, reports and tools ===== */
+(function(){
+/* ---- sections ---- */
+const SECS=[
+ {k:'mrm',name:'MRM',ic:'gauge',groups:[['MRM dashboards',[['overview','Executive dashboard'],['regions','Region-wise performance'],['productivity','Productivity'],['scorecard','Region scorecard'],['forecast','Year-end forecast']]],
+   ['MRM data',[['mrm-entry','MRM data entry'],['approvals','Approvals']]],['MRM reports',[['report','Monthly report'],['export','Export data']]]]},
+ {k:'claims',name:'Warranty claims',ic:'shield',groups:[['Yutong',[['warranty','Yutong analytics'],['yutong-claims','Yutong claims data']]],['Weichai',[['weichai','Weichai analytics'],['weichai-claims','Weichai claims data']]],
+   ['Tracking',[['claims-tracker','Claims tracker'],['settlement-tracker','Settlement tracker'],['settlements','Settlements']]],
+   ['Claims data entry',[['claims-entry','Warranty claims entry'],['claims-upload','Claims bulk upload'],['approvals','Approvals']]],['Claims reports',[['export','Export data']]]]},
+ {k:'faults',name:'Job cards and fault analysis',ic:'wrench',groups:[['Fault analysis',[['yutong-analysis','Yutong fault analysis'],['weichai-analysis','Weichai fault analysis'],['repeat-faults','Repeat faults']]]]}];
+const ADMIN=['Admin',[['settings','Settings and targets']]];
+Object.assign(PT,{home:'After-Sales',scorecard:'Region scorecard',forecast:'Year-end forecast','claims-tracker':'Claims tracker','settlement-tracker':'Settlement tracker','claims-upload':'Claims bulk upload','repeat-faults':'Repeat faults',report:'Monthly report',approvals:'Approvals'});
+Object.assign(NAVIC,{home:'grid',scorecard:'check',forecast:'gauge','claims-tracker':'clock','settlement-tracker':'receipt','claims-upload':'fileplus','repeat-faults':'wrench',report:'dl'});
+let SEC=sessionStorage.getItem('asSec')||null;
+const secOf=p=>{if(SEC&&SECS.find(s=>s.k===SEC)?.groups.some(g=>g[1].some(i=>i[0]===p)))return SEC;const s=SECS.find(s=>s.groups.some(g=>g[1].some(i=>i[0]===p)));return s?s.k:SEC};
+renderNav=function(){
+  const pend=Object.keys(INBOX).filter(id=>stOf(id,INBOX[id].status)==='Submitted').length;
+  if(page!=='home'){SEC=secOf(page);if(SEC)sessionStorage.setItem('asSec',SEC)}
+  const S=SECS.find(s=>s.k===SEC);
+  const link=([k,t])=>`<a href="#${k}" ${k===page?'aria-current="page"':''}>${icon(NAVIC[k])}${esc(t)}${k==='approvals'&&pend&&ME.admin?`<span class="n">${pend}</span>`:''}</a>`;
+  const groups=page==='home'||!S?[]:S.groups;
+  $('#nav').innerHTML=`<a href="#home" class="navhome" ${page==='home'?'aria-current="page"':''}>${icon('grid')}All sections</a>`
+    +(S&&page!=='home'?`<div class="secname">${esc(S.name)}</div>`:'')
+    +groups.map(([g,items])=>`<div class="grp">${esc(g)}</div>`+items.map(link).join('')).join('')
+    +`<div class="grp">${ADMIN[0]}</div>`+ADMIN[1].map(link).join('');
+};
+VIEWS.home=()=>{$('#sub').textContent='';
+  const card=s=>{const pages=s.groups.flatMap(g=>g[1]).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
+    return `<a class="seccard" href="#${pages[0][0]}" data-sec="${s.k}"><span class="sic">${icon(s.ic)}</span><b>${esc(s.name)}</b><span class="sl">${pages.slice(0,5).map(p=>esc(p[1])).join(' · ')}</span></a>`};
+  return `<div class="secgrid">${SECS.map(card).join('')}</div>`};
+AFTER.home=()=>document.querySelectorAll('[data-sec]').forEach(a=>a.addEventListener('click',()=>{SEC=a.dataset.sec;sessionStorage.setItem('asSec',SEC)}));
+if(!location.hash)history.replaceState(null,'','#home');
+
+/* ---- period filters on new MRM pages ---- */
+const _gf=globalFilters;
+globalFilters=function(){if(['scorecard','forecast','report'].includes(page)){const p=page;page=p==='report'?'overview':'overview';try{_gf()}finally{page=p}
+  if(p==='forecast'){document.querySelectorAll('#gf [data-mode]').forEach(b=>b.closest('.frow').style.display='none')}
+  if(p==='report'){document.querySelectorAll('#gf [data-mode]').forEach(b=>b.closest('.frow').style.display='none')}}else _gf()};
+
+/* ---- chart / table switch: data tables behind charts ---- */
+let TBL=localStorage.getItem('asTbl')==='1';
+const dtab=(labels,series,fmt)=>{const f=fmt||fmtRs;return `<div class="dtab"><table class="stack"><thead><tr><th class="l"></th>${series.map(s=>`<th>${esc(s.name||'')}</th>`).join('')}</tr></thead><tbody>${labels.map((l,i)=>`<tr><td class="l">${esc(l)}</td>${series.map(s=>{const v=s.values[i];return `<td>${v==null||isNaN(v)?'–':esc(f(v))}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`};
+const _cols=cols;cols=(w,o)=>`<div class="cvw">${_cols(w,o)}</div>`+dtab(o.labels,o.series.concat(o.target?[{name:'Target',values:Array.isArray(o.target)?o.target:o.labels.map(()=>o.target)}]:[]),o.fmt);
+const _lines=lines;lines=(w,o)=>`<div class="cvw">${_lines(w,o)}</div>`+dtab(o.labels,o.series,o.fmt||pct);
+
+/* ---- claims helpers ---- */
+const DAY=864e5,today=()=>new Date(new Date().toISOString().slice(0,10));
+const dOf=s=>{if(!s)return null;const d=new Date(String(s).slice(0,10));return isNaN(d)?null:d};
+const days=(a,b)=>a&&b?Math.round((b-a)/DAY):null;
+function settledMap(){const m={};for(const s of allSettlements())if(s.stmt&&s.stmt.claims)for(const [no] of s.stmt.claims)m[String(no).toUpperCase()]={date:s.date,month:s.month,no:s.stmt.no,file:s.stmt.file,make:s.make};return m}
+function claimsAll(){const sm=settledMap();return allClaims().map(c=>{const k=String(c.claimNo||'').toUpperCase();const st=sm[k]||null;
+  const L=c.id?LEDGER['st_'+c.id]:null;return {...c,_k:k,settled:st,approvedAt:L&&L.status==='Approved'?L.at:null,pk:!c.total?null:c.total*CFG.fx}})}
+const OPEN=['Submitted','Pending','Preserved'];
+const overdueDays=()=>num(DBCFG.overdueDays)||60;
+const dueDay=()=>num(DBCFG.mrmDueDay)||5;
+function stage(c){if(c.settled)return 4;if(c.status==='Approved')return 3;if(c.status==='Pending'||c.status==='Preserved')return 2;if(c.status==='Submitted'||c.status==='Rejected')return 1;return c.date?0:-1}
+function steps(c){const s=stage(c),rej=c.status==='Rejected';
+  const L=[['Vehicle received',c.recv],['Claimed',c.date],['With manufacturer',null],['Approved',c.approvedAt],['Settled',c.settled?.date]];
+  return `<ol class="steps">${L.map(([t,d],i)=>`<li class="${i<=s?'done':''} ${rej&&i===s+1?'rej':''}"><i></i><b>${esc(rej&&i===s+1?'Rejected':t)}</b><span>${d?esc(String(d).slice(0,10)):''}</span></li>`).join('')}</ol>`}
+let NM={};async function names(ids){ids=[...new Set(ids.filter(Boolean))].filter(i=>!(i in NM));if(!ids.length||!user?.profiles)return;try{const p=await user.profiles(ids);for(const i of ids)NM[i]=p[i]?.name||CFG.users?.[i]?.name||''}catch(e){}}
+const who=id=>id?(NM[id]||CFG.users?.[id]?.name||'User'):'–';
+window.openClaim=function(c){const d=$('#dlg');const it=c.id?INBOX[c.id]:null;
+  const hist=(it?.history||[]).map(h=>[h.at,h.action,who(h.by)]);const L=c.id?LEDGER['st_'+c.id]:null;if(L)hist.push([L.at,L.status,who(L.by)]);
+  hist.sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+  const f=(l,v)=>v==null||v===''?'':`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`;
+  d.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div class="cdet"><div class="cdh"><h2>${esc(c.claimNo||'Claim')}</h2><span class="chip ${c.status==='Approved'||c.settled?'ok':c.status==='Rejected'?'bad':'am'}">${esc(c.settled?'Settled':c.status)}</span><button class="btn" id="cdX" aria-label="Close">Close</button></div>
+   ${steps(c)}
+   <div class="cdg">${f('Make',c.make+(c.type&&c.type!==c.make?' · '+c.type:''))}${f('Region',c.region)}${f('Claim month',c.sheetMonth?mLabel(c.sheetMonth):'')}${f('VIN / chassis',c.vin)}${f('Engine',c.engine)}${f('Customer',c.customer)}${f('Part',c.part)}${c.total?f('Labour',fmtRs((c.labour||0)*CFG.fx))+f('Parts',fmtRs((c.parts||0)*CFG.fx)):''}${f('Total',c.total?fmtRs(c.total*CFG.fx):'Not entered')}${f('Approved amount',c.approved==null?'':fmtRs(c.approved*CFG.fx))}${f('Statement',c.settled?c.settled.no:'')}</div>
+   ${c.fault?`<div class="cdf"><small>Fault</small><p>${esc(c.fault)}</p></div>`:''}${c.remarks?`<div class="cdf"><small>Remarks</small><p>${esc(c.remarks)}</p></div>`:''}
+   ${hist.length?`<div class="cdf"><small>History</small><table class="stack"><tbody>${hist.map(h=>`<tr><td class="l">${esc(String(h[0]||'').slice(0,16).replace('T',' '))}</td><td class="l">${esc(h[1])}</td><td class="l">${esc(h[2])}</td></tr>`).join('')}</tbody></table></div>`:''}
+   ${c.id&&(ME.admin||ME.region===c.region)?`<div class="actions"><button class="btn pri" id="cdE">Edit claim</button></div>`:''}</div></div>`;
+  $('#cdX').onclick=()=>d.innerHTML='';d.querySelector('.dlg').onclick=e=>{if(e.target.classList.contains('dlg'))d.innerHTML=''};
+  $('#cdE')&&($('#cdE').onclick=()=>{d.innerHTML='';sub.entry=c.id;location.hash='claims-entry'});
+  if(it)names(hist.map(h=>null).concat((it.history||[]).map(h=>h.by),[L?.by])).then(()=>{})};
+let CIDX=null;const cidx=()=>{const m=new Map();for(const c of claimsAll())if(c._k)m.set(c._k,c);return m};
+document.addEventListener('click',e=>{const td=e.target.closest('#view td.clk');if(!td)return;const c=(CIDX||cidx()).get(td.dataset.ck);if(c)openClaim(c)});
+
+/* ---- top bar: search, table view, Excel, alerts ---- */
+const row1=document.querySelector('.row1');const tools=document.createElement('div');tools.className='tools';
+tools.innerHTML=`<div class="srch"><input id="gsq" type="search" placeholder="Search claim no., VIN, customer, fault" aria-label="Search" autocomplete="off"><div id="gsr" class="gsr" hidden></div></div>
+ <button class="btn sm" id="tTbl" aria-pressed="${TBL}">Table view</button><button class="btn sm" id="tXl">Excel</button><button class="btn sm bell" id="tBell" hidden aria-label="MRM submissions waiting"><span>MRM</span><b id="tBn">0</b></button>`;
+row1.appendChild(tools);document.body.classList.toggle('tblv',TBL);
+$('#tTbl').onclick=()=>{TBL=!TBL;localStorage.setItem('asTbl',TBL?'1':'0');document.body.classList.toggle('tblv',TBL);$('#tTbl').setAttribute('aria-pressed',TBL)};
+$('#tBell').onclick=()=>location.hash='approvals';
+const gsq=$('#gsq'),gsr=$('#gsr');let SR=[];
+gsq.addEventListener('input',()=>{const q=gsq.value.trim().toUpperCase();if(q.length<2){gsr.hidden=true;return}
+  const cl=claimsAll();SR=cl.filter(c=>[c.claimNo,c.vin,c.customer,c.fault,c.engine,c.part].some(v=>v&&String(v).toUpperCase().includes(q))).slice(0,12);
+  const pg=Object.entries(PT).filter(([k,t])=>k&&t.toUpperCase().includes(q)).slice(0,4);
+  gsr.innerHTML=(pg.map(([k,t])=>`<a href="#${k}" class="gp">${esc(t)}</a>`).join(''))+(SR.map((c,i)=>`<button data-si="${i}"><b>${esc(c.claimNo||'–')}</b><span>${esc([c.make,c.region,c.vin,c.customer].filter(Boolean).join(' · '))}</span><em>${esc(shortFault(c.fault||c.part))}</em></button>`).join('')||(!pg.length?'<p>No match</p>':''));gsr.hidden=false;
+  gsr.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>{gsr.hidden=true;openClaim(SR[+b.dataset.si])});gsr.querySelectorAll('.gp').forEach(a=>a.onclick=()=>{gsr.hidden=true;gsq.value=''})});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))gsr.hidden=true});
+$('#tXl').onclick=()=>exportPage();
+async function exportPage(){try{const X=await loadXLSX();const wb=X.utils.book_new();const used={};let n=0;
+  const nm=t=>{let s=(t||'Sheet').replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,28)||'Sheet';let k=s,i=2;while(used[k])k=s.slice(0,25)+' '+i++;used[k]=1;return k};
+  document.querySelectorAll('#view .panel, #view .cluster, #view .grid>.tile').forEach(p=>{const h=p.querySelector('h3')?.textContent?.trim()||PT[page];
+    p.querySelectorAll('table').forEach(t=>{if(t.closest('.dlg'))return;X.utils.book_append_sheet(wb,X.utils.table_to_sheet(t,{raw:true}),nm(h));n++});
+    const xb=[...p.querySelectorAll('.xb')];if(xb.length){const rows=xb.map(b=>({Item:b.querySelector('.xl')?.textContent||'',Value:b.querySelector('.xv b')?.textContent||'',Detail:b.querySelector('.xv small,.xv span:not(b)')?.textContent||''}));X.utils.book_append_sheet(wb,X.utils.json_to_sheet(rows),nm(h));n++}});
+  const tiles=[...document.querySelectorAll('#view .tile.kpi')];if(tiles.length){X.utils.book_append_sheet(wb,X.utils.json_to_sheet(tiles.map(t=>({Figure:t.querySelector('.l')?.textContent||'',Actual:t.querySelector('.v')?.textContent||'',Target:t.querySelector('.t')?.textContent||''}))),nm('Figures'));n++}
+  if(!n){toast('This page has no tables to export.');return}
+  const stamp=new Date().toLocaleDateString('en-CA');return saveFile(`${(PT[page]||page).replace(/\s+/g,'-').toLowerCase()}-${stamp}.xlsx`,new Uint8Array(X.write(wb,{type:'array',bookType:'xlsx'})))}catch(e){toast(e.message)}}
+window.exportMRMFormat=async function(){try{const X=await loadXLSX();const wb=X.utils.book_new();const ms=dataMonths();
+  const F2=FIELDS.flatMap(g=>g[1]);
+  for(const r of REG()){const aoa=[[r.toUpperCase()+' · MRM'],['',...ms.map(mLabel),'Total']];
+    for(const [g,items] of FIELDS){aoa.push([g]);for(const [k,l] of items){const vals=ms.map(m=>{const x=rec(r,m);return x&&x[k]!=null&&x[k]!==''?num(x[k]):''});aoa.push([l,...vals,k==='techs'?'':vals.reduce((s,v)=>s+(v||0),0)])}}
+    const mt=ms.map(m=>metrics(r,m));aoa.push(['Calculated']);aoa.push(['Income (cash labour + warranty)',...mt.map(x=>x?x.overall:''),mt.reduce((s,x)=>s+(x?x.overall:0),0)]);
+    aoa.push(['Productivity',...mt.map(x=>x&&x.avail?+((x.ch+x.wh+x.allow)/x.avail).toFixed(4):''),'']);
+    X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(aoa),r.slice(0,30))}
+  const T=[['TARGET (monthly)'],['Region','Vehicles','Cash labour','Warranty labour','Warranty parts','Overall']];for(const r of REG()){const t=rcfg(r).targets||{};T.push([r,num(t.vehicles),num(t.cashLabour),num(t.wLabour),num(t.wParts),num(t.cashLabour)+num(t.wLabour)+num(t.wParts)])}
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(T),'TARGET');
+  const stamp=new Date().toLocaleDateString('en-CA');return saveFile(`MRM-format-${stamp}.xlsx`,new Uint8Array(X.write(wb,{type:'array',bookType:'xlsx'})))}catch(e){toast(e.message)}};
+const _ex=VIEWS.export;VIEWS.export=()=>_ex()+`<div class="grid g3"><div class="panel"><h3>MRM format</h3><div class="actions"><button class="btn pri" id="exMrm">Excel (MRM format)</button></div></div></div>`;
+const _exA=AFTER.export;AFTER.export=()=>{_exA&&_exA();$('#exMrm').onclick=()=>exportMRMFormat()};
+
+/* MRM alerts */
+let SEEN=null;
+function mrmAlerts(){const sub=Object.entries(INBOX).filter(([id,x])=>x.kind==='mrm'&&stOf(id,x.status)==='Submitted');
+  const b=$('#tBell');b.hidden=!ME.admin||!sub.length;$('#tBn').textContent=sub.length;
+  if(!ME.admin)return;if(SEEN===null){SEEN=new Set(sub.map(s=>s[0]));return}
+  for(const [id,x] of sub)if(!SEEN.has(id)){SEEN.add(id);toast(`${x.region} submitted MRM for ${mLabel(x.month)}`)}}
+function reportMonth(){const d=new Date();return addM(nowM(),-1)}
+function dueDate(m){const n=addM(m,1);return new Date(n+'-'+String(Math.min(28,dueDay())).padStart(2,'0'))}
+function mrmStatus(m){return REG().map(r=>{const L=LEDGER['mrm_'+segId(r)+'_'+m];const ib=Object.entries(INBOX).filter(([id,x])=>x.kind==='mrm'&&x.region===r&&x.month===m).map(([id,x])=>({id,...x,st:stOf(id,x.status)})).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)))[0];
+  const st=L||BASE[r+'|'+m]?'Approved':ib?ib.st:'Not submitted';const late=st==='Not submitted'&&today()>dueDate(m);return {r,st,late,at:ib?.updatedAt}})}
+function mrmStatusPanel(){const m=sub.dueM||reportMonth();const rows=mrmStatus(m);const ms=range(addM(nowM(),-6),nowM()).reverse();
+  return `<div class="panel"><h3>MRM submissions · ${esc(mLabel(m))}</h3><div class="frow"><select id="dueM" aria-label="Month">${ms.map(x=>`<option value="${x}" ${x===m?'selected':''}>${mLabel(x)}</option>`).join('')}</select><span class="chip na">Due ${esc(dueDate(m).toISOString().slice(0,10))}</span>${ME.admin&&db?`<label class="dd">Due day <input type="number" id="dueD" min="1" max="28" value="${dueDay()}"></label>`:''}</div>
+  <div class="mrmst">${rows.map(x=>`<div class="${x.st==='Approved'?'ok':x.late?'bad':x.st==='Not submitted'?'na':'am'}"><b>${esc(x.r)}</b><span>${esc(x.late?'Late · not submitted':x.st)}</span>${x.at?`<small>${esc(String(x.at).slice(0,10))}</small>`:''}</div>`).join('')}</div></div>`}
+function historyPanel(){const q=Object.entries(INBOX).map(([id,x])=>({id,...x,L:LEDGER['st_'+id]})).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0,150);
+  if(!q.length)return '';
+  return `<div class="panel"><h3>Approval history</h3><div class="scroll"><table class="stack"><thead><tr><th class="l">Item</th><th class="l">Region · month</th><th class="l">Entered by</th><th class="l">Entered</th><th class="l">Status</th><th class="l">Decided by</th><th class="l">Decided</th></tr></thead><tbody>${q.map(x=>{const st=stOf(x.id,x.status);return `<tr><td class="l">${esc(x.kind==='mrm'?'MRM':'Claim '+(x.data?.claimNo||x.recId||''))}</td><td class="l">${esc(x.region||'')} · ${esc(x.month?mShort(x.month):'')}</td><td class="l">${esc(who(x.by))}</td><td class="l">${esc(String(x.createdAt||x.updatedAt||'').slice(0,16).replace('T',' '))}</td><td class="l"><span class="chip ${st==='Approved'?'ok':st==='Rejected'?'bad':'am'}">${esc(st)}</span></td><td class="l">${esc(x.L?who(x.L.by):'–')}</td><td class="l">${esc(x.L?String(x.L.at||'').slice(0,16).replace('T',' '):'–')}</td></tr>`}).join('')}</tbody></table></div></div>`}
+const _ap=VIEWS.approvals;VIEWS.approvals=()=>{const r=_ap();if(!db)return r;return mrmStatusPanel()+r+historyPanel()};
+const _apA=AFTER.approvals;AFTER.approvals=()=>{_apA&&_apA();$('#dueM')&&($('#dueM').onchange=e=>{sub.dueM=e.target.value;go()});
+  $('#dueD')&&($('#dueD').onchange=async e=>{const v=Math.max(1,Math.min(28,+e.target.value||5));try{await db.doc('cfg/main').set({...DBCFG,mrmDueDay:v});toast('Due day saved')}catch(er){toast('Only head office can change this.')}});
+  const ids=Object.values(INBOX).flatMap(x=>[x.by]).concat(Object.values(LEDGER).map(l=>l.by));names(ids).then(()=>{if(ids.some(i=>i&&NM[i]))document.querySelectorAll('.panel h3').length&&0})};
+const _me=VIEWS['mrm-entry'];VIEWS['mrm-entry']=()=>{const r=_me();if(!db||ME.admin||!ME.region)return r;const m=reportMonth();const x=mrmStatus(m).find(s=>s.r===ME.region);
+  return (x&&x.st==='Not submitted'?`<div class="alert"><div class="${x.late?'bad':'am'}"><b>${esc(mLabel(m))} MRM ${x.late?'is late':'is due'}</b>${esc(dueDate(m).toISOString().slice(0,10))}</div></div>`:'')+r};
+
+/* ---- shared page bits ---- */
+const pills=(k,opts,cur)=>`<div class="frow">${opts.map(([v,t])=>`<button class="pill" data-${k}="${esc(v)}" aria-pressed="${cur===v}">${esc(t)}</button>`).join('')}</div>`;
+const TK={mk:'all',rg:'all'};
+const fil=cl=>cl.filter(c=>(TK.mk==='all'||c.make===TK.mk)&&(TK.rg==='all'||c.region===TK.rg));
+const tkFilters=()=>`<div class="tkf">${pills('tmk',[['all','All makes'],['Yutong','Yutong'],['Weichai','Weichai']],TK.mk)}${pills('trg',[['all','All regions'],...REG().map(r=>[r,r])],TK.rg)}</div>`;
+const tkBind=()=>{document.querySelectorAll('[data-tmk]').forEach(b=>b.onclick=()=>{TK.mk=b.dataset.tmk;go()});document.querySelectorAll('[data-trg]').forEach(b=>b.onclick=()=>{TK.rg=b.dataset.trg;go()})};
+const ck=c=>`<td class="l clk" data-ck="${esc(c._k)}"><b>${esc(c.claimNo||'–')}</b></td>`;
+const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+const dtxt=v=>v==null?'–':Math.round(v)+' days';
+
+/* ---- claims tracker: overdue + turnaround ---- */
+function turnaround(cl,regs){return regs.map(r=>{const x=cl.filter(c=>c.region===r);
+  const a=x.map(c=>days(dOf(c.recv),dOf(c.date))).filter(v=>v!=null&&v>=0),b=x.map(c=>days(dOf(c.date),dOf(c.settled?.date))).filter(v=>v!=null&&v>=0),
+  ap=x.map(c=>days(dOf(c.date),dOf(c.approvedAt))).filter(v=>v!=null&&v>=0),t=x.map(c=>days(dOf(c.recv),dOf(c.settled?.date))).filter(v=>v!=null&&v>=0);
+  return {r,a:avg(a),na:a.length,ap:avg(ap),nap:ap.length,b:avg(b),nb:b.length,t:avg(t),nt:t.length}})}
+VIEWS['claims-tracker']=()=>{$('#sub').textContent='';CIDX=cidx();
+  const cl=fil(claimsAll()),T=today(),N=overdueDays();
+  const open=cl.filter(c=>OPEN.includes(c.status)&&!c.settled).map(c=>({...c,age:days(dOf(c.date),T)}));
+  const od=open.filter(c=>c.age!=null&&c.age>N).sort((a,b)=>b.age-a.age);
+  const tr=turnaround(cl,TK.rg==='all'?REG():[TK.rg]);
+  const odPk=od.reduce((s,c)=>s+(c.pk||0),0);
+  return tkFilters()+`<div class="grid g3">${kpiS('Open claims','clock','#4aa3b8',fmtN(open.length),fmtRs(open.reduce((s,c)=>s+(c.pk||0),0)))}${kpiS('Overdue','clock','#d93b30',fmtN(od.length),fmtRs(odPk))}${kpiS('Settled in statements','receipt','#1f9d55',fmtN(cl.filter(c=>c.settled).length),fmtRs(cl.filter(c=>c.settled).reduce((s,c)=>s+(c.pk||0),0)))}</div>
+  <div class="panel"><h3>Overdue claims</h3><div class="frow"><span class="chip am">Open more than ${N} days</span>${ME.admin&&db?`<label class="dd">Days <input type="number" id="odD" min="7" max="365" value="${N}"></label>`:''}</div>
+  ${od.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Claim no.</th><th class="l">Make</th><th class="l">Region</th><th class="l">Claimed</th><th>Age</th><th class="l">Status</th><th>Amount</th><th class="l">Fault</th></tr></thead><tbody>${od.slice(0,200).map(c=>`<tr>${ck(c)}<td class="l">${esc(c.make)}</td><td class="l">${esc(c.region||'–')}</td><td class="l nw">${esc(String(c.date).slice(0,10))}</td><td class="nw"><b class="neg">${c.age} days</b></td><td class="l"><span class="chip am">${esc(c.status)}</span></td><td>${c.pk==null?'–':esc(fmtRs(c.pk))}</td><td class="l">${esc(shortFault(c.fault||c.part))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No overdue claims</div>'}</div>
+  <div class="panel"><h3>Claim turnaround by region</h3><div class="scroll"><table class="stack"><thead><tr><th class="l">Region</th><th>Vehicle received → claimed</th><th>Claimed → approved</th><th>Claimed → settled</th><th>Received → settled</th></tr></thead><tbody>${tr.map(x=>`<tr><td class="l"><b>${esc(x.r)}</b></td><td>${dtxt(x.a)}<small class="note"> · ${x.na}</small></td><td>${dtxt(x.ap)}<small class="note"> · ${x.nap}</small></td><td>${dtxt(x.b)}<small class="note"> · ${x.nb}</small></td><td>${dtxt(x.t)}<small class="note"> · ${x.nt}</small></td></tr>`).join('')}</tbody></table></div></div>`};
+AFTER['claims-tracker']=()=>{tkBind();$('#odD')&&($('#odD').onchange=async e=>{const v=Math.max(7,Math.min(365,+e.target.value||60));try{await db.doc('cfg/main').set({...DBCFG,overdueDays:v});toast('Saved')}catch(er){toast('Only head office can change this.')}})};
+
+/* ---- settlement tracker ---- */
+VIEWS['settlement-tracker']=()=>{$('#sub').textContent='';CIDX=cidx();
+  const cl=fil(claimsAll()),T=today();const sett=allSettlements().filter(s=>TK.mk==='all'||s.make===TK.mk);
+  const months=[...new Set(cl.map(c=>c.sheetMonth).filter(m=>m&&m>=START).concat(sett.map(s=>s.month)))].sort();
+  let cc=0,cr=0;const rows=months.map(m=>{const x=cl.filter(c=>c.sheetMonth===m);const cla=x.reduce((s,c)=>s+(c.pk||0),0),apr=x.filter(c=>c.status==='Approved'||c.settled).reduce((s,c)=>s+((c.approved??c.total)||0)*CFG.fx,0),
+    rec=TK.rg==='all'?sett.filter(s=>s.month===m).reduce((s,v)=>s+num(v.pkr),0):null;cc+=cla;if(rec!=null)cr+=rec;return {m,n:x.length,miss:x.filter(c=>c.pk==null).length,cla,apr,rec,gap:rec==null?null:cc-cr}});
+  const open=cl.filter(c=>!c.settled&&c.status!=='Rejected'&&c.status!=='Not recorded'&&c.date);
+  const B=[[0,30,'0–30 days'],[31,60,'31–60 days'],[61,90,'61–90 days'],[91,180,'91–180 days'],[181,1e9,'Over 180 days']];
+  const ag=B.map(([a,b,l])=>{const x=open.filter(c=>{const d=days(dOf(c.date),T);return d!=null&&d>=a&&d<=b});const w=x.filter(c=>c.status!=='Approved'),ap=x.filter(c=>c.status==='Approved');
+    return {l,nw:w.length,w:w.reduce((s,c)=>s+(c.pk||0),0),na:ap.length,a:ap.reduce((s,c)=>s+(c.pk||0),0)}});
+  const tc=rows.reduce((s,r)=>s+r.cla,0),ta=rows.reduce((s,r)=>s+r.apr,0),trc=TK.rg==='all'?rows.reduce((s,r)=>s+(r.rec||0),0):null;
+  return tkFilters()+`<div class="grid g3">${kpiS('Claimed','fileplus','#4aa3b8',fmtRs(tc),fmtN(rows.reduce((s,r)=>s+r.n,0))+' claims')}${kpiS('Approved','check','#1f9d55',fmtRs(ta),tc?pct(ta/tc)+' of claimed':'')}${kpiS('Received','receipt','#173f50',trc==null?'–':fmtRs(trc),trc==null?'All regions only':'')}</div>
+  <div class="panel"><h3>Claimed, approved and received by month</h3><div class="scroll"><table class="stack"><thead><tr><th class="l">Month</th><th>Claims</th><th>Claimed</th><th>Approved</th><th>Received</th><th>Claimed − received, to date</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l"><b>${esc(mLabel(r.m))}</b></td><td>${fmtN(r.n)}${r.miss?`<small class="note"> · ${r.miss} no amount</small>`:''}</td><td>${esc(fmtRs(r.cla))}</td><td>${esc(fmtRs(r.apr))}</td><td>${r.rec==null?'–':esc(fmtRs(r.rec))}</td><td>${r.gap==null?'–':`<b class="${r.gap>0?'neg':'pos'}">${esc(fmtRs(r.gap))}</b>`}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="panel"><h3>Unsettled claims by age</h3><div class="scroll"><table class="stack"><thead><tr><th class="l">Age</th><th>Awaiting approval</th><th>Amount</th><th>Approved, not settled</th><th>Amount</th></tr></thead><tbody>${ag.map(x=>`<tr><td class="l"><b>${esc(x.l)}</b></td><td>${fmtN(x.nw)}</td><td>${esc(fmtRs(x.w))}</td><td>${fmtN(x.na)}</td><td>${esc(fmtRs(x.a))}</td></tr>`).join('')}</tbody></table></div></div>`};
+AFTER['settlement-tracker']=tkBind;
+
+/* ---- repeat faults ---- */
+VIEWS['repeat-faults']=()=>{$('#sub').textContent='';CIDX=cidx();
+  const cl=fil(claimsAll()).filter(c=>c.type!=='CMI');
+  const byF={};for(const c of cl){const f=shortFault(c.fault||c.part);if(f==='Not recorded')continue;(byF[f]=byF[f]||[]).push(c)}
+  const F2=Object.entries(byF).map(([f,x])=>({f,n:x.length,v:new Set(x.map(c=>c.vin).filter(Boolean)).size,pk:x.reduce((s,c)=>s+(c.pk||0),0)})).filter(x=>x.n>1).sort((a,b)=>b.n-a.n).slice(0,25);
+  const byV={};for(const c of cl)if(c.vin)(byV[c.vin]=byV[c.vin]||[]).push(c);
+  const V=Object.entries(byV).filter(([v,x])=>x.length>1).map(([v,x])=>({v,x:x.sort((a,b)=>String(a.date).localeCompare(String(b.date))),n:x.length,pk:x.reduce((s,c)=>s+(c.pk||0),0)})).sort((a,b)=>b.n-a.n||b.pk-a.pk).slice(0,40);
+  const mx=Math.max(1,...F2.map(x=>x.n));
+  return tkFilters()+`<div class="grid g2"><div class="panel"><h3>Repeat faults by part</h3>${F2.length?xBarsX(F2.map(x=>({l:x.f,val:fmtN(x.n)+' claims',sub:x.v+' buses'+(x.pk?' · '+fmtRs(x.pk):''),f:x.n/mx,col:'#4aa3b8'}))):'<div class="empty">No repeat faults</div>'}</div>
+  <div class="panel"><h3>Buses with repeat claims</h3>${V.length?`<div class="scroll"><table class="stack rptab"><thead><tr><th class="l">VIN / chassis</th><th>Claims</th><th>Amount</th><th class="l">Faults</th></tr></thead><tbody>${V.map(b=>`<tr><td class="l"><b>${esc(b.v)}</b><br><span class="note">${esc(b.x[0].region||'')}${b.x[0].customer?' · '+esc(b.x[0].customer):''}</span></td><td>${b.n}</td><td>${b.pk?esc(fmtRs(b.pk)):'–'}</td><td class="l">${b.x.map(c=>`<span class="clk rf" data-ck="${esc(c._k)}">${esc(shortFault(c.fault||c.part))}${c.date?' · '+esc(String(c.date).slice(0,10)):''}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No repeat claims</div>'}</div></div>`};
+AFTER['repeat-faults']=()=>{tkBind();document.querySelectorAll('#view span.clk').forEach(s=>s.onclick=()=>{const c=CIDX.get(s.dataset.ck);if(c)openClaim(c)})};
+
+/* ---- region scorecard ---- */
+VIEWS.scorecard=()=>{const P=period();$('#sub').textContent=P.label;const regs=REG();
+  const cl=claimsAll();
+  const rows=regs.map(r=>{const a=agg([r],P.months,P.annual),t=tgt([r],P.tn);const inc=t.overall?a.overall/t.overall:null;
+    const x=cl.filter(c=>c.region===r&&P.months.includes(c.sheetMonth));const sp=x.map(c=>days(dOf(c.recv),dOf(c.date))).filter(v=>v!=null&&v>=0);
+    return {r,inc,a,t,prod:a.prod,veh:t.vehicles?a.veh/t.vehicles:null,spd:avg(sp),ns:sp.length}});
+  const rk=(k,desc=true)=>{const v=rows.filter(x=>x[k]!=null).sort((a,b)=>desc?b[k]-a[k]:a[k]-b[k]);v.forEach((x,i)=>x['r_'+k]=i+1)};
+  rk('inc');rk('prod');rk('veh');rk('spd',false);
+  rows.forEach(x=>{const rr=['inc','prod','veh','spd'].map(k=>x['r_'+k]).filter(Boolean);x.score=rr.length?avg(rr):null});
+  rows.sort((a,b)=>(a.score??99)-(b.score??99));
+  const rc=n=>n?`<small class="rkn">#${n}</small>`:'';
+  return `<div class="panel"><h3>Region scorecard</h3><div class="scroll"><table class="stack score"><thead><tr><th class="l">Rank</th><th class="l">Region</th><th>Income vs target</th><th>Productivity</th><th>Vehicles vs target</th><th>Claim speed</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td class="l"><b class="rank r${i+1}">${i+1}</b></td><td class="l"><b>${esc(x.r)}</b></td><td><span class="chip ${stCls(x.inc)}">${pct(x.inc)}</span><br><small class="note">${esc(fmtRs(x.a.overall))} / ${esc(x.t.overall==null?'–':fmtRs(x.t.overall))}</small> ${rc(x.r_inc)}</td><td><b>${pct(x.prod)}</b> ${rc(x.r_prod)}</td><td><span class="chip ${stCls(x.veh)}">${pct(x.veh)}</span><br><small class="note">${fmtN(x.a.veh)} / ${x.t.vehicles==null?'–':fmtN(x.t.vehicles)}</small> ${rc(x.r_veh)}</td><td><b>${dtxt(x.spd)}</b><br><small class="note">${x.ns} claims</small> ${rc(x.r_spd)}</td></tr>`).join('')}</tbody></table></div></div>`};
+
+/* ---- year-end forecast ---- */
+VIEWS.forecast=()=>{const ms=dataMonths();const m=F.month||ms[ms.length-1];const fy0=fyStartOf(m),fe=addM(fy0,11);const done=range(fy0,m);const left=12-done.length;
+  $('#sub').textContent=fyLabel(m)+' · '+done.length+' of 12 months';
+  const regs=selRegs();const a=agg(regs,done),t=tgt(regs,12);
+  const cats=CATS.filter(c=>c.k!=='veh').map(c=>({n:c.name,a:a[c.k],t:t[c.k]})).concat([{n:'Vehicles repaired',a:a.veh,t:t.vehicles,u:'n'}]);
+  const row=x=>{const proj=done.length?x.a/done.length*12:null,p=x.t?proj/x.t:null,need=x.t!=null&&left>0?Math.max(0,(x.t-x.a)/left):null,f=x.u==='n'?fmtN:fmtRs;
+    return `<tr><td class="l"><b>${esc(x.n)}</b></td><td>${esc(f(x.a))}</td><td>${proj==null?'–':esc(f(proj))}</td><td>${x.t==null?'–':esc(f(x.t))}</td><td><span class="chip ${stCls(p)}">${pct(p)}</span></td><td>${need==null?'–':esc(f(need))}</td></tr>`};
+  const head=`<thead><tr><th class="l"></th><th>Actual to date</th><th>Year-end at current pace</th><th>Annual target</th><th>Projected vs target</th><th>Needed per month</th></tr></thead>`;
+  const rg=F.region==='all'?REG().map(r=>{const x=agg([r],done),tt=tgt([r],12);return {n:r,a:x.overall,t:tt.overall}}):[];
+  const bars=[{n:'Overall income',a:a.overall,t:t.overall}].concat(rg);
+  return `<div class="panel"><h3>Year-end forecast</h3>${xBarsX(bars.map(x=>{const proj=done.length?x.a/done.length*12:0;const p=x.t?proj/x.t:null;return {l:x.n,val:fmtRs(proj),sub:'Target '+(x.t==null?'–':fmtRs(x.t))+' · '+pct(p),p}}))}</div>
+   <div class="panel"><h3>By category</h3><div class="scroll"><table class="stack">${head}<tbody>${cats.map(row).join('')}</tbody></table></div></div>
+   ${rg.length?`<div class="panel"><h3>By region</h3><div class="scroll"><table class="stack">${head}<tbody>${rg.map(row).join('')}</tbody></table></div></div>`:''}`};
+
+/* ---- monthly report (PDF) ---- */
+VIEWS.report=()=>{const ms=dataMonths();const m=F.month||ms[ms.length-1];const fy0=fyStartOf(m);const ytd=range(fy0,m);const regs=selRegs();
+  $('#sub').textContent=mLabel(m)+(F.region==='all'?'':' · '+F.region);
+  const am=agg(regs,[m]),tm=tgt(regs,1),ay=agg(regs,ytd),ty=tgt(regs,ytd.length);
+  const cr=(n,k,u)=>{const f=u?fmtN:fmtRs;const tk=k==='veh'?'vehicles':k;const p1=tm[tk]?am[k]/tm[tk]:null,p2=ty[tk]?ay[k]/ty[tk]:null;
+    return `<tr><td class="l"><b>${esc(n)}</b></td><td>${esc(f(am[k]))}</td><td>${tm[tk]==null?'–':esc(f(tm[tk]))}</td><td><span class="chip ${stCls(p1)}">${pct(p1)}</span></td><td>${esc(f(ay[k]))}</td><td>${ty[tk]==null?'–':esc(f(ty[tk]))}</td><td><span class="chip ${stCls(p2)}">${pct(p2)}</span></td></tr>`};
+  const cl=claimsAll().filter(c=>c.sheetMonth===m&&(F.region==='all'||c.region===F.region));
+  const ct=mk=>{const x=cl.filter(c=>c.make===mk);return `<tr><td class="l"><b>${mk}</b></td><td>${fmtN(x.length)}</td><td>${(()=>{const v=x.reduce((s,c)=>s+(c.pk||0),0),mi=x.filter(c=>c.pk==null).length;return (v?esc(fmtRs(v)):'–')+(mi?`<small class="note"> · ${mi} no amount</small>`:'')})()}</td><td>${fmtN(x.filter(c=>c.status==='Approved').length)}</td><td>${F.region==='all'?esc(fmtRs(allSettlements().filter(s=>s.make===mk&&s.month===m).reduce((s,v)=>s+num(v.pkr),0))):'–'}</td></tr>`};
+  const rg=F.region==='all'?REG().map(r=>{const a=agg([r],[m]),t=tgt([r],1);const p=t.overall?a.overall/t.overall:null;return `<tr><td class="l"><b>${esc(r)}</b></td><td>${esc(fmtRs(a.overall))}</td><td>${t.overall==null?'–':esc(fmtRs(t.overall))}</td><td><span class="chip ${stCls(p)}">${pct(p)}</span></td><td>${pct(a.prod)}</td><td>${fmtN(a.veh)}</td></tr>`}).join(''):'';
+  const th=`<thead><tr><th class="l"></th><th>${esc(mShort(m))}</th><th>Target</th><th>%</th><th>YTD</th><th>Target</th><th>%</th></tr></thead>`;
+  return `<div class="actions rpbar"><button class="btn pri" id="rpPdf">Download PDF</button></div>
+  <div id="rpt" class="rpt"><div class="rph"><div><h2>After-Sales monthly report</h2><p>${esc(mLabel(m))} · ${esc(F.region==='all'?'All regions':F.region)} · ${esc(fyLabel(m))}</p></div></div>
+   <div class="panel"><h3>Income and vehicles</h3><table class="stack">${th}<tbody>${cr('Overall income','overall')}${cr('Cash','cash')}${cr('Warranty','warranty')}${cr('Labour','labour')}${cr('Parts','parts')}${cr('Vehicles repaired','veh',1)}</tbody></table></div>
+   <div class="panel"><h3>Productivity</h3><table class="stack"><thead><tr><th class="l"></th><th>${esc(mShort(m))}</th><th>YTD</th></tr></thead><tbody><tr><td class="l"><b>Productivity</b></td><td>${pct(am.prod)}</td><td>${pct(ay.prod)}</td></tr><tr><td class="l"><b>Hours used</b></td><td>${fmtN(am.cons)} / ${fmtN(am.avail)}</td><td>${fmtN(ay.cons)} / ${fmtN(ay.avail)}</td></tr></tbody></table></div>
+   ${rg?`<div class="panel"><h3>Regions</h3><table class="stack"><thead><tr><th class="l">Region</th><th>Income</th><th>Target</th><th>%</th><th>Productivity</th><th>Vehicles</th></tr></thead><tbody>${rg}</tbody></table></div>`:''}
+   <div class="panel"><h3>Warranty claims</h3><table class="stack"><thead><tr><th class="l"></th><th>Claims</th><th>Claimed</th><th>Approved</th><th>Received</th></tr></thead><tbody>${ct('Yutong')}${ct('Weichai')}</tbody></table></div></div>`};
+AFTER.report=()=>{$('#rpPdf').onclick=async()=>{const b=$('#rpPdf');b.disabled=true;b.textContent='Preparing…';
+  try{if(!window.html2pdf)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=res;s.onerror=()=>rej(new Error('PDF library did not load'));document.head.appendChild(s)});
+    document.body.classList.add('pdfmode');const ab=await html2pdf().set({margin:[10,10,10,10],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['avoid-all']}}).from($('#rpt')).outputPdf('arraybuffer');
+    document.body.classList.remove('pdfmode');const m=F.month||dataMonths().slice(-1)[0];await saveFile(`after-sales-report-${m}${F.region==='all'?'':'-'+F.region.toLowerCase()}.pdf`,new Uint8Array(ab))}
+  catch(e){document.body.classList.remove('pdfmode');toast(e.message||'PDF failed')}b.disabled=false;b.textContent='Download PDF'}};
+
+/* ---- bulk claims upload ---- */
+const UP={rows:null,make:'Yutong',ytype:'Repair',region:'',file:''};
+const HM=[['claimNo',/claim\s*(no|number|#)|^claim$/i],['vin',/vin|chassis/i],['engine',/engine/i],['customer',/customer|operator|company|client/i],['recv',/receiv|arrival|in\s*date/i],['date',/claim\s*date|repair\s*date|^date$/i],
+ ['fault',/fault|complain|description|defect|failure/i],['qty',/qty|quantity/i],['hours',/hour/i],['labour',/labou?r/i],['parts',/(parts?|material).*(cost|amount|usd|\$|price)|^parts?\s*\(?usd|^parts?$/i],['part',/part/i],['region',/region|branch|city|location|station/i],['status',/status/i],['remarks',/remark|note/i],['month',/month/i]];
+const xd=v=>{if(v==null||v==='')return '';if(typeof v==='number'){const d=new Date(Math.round((v-25569)*DAY));return isNaN(d)?'':d.toISOString().slice(0,10)}if(v instanceof Date)return v.toISOString().slice(0,10);
+  const s=String(v).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}return ''};
+const stMap=s=>{s=String(s||'').toLowerCase();if(!s)return 'Submitted';if(/settle|clear|approv/.test(s))return 'Approved';if(/discard|withdraw|reject/.test(s))return 'Rejected';if(/yutong|weichai|officer|external|manufact|preserv/.test(s))return 'Pending';return 'Submitted'};
+function parseSheet(X,ws){const aoa=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});let hi=-1,map=null;
+  for(let i=0;i<Math.min(aoa.length,30);i++){const m={};aoa[i].forEach((h,j)=>{const t=String(h).trim();if(!t)return;for(const [k,re] of HM)if(re.test(t)&&!(k in m)){if(k==='part'&&'parts' in m&&m.parts===j)continue;m[k]=j;break}});if(Object.keys(m).length>=3&&'claimNo' in m){hi=i;map=m;break}}
+  if(hi<0)return null;const have=cidx();const regs=REG();
+  return aoa.slice(hi+1).filter(r=>r.some(v=>String(v).trim()!=='')).map(r=>{const g=k=>k in map?r[map[k]]:'';
+    const cn=String(g('claimNo')).trim();let reg=String(g('region')).trim();reg=regs.find(x=>x.toLowerCase()===reg.toLowerCase()||reg.toLowerCase().startsWith(x.toLowerCase().slice(0,3)))||'';
+    const d={claimNo:cn,vin:String(g('vin')).trim(),engine:String(g('engine')).trim(),customer:String(g('customer')).trim(),recv:xd(g('recv')),claimDate:xd(g('date')),fault:String(g('fault')).trim(),part:String(g('part')).trim(),
+      qty:g('qty')===''?null:num(g('qty')),hours:g('hours')===''?null:num(g('hours')),labour:g('labour')===''?null:num(g('labour')),parts:g('parts')===''?null:num(g('parts')),remarks:String(g('remarks')).trim(),status:stMap(g('status'))};
+    d.claimMonth=d.claimDate?d.claimDate.slice(0,7):'';
+    const dup=cn&&have.has(cn.toUpperCase());return {d,reg,dup,ok:!!cn&&!dup,use:!!cn&&!dup}}).filter(x=>x.d.claimNo||x.d.vin)}
+VIEWS['claims-upload']=()=>{$('#sub').textContent='';if(needDb())return needDb();
+  const R=UP.rows;const regs=myRegionLocked()?[ME.region]:REG();if(!UP.region||!regs.includes(UP.region))UP.region=regs[0];
+  const miss=x=>{const d=x.d,g=[];if(!d.claimDate)g.push('date');if(UP.make!=='Weichai'&&!d.vin)g.push('VIN');if(d.labour==null&&d.parts==null)g.push('amount');if(!d.fault&&!d.part)g.push('fault');return g};
+  return `<div class="panel"><h3>Upload claims from Excel</h3><div class="form upf">
+   <label><span>Make</span><select id="uMk">${['Yutong','Weichai'].map(x=>`<option ${UP.make===x?'selected':''}>${x}</option>`).join('')}</select></label>
+   ${UP.make==='Yutong'?`<label><span>Type</span><select id="uTy">${['Repair','CMI'].map(x=>`<option ${UP.ytype===x?'selected':''}>${x}</option>`).join('')}</select></label>`:''}
+   <label><span>Region (when the file has none)</span><select id="uRg">${regs.map(x=>`<option ${UP.region===x?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label><span>Excel file</span><input type="file" id="uF" accept=".xlsx,.xls,.csv"></label></div>${UP.file?`<p class="note">${esc(UP.file)}</p>`:''}</div>
+   ${R?`<div class="panel"><h3>Review · ${R.filter(x=>x.use).length} of ${R.length} to save</h3><div class="scroll"><table class="stack"><thead><tr><th></th><th class="l">Claim no.</th><th class="l">Region</th><th class="l">Date</th><th class="l">VIN</th><th class="l">Fault</th><th>Labour $</th><th>Parts $</th><th class="l">Status</th><th class="l">Check</th></tr></thead><tbody>${R.map((x,i)=>{const g=miss(x);const reg=myRegionLocked()?ME.region:(x.reg||UP.region);
+     return `<tr class="${x.dup?'dupr':''}"><td><input type="checkbox" data-ui="${i}" ${x.use?'checked':''} ${x.d.claimNo&&!x.dup?'':'disabled'} aria-label="Save this claim"></td><td class="l"><b>${esc(x.d.claimNo||'–')}</b></td><td class="l">${esc(reg)}</td><td class="l">${esc(x.d.claimDate||'–')}</td><td class="l">${esc(x.d.vin||'–')}</td><td class="l">${esc(shortFault(x.d.fault||x.d.part))}</td><td>${x.d.labour==null?'–':x.d.labour.toFixed(2)}</td><td>${x.d.parts==null?'–':x.d.parts.toFixed(2)}</td><td class="l">${esc(x.d.status)}</td><td class="l">${x.dup?'<span class="chip na">Already in app</span>':!x.d.claimNo?'<span class="chip bad">No claim no.</span>':g.length?`<span class="chip am">Missing ${esc(g.join(', '))}</span>`:'<span class="chip ok">Ready</span>'}</td></tr>`}).join('')}</tbody></table></div>
+   <div class="actions"><button class="btn" id="uClr">Clear</button><button class="btn pri" id="uSave" ${R.some(x=>x.use)?'':'disabled'}>Save ${R.filter(x=>x.use).length} claims</button></div></div>`:''}`};
+AFTER['claims-upload']=()=>{if(!db)return;
+  $('#uMk').onchange=e=>{UP.make=e.target.value;go()};$('#uTy')&&($('#uTy').onchange=e=>{UP.ytype=e.target.value});$('#uRg').onchange=e=>{UP.region=e.target.value;go()};
+  $('#uF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:false});let rows=null;
+    for(const n of wb.SheetNames){rows=parseSheet(X,wb.Sheets[n]);if(rows&&rows.length)break}
+    if(!rows||!rows.length){toast('No claims table found. The sheet needs a claim number column.');return}UP.rows=rows;UP.file=f.name;go()}catch(er){toast(er.message)}};
+  document.querySelectorAll('[data-ui]').forEach(c=>c.onchange=()=>{UP.rows[+c.dataset.ui].use=c.checked;const n=UP.rows.filter(x=>x.use).length;$('#uSave').textContent='Save '+n+' claims';$('#uSave').disabled=!n});
+  $('#uClr')&&($('#uClr').onclick=()=>{UP.rows=null;UP.file='';go()});
+  $('#uSave')&&($('#uSave').onclick=async()=>{const sel=UP.rows.filter(x=>x.use);const r=await ask('Save these claims?',`${sel.length} ${UP.make} claims will be added.`,'Save');if(!r.ok)return;
+    const b=$('#uSave');b.disabled=true;let ok=0;const now=new Date().toISOString();
+    for(const x of sel){const reg=myRegionLocked()?ME.region:(x.reg||UP.region);const d={...x.d,make:UP.make,ytype:UP.make==='Weichai'?null:UP.ytype};const st=d.status;delete d.status;
+      let recId;do{recId='CLM-'+reg.slice(0,3).toUpperCase()+'-'+(d.claimMonth||nowM()).replace('-','')+'-'+uid().slice(0,4)}while(INBOX[recId]);
+      const doc={kind:'claim',recId,region:reg,month:d.claimMonth||null,data:d,status:st,by:ME.id,updatedBy:ME.id,updatedAt:now,createdAt:now,rev:1,source:'upload:'+UP.file,history:[{at:now,by:ME.id,action:'Uploaded ('+st+')'}]};
+      try{await db.doc('inbox/'+recId).set(doc);INBOX[recId]=doc;ok++}catch(er){toast('Stopped: '+(er.message||er.code));break}}
+    await audit('Claims uploaded','inbox',ok+' claims from '+UP.file);toast(ok+' claims saved');UP.rows=null;UP.file='';go()})};
+
+/* ---- after every render ---- */
+const _go=go;go=function(){CIDX=null;_go();try{mrmAlerts()}catch(e){}
+  if(['yutong-claims','weichai-claims','claims-log'].includes(page)){const ix=cidx();CIDX=ix;document.querySelectorAll('#view table.stack tbody tr').forEach(tr=>{for(const td of [...tr.cells].slice(0,3)){const k=td.textContent.trim().toUpperCase();if(k&&ix.has(k)){td.classList.add('clk');td.dataset.ck=k;break}}})}};
+})();
 
 }
 </script>
