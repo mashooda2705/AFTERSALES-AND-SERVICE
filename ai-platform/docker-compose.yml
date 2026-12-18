@@ -1,0 +1,28 @@
+# Local, private deployment. Nothing here is exposed beyond your machine (127.0.0.1).
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ai-local-only}
+      POSTGRES_DB: aiplatform
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai -d aiplatform"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file: backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://ai:${POSTGRES_PASSWORD:-ai-local-only}@db:5432/aiplatform
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      CORS_ORIGINS: http://localhost:8000
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  pgdata:
