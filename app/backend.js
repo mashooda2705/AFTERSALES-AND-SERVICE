@@ -50,7 +50,7 @@ function loader(force){return new Promise(res=>{const g=shell(`<h2>${force?'Repl
   const M=g.querySelector('#gM'),B=g.querySelector('#gB');if(force)g.querySelector('#gC').onclick=()=>res(null);
   B.onclick=async()=>{const fs=[...g.querySelector('#gL').files];const js=fs.find(f=>f.name.endsWith('.json'));if(!js){M.className='msg e';M.textContent='data.json is needed.';return}
     B.disabled=true;try{const d=JSON.parse(await js.text());if(!d.mrm||!d.claims)throw new Error('This is not the app data file.');
-      let n=0;for(const f of fs.filter(f=>f.name.toLowerCase().endsWith('.pdf'))){M.className='msg';M.textContent='Uploading '+f.name;const {error}=await sb.storage.from('files').upload('invoices/weichai/'+f.name,f,{upsert:true,contentType:'application/pdf'});if(error)throw error;n++}
+      let n=0;for(const f of fs.filter(f=>f.name.toLowerCase().endsWith('.pdf'))){M.className='msg';M.textContent='Uploading '+f.name;const {error}=await sb.storage.from('files').upload('invoices/'+(/^JS/i.test(f.name)?'yutong/':'weichai/')+f.name,f,{upsert:true,contentType:'application/pdf'});if(error)throw error;n++}
       const {error}=await sb.from('base_data').upsert({id:'main',data:d});if(error)throw error;M.className='msg o';M.textContent='Loaded: '+d.mrm.length+' MRM rows, '+d.claims.length+' claims, '+n+' statements.';setTimeout(()=>res(d),700)}
     catch(e){B.disabled=false;M.className='msg e';M.textContent=e.message}}})}
 
