@@ -1342,6 +1342,12 @@ body.pdfmode #pp .rpt{background:#fff;padding:6px}body.pdfmode #pp .rpt .panel{b
 #pp table.rptab td:last-child{min-width:260px}#pp table.rptab td:first-child{min-width:170px}
 body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=report] .rp small{display:none}
 @media(max-width:600px){#pp .stack td{padding-inline-start:8.5em!important;text-align:start!important;min-width:0!important}#pp .stack td::before{width:8em!important;margin-inline-start:-8.5em!important;text-align:start;font-size:12px}#pp .stack td.l b,#pp .stack td b{white-space:normal}#pp table.rptab td:last-child,#pp table.rptab td:first-child{min-width:0}}
+
+#pp .case .csf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+#pp .case .csf label{display:grid;gap:4px;font-size:12px;color:var(--mute)}
+#pp .case .csf .w2{grid-column:span 2}
+#pp .case .csf .actions{grid-column:1/-1;margin:0}
+@media(max-width:600px){#pp .case .csf .w2{grid-column:1/-1}}
 </style>
 <script>
 /* GitHub copy: browser-only store (localStorage) standing in for the live app's shared database */
@@ -2842,6 +2848,91 @@ AFTER['claims-upload']=()=>{if(!db)return;
 /* ---- after every render ---- */
 const _go=go;go=function(){CIDX=null;_go();try{mrmAlerts()}catch(e){}
   if(['yutong-claims','weichai-claims','claims-log'].includes(page)){const ix=cidx();CIDX=ix;document.querySelectorAll('#view table.stack tbody tr').forEach(tr=>{for(const td of [...tr.cells].slice(0,3)){const k=td.textContent.trim().toUpperCase();if(k&&ix.has(k)){td.classList.add('clk');td.dataset.ck=k;break}}})}};
+/* ===== Phase 1: case workflow, warranty finance, critical cases ===== */
+const CSTAGES=['Draft','Submitted','Pending','Need info','Resubmitted','Escalated','Principal response','Approved','Rejected'];
+const CDEPTS=['Head office','Region workshop','Service','Parts','Principal'];
+const csId=c=>'cs_'+String(c._k||c.claimNo||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const caseOf=c=>(c&&(c._k||c.claimNo))?LEDGER[csId(c)]||null:null;
+const usd=v=>'$'+(num(v)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const isPresC=c=>String(c.status||'').startsWith('Preserved');
+const _oc=window.openClaim;
+window.openClaim=function(c){_oc(c);const box=document.querySelector('#dlg .cdet');if(!box)return;
+  if(!c._k)c={...c,_k:String(c.claimNo||'').toUpperCase()};
+  const cs=caseOf(c)||{},ed=ME.admin&&db,f=(l,v)=>v?`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`:'';
+  if(!ed&&!cs.stage&&!(cs.history||[]).length&&!cs.owner)return;
+  const el=document.createElement('div');el.className='cdf case';
+  const hist=(cs.history||[]).slice().reverse();
+  el.innerHTML=`<small>Case</small><div class="cdg">${f('Case stage',cs.stage||'')}${f('Owner',cs.owner)}${f('Department',cs.dept)}${f('Principal response',cs.resp)}${f('Next follow-up',cs.follow)}</div>
+   ${ed?`<div class="csf"><label>Case stage<select id="csS">${CSTAGES.map(s=>`<option ${s===(cs.stage||'')?'selected':''}>${s}</option>`).join('')}</select></label>
+   <label>Owner<input id="csO" value="${esc(cs.owner||'')}" maxlength="60"></label>
+   <label>Department<select id="csD"><option value=""></option>${CDEPTS.map(s=>`<option ${s===cs.dept?'selected':''}>${s}</option>`).join('')}</select></label>
+   <label>Next follow-up<input type="date" id="csF" value="${esc(cs.follow||'')}"></label>
+   <label class="w2">Principal response<input id="csR" value="${esc(cs.resp||'')}" maxlength="200"></label>
+   <label class="w2">Note<input id="csN" maxlength="300" placeholder="Follow-up or action taken"></label>
+   <div class="actions"><button class="btn pri" id="csSave">Save case</button></div></div>`:''}
+   ${hist.length?`<table class="stack"><tbody>${hist.map(h=>`<tr><td class="l nw">${esc(String(h.at||'').slice(0,16).replace('T',' '))}</td><td class="l">${esc(h.action)}</td><td class="l">${esc(h.note||'')}</td><td class="l">${esc(who(h.by))}</td></tr>`).join('')}</tbody></table>`:''}`;
+  const act=box.querySelector(':scope>.actions');box.insertBefore(el,act||null);
+  const sv=$('#csSave');if(sv)sv.onclick=async()=>{const n={stage:$('#csS').value,owner:$('#csO').value.trim(),dept:$('#csD').value,follow:$('#csF').value,resp:$('#csR').value.trim()};const note=$('#csN').value.trim();
+    const ch=[];if(n.stage!==(cs.stage||''))ch.push('Stage: '+n.stage);if(n.owner!==(cs.owner||''))ch.push('Owner: '+(n.owner||'none'));if(n.dept!==(cs.dept||''))ch.push('Department: '+(n.dept||'none'));if(n.follow!==(cs.follow||''))ch.push('Follow-up: '+(n.follow||'none'));if(n.resp!==(cs.resp||''))ch.push('Principal response updated');
+    if(!ch.length&&!note){toast('Nothing changed');return}
+    const at=new Date().toISOString();
+    try{await db.doc('ledger/'+csId(c)).set({kind:'case',claimNo:c.claimNo,make:c.make,region:c.region,...n,by:ME.id,at,history:[...(cs.history||[]),{at,by:ME.id,action:ch.join(' · ')||'Note',note}]});
+      audit('Case updated',c.claimNo,ch.join(' · ')||note);toast('Case saved');$('#dlg').innerHTML='';setTimeout(()=>openClaim(c),400)}catch(e){toast('Only head office can update cases.')}}};
+
+/* ---- warranty finance ---- */
+const TF={m:'all'};
+function finData(){const cl=fil(claimsAll()).filter(c=>c.sheetMonth&&c.sheetMonth>=START&&(TF.m==='all'||c.sheetMonth===TF.m));
+  const S=allSettlements().filter(s=>(TK.mk==='all'||s.make===TK.mk)&&(TF.m==='all'||s.month===TF.m));
+  const act=cl.filter(c=>!isPresC(c)&&c.status!=='Draft');
+  const isAp=c=>c.status==='Approved'||!!c.settled;
+  const sumL=(a,k)=>a.reduce((s,c)=>s+num(c[k]),0);
+  const sub=act,ap=act.filter(isAp),rj=act.filter(c=>c.status==='Rejected'&&!c.settled),pr=cl.filter(isPresC);
+  const apV=ap.reduce((s,c)=>s+num(c.approved??c.total),0);
+  const inv=S.reduce((s,x)=>s+num(x.usd),0),rec=S.filter(x=>num(x.pkr)),recU=rec.reduce((s,x)=>s+num(x.usd),0),recP=rec.reduce((s,x)=>s+num(x.pkr),0);
+  const apNotInv=ap.filter(c=>!c.settled),apNotInvV=apNotInv.reduce((s,c)=>s+num(c.approved??c.total),0);
+  return {cl,S,sub,ap,rj,pr,apV,inv,recU,recP,invNotRec:inv-recU,apNotInv,apNotInvV,sumL,noAmt:act.filter(c=>!c.total).length}}
+VIEWS['warranty-finance']=()=>{$('#sub').textContent='';CIDX=cidx();const F=finData(),fx=CFG.fx,ms=[...new Set(claimsAll().map(c=>c.sheetMonth).filter(m=>m&&m>=START))].sort();
+  const R=v=>fmtRs(v*fx),rg=TK.rg!=='all';
+  const row=(l,a)=>`<tr><td class="l"><b>${esc(l)}</b></td><td>${fmtN(a.length)}</td><td>${esc(R(F.sumL(a,'labour')))}</td><td>${esc(R(F.sumL(a,'parts')))}</td><td><b>${esc(R(F.sumL(a,'total')))}</b></td><td>${esc(usd(F.sumL(a,'total')))}</td></tr>`;
+  const recon=F.S.filter(s=>s.stmt).map(s=>{const CI=CIDX;let n=0,found=0,dv=0;for(const [no,u] of s.stmt.claims){n++;const c=CI.get(String(no).toUpperCase());if(c){found++;dv+=num(c.total)}}return {s,n,found,dv}});
+  return tkFilters()+`<div class="frow"><select id="tfM" aria-label="Month"><option value="all">All months</option>${ms.map(m=>`<option value="${m}" ${TF.m===m?'selected':''}>${mLabel(m)}</option>`).join('')}</select></div>
+  <div class="grid g3">${kpiS('Submitted','fileplus','#2f80ed',R(F.sumL(F.sub,'total')),fmtN(F.sub.length)+' claims · '+usd(F.sumL(F.sub,'total')))}${kpiS('Approved','check','#1f9d55',R(F.apV),fmtN(F.ap.length)+' claims · '+usd(F.apV))}${kpiS('Rejected','shield','#d93b30',R(F.sumL(F.rj,'total')),fmtN(F.rj.length)+' claims')}
+  ${kpiS('Invoiced','receipt','#7b61c9',rg?'–':R(F.inv),rg?'':usd(F.inv))}${kpiS('Received','coins','#178fb6',rg?'–':fmtRs(F.recP),rg?'':usd(F.recU))}${kpiS('Outstanding','clock','#ff9a3c',R(F.apNotInvV+(rg?0:F.invNotRec)),'Approved not invoiced '+usd(F.apNotInvV)+(rg?'':' · Invoiced not received '+usd(F.invNotRec)))}</div>
+  <div class="panel"><h3>Labour and parts</h3><div class="scroll"><table class="stack"><thead><tr><th class="l"></th><th>Claims</th><th>Labour</th><th>Parts</th><th>Total</th><th>USD</th></tr></thead><tbody>${row('Submitted',F.sub)}${row('Approved',F.ap)}${row('Rejected',F.rj)}${row('Preserved (not counted)',F.pr)}</tbody></table></div>${F.noAmt?`<div class="frow"><span class="chip am">${fmtN(F.noAmt)} claims without amount</span></div>`:''}</div>
+  ${TF.m==='all'?`<div class="panel"><h3>Submitted, approved and received by month</h3><div id="wf1"></div></div>`:''}
+  ${rg?'':`<div class="panel"><h3>Invoice reconciliation</h3><div class="scroll"><table class="stack"><thead><tr><th class="l">Make</th><th class="l">Month</th><th class="l">Invoice / statement</th><th>Invoiced</th><th>Received</th><th>Claims listed</th><th>Found in claims data</th><th>Claims data value</th><th>Difference</th></tr></thead><tbody>${recon.map(({s,n,found,dv})=>`<tr><td class="l">${esc(s.make)}</td><td class="l">${esc(mShort(s.month))}</td><td class="l"><a href="${esc(s.stmt.file)}" target="_blank" rel="noopener">${esc(s.stmt.no)}</a></td><td>${esc(usd(s.usd))}</td><td>${num(s.pkr)?esc(fmtRs(num(s.pkr))):'<span class="chip am">Not received</span>'}</td><td>${fmtN(n)}</td><td>${fmtN(found)}</td><td>${dv?esc(usd(dv)):'–'}</td><td>${dv?`<b class="${Math.abs(num(s.usd)-dv)<1?'':'neg'}">${esc(usd(num(s.usd)-dv))}</b>`:'–'}</td></tr>`).join('')||'<tr><td class="l" colspan="9">No settlements</td></tr>'}</tbody></table></div></div>`}
+  <div class="panel"><h3>Approved, not yet invoiced</h3>${F.apNotInv.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Claim no.</th><th class="l">Make</th><th class="l">Region</th><th class="l">Month</th><th>Amount</th></tr></thead><tbody>${F.apNotInv.sort((a,b)=>num(b.total)-num(a.total)).slice(0,200).map(c=>`<tr>${ck(c)}<td class="l">${esc(c.make)}</td><td class="l">${esc(c.region||'–')}</td><td class="l">${esc(mShort(c.sheetMonth))}</td><td>${c.total?esc(R(num(c.approved??c.total))):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">None</div>'}</div>`};
+AFTER['warranty-finance']=()=>{tkBind();$('#tfM').onchange=e=>{TF.m=e.target.value;go()};
+  const el=$('#wf1');if(!el)return;const F=finData(),fx=CFG.fx,ms=[...new Set(F.cl.map(c=>c.sheetMonth).concat(F.S.map(s=>s.month)))].sort();
+  const isAp=c=>c.status==='Approved'||!!c.settled;
+  chart('wf1',w=>cols(w,{labels:ms.map(mShort),fmt:pk,series:[{name:'Submitted',color:'var(--te)',values:ms.map(m=>F.sub.filter(c=>c.sheetMonth===m).reduce((s,c)=>s+num(c.total),0))},{name:'Approved',color:'var(--gr)',values:ms.map(m=>F.sub.filter(c=>c.sheetMonth===m&&isAp(c)).reduce((s,c)=>s+num(c.approved??c.total),0))},...(TK.rg==='all'?[{name:'Received',color:'var(--sl)',values:ms.map(m=>F.S.filter(s=>s.month===m&&num(s.pkr)).reduce((s,x)=>s+num(x.usd),0))}]:[])]}))};
+
+/* ---- critical cases ---- */
+function criticalList(){const cl=fil(claimsAll()).filter(c=>c.sheetMonth&&c.sheetMonth>=START),T=today(),N=overdueDays(),out=[];
+  for(const c of cl){const r=[],cs=caseOf(c)||{},age=days(dOf(c.date),T);
+    if(OPEN.includes(c.status)&&!c.settled&&!isPresC(c)&&age!=null&&age>N)r.push(['Overdue '+age+' days','bad']);
+    if(isPresC(c)&&!c.settled&&age!=null&&age>N)r.push(['Preserved '+age+' days','am']);
+    if(c.status==='Approved'&&!c.settled&&dOf(c.approvedAt||c.date)&&days(dOf(c.approvedAt||c.date),T)>N)r.push(['Approved, not settled','am']);
+    if(c.status==='Rejected'&&!c.settled&&cs.stage!=='Resubmitted')r.push(['Rejected, not resubmitted','bad']);
+    if(cs.stage==='Need info')r.push(['Needs more information','am']);
+    if(cs.stage==='Escalated')r.push(['Escalated','bad']);
+    if(cs.follow&&dOf(cs.follow)&&dOf(cs.follow)<=T&&!['Approved','Rejected'].includes(cs.stage))r.push(['Follow-up due '+cs.follow,'am']);
+    if(c.settled&&c.status!=='Approved'&&c.status!=='Rejected')r.push(['Paid, record not updated','na']);
+    if(!c.total&&OPEN.includes(c.status)&&!isPresC(c))r.push(['Amount not entered','na']);
+    if(r.length)out.push({c,r,age,cs,sev:r.some(x=>x[1]==='bad')?2:r.some(x=>x[1]==='am')?1:0})}
+  return out.sort((a,b)=>b.sev-a.sev||(b.age||0)-(a.age||0))}
+const TC={r:'all'};
+VIEWS['critical-cases']=()=>{$('#sub').textContent='';CIDX=cidx();const L=criticalList();
+  const cnt={};L.forEach(x=>x.r.forEach(([t])=>{const k=t.replace(/ \d+ days| \d{4}-\d\d-\d\d/g,'').trim();cnt[k]=(cnt[k]||0)+1}));
+  const ks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);const V=TC.r==='all'?L:L.filter(x=>x.r.some(([t])=>t.startsWith(TC.r)));
+  return tkFilters()+`<div class="grid g3">${kpiS('Cases needing attention','clock','#d93b30',fmtN(L.length),fmtN(L.filter(x=>x.sev===2).length)+' critical')}${kpiS('Overdue','clock','#ff9a3c',fmtN(cnt['Overdue']||0),'Open more than '+overdueDays()+' days')}${kpiS('Value at stake','coins','#178fb6',fmtRs(L.reduce((s,x)=>s+(x.c.pk||0),0)),'')}</div>
+  <div class="panel"><h3>Critical cases</h3>${pills('tcr',[['all','All reasons'],...ks.map(k=>[k,k+' · '+cnt[k]])],TC.r)}
+  ${V.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Claim no.</th><th class="l">Make</th><th class="l">Region</th><th class="l">Status</th><th class="l">Reasons</th><th>Age</th><th>Amount</th><th class="l">Owner</th></tr></thead><tbody>${V.slice(0,300).map(({c,r,age,cs})=>`<tr>${ck(c)}<td class="l">${esc(c.make)}</td><td class="l">${esc(c.region||'–')}</td><td class="l">${stBadge(c.settled?'Settled':c.status)}${cs.stage?` <span class="chip na">${esc(cs.stage)}</span>`:''}</td><td class="l">${r.map(([t,k])=>`<span class="chip ${k}">${esc(t)}</span>`).join(' ')}</td><td class="nw">${age==null?'–':age+' days'}</td><td>${c.pk==null?'–':esc(fmtRs(c.pk))}</td><td class="l">${esc(cs.owner||'–')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No cases need attention.</div>'}</div>`};
+AFTER['critical-cases']=()=>{tkBind();document.querySelectorAll('[data-tcr]').forEach(b=>b.onclick=()=>{TC.r=b.dataset.tcr;go()})};
+SECS[1].groups[2][1].push(['critical-cases','Critical cases'],['warranty-finance','Warranty finance']);
+Object.assign(PT,{'critical-cases':'Critical cases','warranty-finance':'Warranty finance'});
+Object.assign(NAVIC,{'critical-cases':'clock','warranty-finance':'coins'});
+
 })();
 
 }
