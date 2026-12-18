@@ -3121,7 +3121,7 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     var s=await sampleNs();
     if(s){var o=await s([{role:'user',content:prompt}],{cache:false,modelTier:curTier()});return o.text}
     if(!window.AS_CONFIG||!window.AS_CONFIG.url)throw new Error('AI is not set up for this copy.');
-    var r=await callFn('ask',{messages:[{role:'user',content:prompt}],model:curModel()},null,'AI is not switched on yet. Head office needs to add the AI key and the ai-ask function in Supabase (see README).');
+    var r=await callFn('ask',{messages:[{role:'user',content:prompt}],model:curModel(),task:'slides'},null,'AI is not switched on yet. Head office needs to add the AI key and the ai-ask function in Supabase (see README).');
     if(!r.ok){var m='AI is not available ('+r.status+').';try{var j=await r.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
     return await r.text();
   }
@@ -3137,9 +3137,28 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     'At most 5 bullets per slide, each under 15 words. kpis and chart are optional: leave them out when not useful. chart type is bar, pie or line; values are plain numbers (no commas, no currency) with the same count as labels. '+
     'Amounts are PKR unless marked USD; write kpi values short, like PKR 12.4M. Cash parts is not After-Sales income. Last slide = actions and next steps.\n\nPAGE TEXT:\n'+pageText();
   }
-  function parseJSON(t){t=String(t||'').replace(/```(json)?/gi,'');var i=t.indexOf('{'),j=t.lastIndexOf('}');
-    if(i<0||j<i)throw new Error('The AI did not return slides. Please try again.');
-    try{return JSON.parse(t.slice(i,j+1))}catch(e){throw new Error('The AI did not return slides. Please try again.')}}
+  function parseJSON(t){var raw=String(t||''),m=raw.match(/```(?:json)?\s*([\s\S]*?)```/i),s=m?m[1]:raw,i=s.indexOf('{'),j=s.lastIndexOf('}');
+    if(i<0||j<i)return null;s=s.slice(i,j+1);
+    try{return JSON.parse(s)}catch(e){}
+    try{return JSON.parse(s.replace(/,\s*([}\]])/g,'$1').replace(/[\u201c\u201d]/g,'"'))}catch(e){}
+    return null}
+  function okDeck(o){return !!(o&&Array.isArray(o.slides)&&o.slides.length)}
+  // If a model answers in plain text instead of JSON, its headings become slides and its points become bullets.
+  function textToDeck(t,q){
+    var C=function(x){return String(x).replace(/\*\*|__|`/g,'').replace(/^[#\s]+/,'').replace(/:$/,'').trim()};
+    var title=null,cur=null,slides=[];
+    String(t||'').split(/\r?\n/).map(function(l){return l.trim()}).filter(function(l){return l&&l!=='(no answer)'&&!/^```/.test(l)&&!/^[{}\[\],]+$/.test(l)}).forEach(function(l){
+      var h=l.match(/^#{1,6}\s*(.+)$/)||l.match(/^\*\*([^*]+)\*\*:?$/)||l.match(/^slide\s*\d+\s*[:.\-\u2013]\s*(.+)$/i);
+      var b=l.match(/^(?:[-\u2022*\u25aa\u25cf]|\d+[.)])\s+(.+)$/);
+      if(h){if(!title&&!slides.length){title=C(h[1]);return}cur={title:C(h[1]),bullets:[]};slides.push(cur);return}
+      if(!cur){cur={title:'Overview',bullets:[]};slides.push(cur)}
+      if(cur.bullets.length>=5){cur={title:cur.title.replace(/ \(cont\.\)$/,'')+' (cont.)',bullets:[]};slides.push(cur)}
+      cur.bullets.push(C(b?b[1]:l));
+    });
+    slides=slides.filter(function(s){return s.bullets.length}).slice(0,10);
+    if(!slides.length)return null;
+    return{title:title||'After-Sales review',subtitle:q,slides:slides};
+  }
   function cleanDeck(o){
     var S=function(v,n){return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,n)},A=function(v){return Array.isArray(v)?v:[]};
     var sl=A(o&&o.slides).slice(0,12).map(function(s){s=s||{};var c=s.chart,ch=null;
@@ -3204,7 +3223,15 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     log.appendChild(el('div','aim u',q));
     var a=el('div','aim a','Building presentation…');log.appendChild(a);log.scrollTop=log.scrollHeight;
     try{
-      var deck=cleanDeck(parseJSON(await textAI(slidesPrompt(q))));
+      var t1=await textAI(slidesPrompt(q)),o=parseJSON(t1),t2='';
+      if(!okDeck(o)){a.textContent='Building presentation… (second try)';
+        t2=await textAI('Reply with ONLY valid JSON, no other words, no markdown. It is a presentation outline about: '+q+
+          '\nShape: {"title":"...","subtitle":"...","slides":[{"title":"...","bullets":["..."],"kpis":[{"label":"...","value":"...","note":"..."}],"chart":{"type":"bar","title":"...","labels":["..."],"series":[{"name":"...","values":[0]}]}}]}'+
+          '\n5 to 8 slides. Use only these dashboard figures, never invent numbers:\n'+pageText());
+        o=parseJSON(t2);if(!okDeck(o))o=textToDeck(t2,q)||textToDeck(t1,q)}
+      if(!okDeck(o)){var said=String(t2||t1||'').trim();
+        throw new Error(!said||said==='(no answer)'?'The AI sent an empty answer. Pick another model in the list, or open the page with the figures first, then try again.':'The AI did not return slides. It said: '+said.slice(0,160))}
+      var deck=cleanDeck(o);
       await loadPptx();
       var blob=await makeDeck(deck).write({outputType:'blob'});
       var name='AfterSales-'+(deck.title.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'presentation')+'.pptx';
