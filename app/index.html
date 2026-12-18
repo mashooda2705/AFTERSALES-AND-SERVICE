@@ -1353,9 +1353,9 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 #pp .cdocs li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #pp .case select,#pp .case input[type=date]{max-width:100%}
 </style>
-<script src="config.js?v=1797591622"></script>
-<script src="supabase.js?v=1797591622"></script>
-<script src="backend.js?v=1797591622"></script>
+<script src="config.js?v=1797591907"></script>
+<script src="supabase.js?v=1797591907"></script>
+<script src="backend.js?v=1797591907"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3045,6 +3045,11 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
 #aiQ{flex:1;border:1px solid #dde4e9;border-radius:12px;padding:9px 11px;font:14px Barlow,sans-serif;resize:none;height:42px}
 #aiGo{border:0;border-radius:12px;padding:0 16px;background:#173f50;color:#fff;font-weight:600;cursor:pointer}
 #aiGo:disabled{opacity:.5;cursor:default}
+#aiModes{display:flex;gap:6px;padding:10px 16px 0}
+#aiModes button{flex:1;border:0;border-radius:12px;padding:7px 0;font:600 13px Barlow,sans-serif;background:#eef3f6;color:#173f50;cursor:pointer}
+#aiModes button.on{background:linear-gradient(135deg,#1ea0c8,#7a5cff);color:#fff}
+.aim.a img,.aim.a video{display:block;max-width:100%;border-radius:12px;margin-top:6px}
+.aim.a a.aidl{display:inline-block;margin-top:6px;font-weight:600;color:#1ea0c8}
 @media print{#aiBtn,#aiPanel{display:none!important}}
 </style>
 <script id="ai-js">
@@ -3058,7 +3063,36 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     "Preserved (not approved) claims are unpaid. Use only figures from the page text; never invent numbers. If the page lacks what is needed, say which page or filter to open. "+
     "Answer short and direct: a one-line answer first, then up to 6 bullet points with figures. Plain text, no tables, no markdown headings.";
   var CHIPS=["Summarise this page","Top 3 problems","What should I follow up today?","Compare regions","Write a short note for my manager"];
-  var hist=[],busy=false,ctl=null,samplePromise=null;
+  var hist=[],busy=false,ctl=null,samplePromise=null,mode='ask';
+  var NOTON="Images and videos are not switched on yet. Head office needs to add the GEMINI_API_KEY secret and the ai-media function in Supabase (see README).";
+  async function mediaCall(body){
+    var c=window.AS_CONFIG;if(!c||!c.url)throw new Error('Images and videos work on the online (GitHub) copy of the app.');
+    var r;try{r=await fetch(c.url.replace(/\/$/,'')+'/functions/v1/ai-media',{method:'POST',headers:{'Content-Type':'application/json',apikey:c.key,Authorization:'Bearer '+c.key},body:JSON.stringify(body)})}catch(e){throw new Error(NOTON)}
+    if(r.status===404)throw new Error(NOTON);
+    var j=null;try{j=await r.json()}catch(e){}
+    if(!r.ok||!j||j.error){var m=(j&&j.error)||('Request failed ('+r.status+').');if(/free|quota|billing|429|RESOURCE_EXHAUSTED|not available/i.test(m))m='Images and videos need Gemini billing turned on (Google AI Studio > Billing). Gemini said: '+m;throw new Error(m)}
+    return j;
+  }
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function showMedia(a,kind,j){
+    var bin=atob(j.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u],{type:j.mime}));a.textContent='';
+    var m=kind==='video'?el('video'):el('img');m.src=url;if(kind==='video'){m.controls=true;m.autoplay=true;m.muted=true;m.loop=true;m.playsInline=true}else m.alt='AI image';a.appendChild(m);
+    var d=el('a','aidl',kind==='video'?'Download video':'Download image');d.href=url;d.download='aftersales-ai.'+(kind==='video'?'mp4':(j.mime.split('/')[1]||'png'));a.appendChild(d);
+  }
+  async function askMedia(kind,q){
+    busy=true;go.disabled=true;
+    log.appendChild(el('div','aim u',q));
+    var a=el('div','aim a',kind==='video'?'Making video… this can take 1–5 minutes.':'Making image…');log.appendChild(a);log.scrollTop=log.scrollHeight;
+    var ctx=pageText();ctx=ctx.length>3000?ctx.slice(0,3000):ctx;
+    var prompt=q+'\n\nStyle: clean, professional, corporate automotive look for a bus after-sales department (Yutong buses). If you show numbers, use only these from the dashboard, and only if relevant:\n'+ctx;
+    try{
+      var j=await mediaCall({kind:kind,prompt:prompt,aspect:'16:9'}),t0=Date.now();
+      while(j.status==='working'){if(Date.now()-t0>9*60000)throw new Error('The video is taking too long. Try again later.');await wait(10000);j=await mediaCall({poll:j.id})}
+      showMedia(a,kind,j);log.scrollTop=log.scrollHeight;
+    }catch(e){a.className='aim a e';a.textContent=(e&&e.message)||'Request failed.'}
+    finally{busy=false;go.disabled=false}
+  }
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function sampleNs(){
     if(!samplePromise)samplePromise=(window.AS_CONFIG&&window.AS_CONFIG.url)?Promise.resolve(null):(window.claude&&window.claude.use?Promise.race([window.claude.use('sample').catch(function(){return null}),new Promise(function(r){setTimeout(function(){r(null)},15000)})]):Promise.resolve(null));
@@ -3099,6 +3133,9 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
   }
   async function ask(q){
     q=(q||'').trim();if(!q||busy)return;
+    var mk=/\b(make|create|generate|draw|design|bana|banao|banaen|banayen)\b/i.test(q);
+    var kind=mode!=='ask'?mode:(mk&&/\b(video|clip|animation|reel)\b/i.test(q))?'video':(mk&&/\b(image|picture|photo|poster|infographic|tasveer|banner|graphic)\b/i.test(q))?'image':'ask';
+    if(kind!=='ask')return askMedia(kind,q);
     busy=true;go.disabled=true;
     log.appendChild(el('div','aim u',q));
     var a=el('div','aim a','Thinking…');log.appendChild(a);log.scrollTop=log.scrollHeight;
@@ -3128,7 +3165,9 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
   clr.onclick=function(){if(ctl)ctl.abort();hist=[];log.textContent=''};
   cls.onclick=function(){pn.classList.remove('on')};
   btn.onclick=function(){pn.classList.toggle('on');if(pn.classList.contains('on'))qi.focus()};
-  pn.appendChild(hd);pn.appendChild(log);pn.appendChild(chips);pn.appendChild(fm);
+  var modes=el('div');modes.id='aiModes';var PH={ask:'Ask about this page…',image:'Describe the image to make…',video:'Describe the video to make…'};
+  [['ask','✦ Ask'],['image','🖼 Image'],['video','🎬 Video']].forEach(function(m){var b=el('button',m[0]==='ask'?'on':null,m[1]);b.type='button';b.onclick=function(){mode=m[0];modes.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});chips.style.display=mode==='ask'?'':'none';qi.placeholder=PH[mode];qi.focus()};modes.appendChild(b)});
+  pn.appendChild(hd);pn.appendChild(log);pn.appendChild(modes);pn.appendChild(chips);pn.appendChild(fm);
   function mount(){document.body.appendChild(btn);document.body.appendChild(pn)}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
