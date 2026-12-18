@@ -1353,9 +1353,9 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 #pp .cdocs li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #pp .case select,#pp .case input[type=date]{max-width:100%}
 </style>
-<script src="config.js?v=1797593343"></script>
-<script src="supabase.js?v=1797593343"></script>
-<script src="backend.js?v=1797593343"></script>
+<script src="config.js?v=1797593876"></script>
+<script src="supabase.js?v=1797593876"></script>
+<script src="backend.js?v=1797593876"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3089,6 +3089,8 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
       if(r.status===401){jwt=true;continue}
       if(r.status===400){var t=null;try{t=await r.clone().json()}catch(e){}var em=(t&&t.error)||'';
         if((which==='ask'&&/Write what to make|Unknown request/.test(em))||(which==='media'&&/No question/.test(em)))continue}
+      if(r.ok&&/json/i.test(r.headers.get('content-type')||'')){var tt='';try{tt=await r.clone().text()}catch(e){}
+        if(/^\s*\{\s*"message"\s*:\s*"Hello/.test(tt))throw new Error('The Supabase function "'+n+'" still has Supabase\'s sample code. Open it in Supabase > Edge Functions > '+n+' > Code, replace everything with the app\'s '+(which==='ask'?'ai-ask':'ai-media')+'/index.ts file, and press Deploy.')}
       FN[which]=n;return r;
     }
     if(jwt)throw new Error('Supabase blocked the AI. Turn OFF "Verify JWT" on both AI functions (Edge Functions > function > Details).');
@@ -3223,6 +3225,7 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
     finally{busy=false;go.disabled=false}
   }
   function showMedia(a,kind,j){
+    if(!j||typeof j.data!=='string'||!j.data)throw new Error(kind==='video'?'No video came back. Please try again.':'No image came back. Please try again.');
     var bin=atob(j.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     var url=URL.createObjectURL(new Blob([u],{type:j.mime}));a.textContent='';
     var m=kind==='video'?el('video'):el('img');m.src=url;if(kind==='video'){m.controls=true;m.autoplay=true;m.muted=true;m.loop=true;m.playsInline=true}else m.alt='AI image';a.appendChild(m);
