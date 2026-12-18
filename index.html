@@ -3103,9 +3103,10 @@ Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'wa
   }
   async function viaEdge(msgs,onText,signal){
     var c=window.AS_CONFIG;if(!c||!c.url)throw new Error('AI is not set up for this copy.');
-    var r=await fetch(c.url.replace(/\/$/,'')+'/functions/v1/ai-ask',{method:'POST',signal:signal,
+    var r;try{r=await fetch(c.url.replace(/\/$/,'')+'/functions/v1/ai-ask',{method:'POST',signal:signal,
       headers:{'Content-Type':'application/json',apikey:c.key,Authorization:'Bearer '+c.key},
-      body:JSON.stringify({system:SYS,messages:msgs})});
+      body:JSON.stringify({system:SYS,messages:msgs})})}catch(e){if(e&&e.name==='AbortError')throw e;throw new Error('AI is not switched on yet. Head office needs to add the AI key and the ai-ask function in Supabase (see README).')}
+    if(r.status===404)throw new Error('AI is not switched on yet. Head office needs to add the AI key and the ai-ask function in Supabase (see README).');
     if(!r.ok){var m='AI is not available ('+r.status+').';try{var j=await r.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
     var reader=r.body.getReader(),dec=new TextDecoder(),txt='';
     for(;;){var p=await reader.read();if(p.done)break;txt+=dec.decode(p.value,{stream:true});onText(txt)}
