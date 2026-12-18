@@ -1348,10 +1348,14 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 #pp .case .csf .w2{grid-column:span 2}
 #pp .case .csf .actions{grid-column:1/-1;margin:0}
 @media(max-width:600px){#pp .case .csf .w2{grid-column:1/-1}}
+
+#pp .cdocs{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+#pp .cdocs li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#pp .case select,#pp .case input[type=date]{max-width:100%}
 </style>
-<script src="config.js?v=1797588546"></script>
-<script src="supabase.js?v=1797588546"></script>
-<script src="backend.js?v=1797588546"></script>
+<script src="config.js?v=1797591242"></script>
+<script src="supabase.js?v=1797591242"></script>
+<script src="backend.js?v=1797591242"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2864,16 +2868,16 @@ function finData(){const cl=fil(claimsAll()).filter(c=>c.sheetMonth&&c.sheetMont
   const sumL=(a,k)=>a.reduce((s,c)=>s+num(c[k]),0);
   const sub=act,ap=act.filter(isAp),rj=act.filter(c=>c.status==='Rejected'&&!c.settled),pr=cl.filter(isPresC);
   const apV=ap.reduce((s,c)=>s+num(c.approved??c.total),0);
-  const inv=S.reduce((s,x)=>s+num(x.usd),0),rec=S.filter(x=>num(x.pkr)),recU=rec.reduce((s,x)=>s+num(x.usd),0),recP=rec.reduce((s,x)=>s+num(x.pkr),0);
+  const inv=S.reduce((s,x)=>s+num(x.usd),0),invP=S.reduce((s,x)=>s+(num(x.pkr)||num(x.usd)*CFG.fx),0),rec=S.filter(x=>num(x.pkr)),recU=rec.reduce((s,x)=>s+num(x.usd),0),recP=rec.reduce((s,x)=>s+num(x.pkr),0);
   const apNotInv=ap.filter(c=>!c.settled),apNotInvV=apNotInv.reduce((s,c)=>s+num(c.approved??c.total),0);
-  return {cl,S,sub,ap,rj,pr,apV,inv,recU,recP,invNotRec:inv-recU,apNotInv,apNotInvV,sumL,noAmt:act.filter(c=>!c.total).length}}
+  return {cl,S,sub,ap,rj,pr,apV,inv,invP,recU,recP,invNotRec:inv-recU,apNotInv,apNotInvV,sumL,noAmt:act.filter(c=>!c.total).length}}
 VIEWS['warranty-finance']=()=>{$('#sub').textContent='';CIDX=cidx();const F=finData(),fx=CFG.fx,ms=[...new Set(claimsAll().map(c=>c.sheetMonth).filter(m=>m&&m>=START))].sort();
   const R=v=>fmtRs(v*fx),rg=TK.rg!=='all';
   const row=(l,a)=>`<tr><td class="l"><b>${esc(l)}</b></td><td>${fmtN(a.length)}</td><td>${esc(R(F.sumL(a,'labour')))}</td><td>${esc(R(F.sumL(a,'parts')))}</td><td><b>${esc(R(F.sumL(a,'total')))}</b></td><td>${esc(usd(F.sumL(a,'total')))}</td></tr>`;
   const recon=F.S.filter(s=>s.stmt).map(s=>{const CI=CIDX;let n=0,found=0,dv=0;for(const [no,u] of s.stmt.claims){n++;const c=CI.get(String(no).toUpperCase());if(c){found++;dv+=num(c.total)}}return {s,n,found,dv}});
   return tkFilters()+`<div class="frow"><select id="tfM" aria-label="Month"><option value="all">All months</option>${ms.map(m=>`<option value="${m}" ${TF.m===m?'selected':''}>${mLabel(m)}</option>`).join('')}</select></div>
   <div class="grid g3">${kpiS('Submitted','fileplus','#2f80ed',R(F.sumL(F.sub,'total')),fmtN(F.sub.length)+' claims · '+usd(F.sumL(F.sub,'total')))}${kpiS('Approved','check','#1f9d55',R(F.apV),fmtN(F.ap.length)+' claims · '+usd(F.apV))}${kpiS('Rejected','shield','#d93b30',R(F.sumL(F.rj,'total')),fmtN(F.rj.length)+' claims')}
-  ${kpiS('Invoiced','receipt','#7b61c9',rg?'–':R(F.inv),rg?'':usd(F.inv))}${kpiS('Received','coins','#178fb6',rg?'–':fmtRs(F.recP),rg?'':usd(F.recU))}${kpiS('Outstanding','clock','#ff9a3c',R(F.apNotInvV+(rg?0:F.invNotRec)),'Approved not invoiced '+usd(F.apNotInvV)+(rg?'':' · Invoiced not received '+usd(F.invNotRec)))}</div>
+  ${kpiS('Invoiced','receipt','#7b61c9',rg?'–':fmtRs(F.invP),rg?'':usd(F.inv))}${kpiS('Received','coins','#178fb6',rg?'–':fmtRs(F.recP),rg?'':usd(F.recU))}${kpiS('Outstanding','clock','#ff9a3c',R(F.apNotInvV+(rg?0:F.invNotRec)),'Approved not invoiced '+usd(F.apNotInvV)+(rg?'':' · Invoiced not received '+usd(F.invNotRec)))}</div>
   <div class="panel"><h3>Labour and parts</h3><div class="scroll"><table class="stack"><thead><tr><th class="l"></th><th>Claims</th><th>Labour</th><th>Parts</th><th>Total</th><th>USD</th></tr></thead><tbody>${row('Submitted',F.sub)}${row('Approved',F.ap)}${row('Rejected',F.rj)}${row('Preserved (not counted)',F.pr)}</tbody></table></div>${F.noAmt?`<div class="frow"><span class="chip am">${fmtN(F.noAmt)} claims without amount</span></div>`:''}</div>
   ${TF.m==='all'?`<div class="panel"><h3>Submitted, approved and received by month</h3><div id="wf1"></div></div>`:''}
   ${rg?'':`<div class="panel"><h3>Invoice reconciliation</h3><div class="scroll"><table class="stack"><thead><tr><th class="l">Make</th><th class="l">Month</th><th class="l">Invoice / statement</th><th>Invoiced</th><th>Received</th><th>Claims listed</th><th>Found in claims data</th><th>Claims data value</th><th>Difference</th></tr></thead><tbody>${recon.map(({s,n,found,dv})=>`<tr><td class="l">${esc(s.make)}</td><td class="l">${esc(mShort(s.month))}</td><td class="l"><a href="${esc(s.stmt.file)}" target="_blank" rel="noopener">${esc(s.stmt.no)}</a></td><td>${esc(usd(s.usd))}</td><td>${num(s.pkr)?esc(fmtRs(num(s.pkr))):'<span class="chip am">Not received</span>'}</td><td>${fmtN(n)}</td><td>${fmtN(found)}</td><td>${dv?esc(usd(dv)):'–'}</td><td>${dv?`<b class="${Math.abs(num(s.usd)-dv)<1?'':'neg'}">${esc(usd(num(s.usd)-dv))}</b>`:'–'}</td></tr>`).join('')||'<tr><td class="l" colspan="9">No settlements</td></tr>'}</tbody></table></div></div>`}
@@ -2908,6 +2912,114 @@ AFTER['critical-cases']=()=>{tkBind();document.querySelectorAll('[data-tcr]').fo
 SECS[1].groups[2][1].push(['critical-cases','Critical cases'],['warranty-finance','Warranty finance']);
 Object.assign(PT,{'critical-cases':'Critical cases','warranty-finance':'Warranty finance'});
 Object.assign(NAVIC,{'critical-cases':'clock','warranty-finance':'coins'});
+
+/* ===== Phase 2: claim documents, parts tracking, parts awaited ===== */
+const DKINDS=['Claim document','Invoice','Chassis image','Fault photo','Supporting evidence','Settlement document','Other'];
+const PSTAT=['Requested','Approved','Ordered','Dispatched','Arrived','Replaced','Cancelled'];
+const PDONE=['Replaced','Cancelled'];
+async function saveCase(c,patch,action,note){const cs=caseOf(c)||{},at=new Date().toISOString();
+  await db.doc('ledger/'+csId(c)).set({kind:'case',claimNo:c.claimNo,make:c.make,region:c.region,...cs,...patch,by:ME.id,at,history:[...(cs.history||[]),{at,by:ME.id,action,note:note||''}]});
+  audit('Case updated',c.claimNo,action)}
+const reopen=c=>{$('#dlg').innerHTML='';setTimeout(()=>openClaim(c),400)};
+const _oc2=window.openClaim;
+window.openClaim=function(c){_oc2(c);const box=document.querySelector('#dlg .cdet');if(!box)return;
+  if(!c._k)c={...c,_k:String(c.claimNo||'').toUpperCase()};
+  const cs=caseOf(c)||{},ed=ME.admin&&db,docs=cs.docs||[],parts=cs.parts||[];
+  if(!ed&&!docs.length&&!parts.length)return;
+  const el=document.createElement('div');el.className='cdf case';
+  el.innerHTML=`<small>Parts</small>${parts.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Part no.</th><th class="l">Description</th><th>Requested</th><th>Approved</th><th class="l">Status</th><th class="l">Since</th><th class="l">Expected</th></tr></thead><tbody>${parts.map((p,i)=>`<tr><td class="l"><b>${esc(p.pn||'–')}</b></td><td class="l">${esc(p.desc||'')}</td><td>${fmtN(num(p.qreq))}</td><td>${p.qapp==null||p.qapp===''?'–':fmtN(num(p.qapp))}</td>
+     <td class="l">${ed?`<select data-pst="${i}" aria-label="Part status">${PSTAT.map(s=>`<option ${s===p.status?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="chip ${PDONE.includes(p.status)?'ok':'am'}">${esc(p.status)}</span>`}</td>
+     <td class="l nw">${esc(String((p.dates||{})[p.status]||'').slice(0,10))}</td><td class="l nw">${ed?`<input type="date" data-peta="${i}" value="${esc(p.eta||'')}" aria-label="Expected arrival">`:esc(p.eta||'–')}</td></tr>`).join('')}</tbody></table></div>`:''}
+   ${ed?`<div class="csf"><label>Part no.<input id="cpN" maxlength="40"></label><label class="w2">Description<input id="cpD" maxlength="120" value="${parts.length?'':esc(c.part||'')}"></label><label>Requested qty<input id="cpQ" type="number" min="1" value="1"></label><label>Approved qty<input id="cpA" type="number" min="0"></label><label>Expected arrival<input id="cpE" type="date"></label><div class="actions"><button class="btn" id="cpAdd">Add part</button></div></div>`:''}
+   <small style="margin-top:12px;display:block">Documents</small>${docs.length?`<ul class="cdocs">${docs.map(d=>`<li><a href="/_blob/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">${esc(d.name)}</a><span class="chip na">${esc(d.kind)}</span><span class="note">${esc(String(d.at||'').slice(0,10))}</span></li>`).join('')}</ul>`:''}
+   ${ed?`<div class="csf"><label>Type<select id="cdK">${DKINDS.map(k=>`<option>${k}</option>`).join('')}</select></label><label class="w2">File<input type="file" id="cdF" accept="image/*,application/pdf" ${assets?'':'disabled'}></label><div class="actions"><button class="btn" id="cdUp" ${assets?'':'disabled'}>Attach</button></div></div>`:''}`;
+  const act=box.querySelector(':scope>.actions');box.insertBefore(el,act||null);
+  if(!ed)return;
+  const run=async(fn)=>{try{await fn()}catch(e){toast(e.message&&/permission|denied/i.test(e.message)?'Only head office can update cases.':(e.message||'Could not save'))}};
+  $('#cpAdd').onclick=()=>run(async()=>{const pn=$('#cpN').value.trim(),desc=$('#cpD').value.trim(),q=+$('#cpQ').value||1,qa=$('#cpA').value;if(!pn&&!desc){toast('Enter a part number or description');return}
+    const today0=new Date().toISOString().slice(0,10),p={pn,desc,qreq:q,qapp:qa===''?null:+qa,status:qa!==''&&+qa>0?'Approved':'Requested',eta:$('#cpE').value,dates:{Requested:today0}};if(p.status==='Approved')p.dates.Approved=today0;
+    await saveCase(c,{parts:[...parts,p]},'Part added: '+(pn||desc)+' × '+q);toast('Part added');reopen(c)});
+  el.querySelectorAll('[data-pst]').forEach(s=>s.onchange=()=>run(async()=>{const i=+s.dataset.pst,P=parts.map(x=>({...x,dates:{...(x.dates||{})}}));P[i].status=s.value;P[i].dates[s.value]=new Date().toISOString().slice(0,10);
+    await saveCase(c,{parts:P},'Part '+(P[i].pn||P[i].desc)+': '+s.value);toast('Saved');reopen(c)}));
+  el.querySelectorAll('[data-peta]').forEach(s=>s.onchange=()=>run(async()=>{const i=+s.dataset.peta,P=parts.map(x=>({...x}));P[i].eta=s.value;
+    await saveCase(c,{parts:P},'Part '+(P[i].pn||P[i].desc)+' expected '+(s.value||'not set'));toast('Saved')}));
+  $('#cdUp').onclick=()=>run(async()=>{const f=$('#cdF').files[0];if(!f){toast('Choose a file');return}if(f.size>15e6){toast('File is over 15 MB');return}
+    $('#cdUp').disabled=true;$('#cdUp').textContent='Uploading…';const r=await uploadInv(f);
+    await saveCase(c,{docs:[...docs,{...r,kind:$('#cdK').value,at:new Date().toISOString(),by:ME.id}]},'Document attached: '+f.name);toast('Attached');reopen(c)})};
+
+/* ---- parts awaited ---- */
+function partRows(){const T=today(),out=[],ix=cidx();
+  for(const k in LEDGER){if(!k.startsWith('cs_'))continue;const cs=LEDGER[k];if(!cs||!cs.parts)continue;
+    const c=ix.get(String(cs.claimNo||'').toUpperCase())||{claimNo:cs.claimNo,make:cs.make,region:cs.region,_k:String(cs.claimNo||'').toUpperCase()};
+    if(TK.mk!=='all'&&c.make!==TK.mk)continue;if(TK.rg!=='all'&&c.region!==TK.rg)continue;
+    cs.parts.forEach(p=>{if(PDONE.includes(p.status))return;const since=dOf((p.dates||{})[p.status]),req=dOf((p.dates||{}).Requested),age=days(req,T);
+      const late=p.eta&&dOf(p.eta)<T&&!['Arrived'].includes(p.status);out.push({c,p,age,since:days(since,T),late})})}
+  return out.sort((a,b)=>(b.late-a.late)||((b.age||0)-(a.age||0)))}
+VIEWS['parts-awaited']=()=>{$('#sub').textContent='';CIDX=cidx();const R=partRows();const cnt=s=>R.filter(x=>x.p.status===s).length;
+  return tkFilters()+`<div class="grid g3">${kpiS('Parts awaited','wrench','#ff9a3c',fmtN(R.length),fmtN(new Set(R.map(x=>x.c._k)).size)+' claims')}${kpiS('Delivery delayed','clock','#d93b30',fmtN(R.filter(x=>x.late).length),'Past expected arrival')}${kpiS('Arrived, not replaced','check','#1f9d55',fmtN(cnt('Arrived')),'')}</div>
+  <div class="panel"><h3>Parts by status</h3><div class="chips">${PSTAT.filter(s=>!PDONE.includes(s)).map(s=>`<span class="chip ${s==='Arrived'?'ok':'am'}">${s} · ${cnt(s)}</span>`).join(' ')}</div></div>
+  <div class="panel"><h3>Claims waiting for parts</h3>${R.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Claim no.</th><th class="l">Make</th><th class="l">Region</th><th class="l">Part no.</th><th class="l">Description</th><th>Qty</th><th class="l">Status</th><th>Waiting</th><th class="l">Expected</th></tr></thead><tbody>${R.map(({c,p,age,late})=>`<tr>${ck(c)}<td class="l">${esc(c.make||'–')}</td><td class="l">${esc(c.region||'–')}</td><td class="l"><b>${esc(p.pn||'–')}</b></td><td class="l">${esc(p.desc||'')}</td><td>${fmtN(num(p.qapp??p.qreq))}</td><td class="l"><span class="chip ${p.status==='Arrived'?'ok':'am'}">${esc(p.status)}</span></td><td class="nw">${age==null?'–':age+' days'}</td><td class="l nw">${p.eta?`<span class="${late?'neg':''}">${esc(p.eta)}</span>`:'–'}${late?' <span class="chip bad">Delayed</span>':''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No parts awaited. Add parts from a claim’s detail.</div>'}</div>`};
+AFTER['parts-awaited']=()=>tkBind();
+const _crit=criticalList;criticalList=function(){const L=_crit(),m=new Map(L.map(x=>[x.c._k,x])),R=partRows();
+  for(const x of R){let e=m.get(x.c._k);if(!e){e={c:x.c,r:[],age:x.age,cs:caseOf(x.c)||{},sev:0};m.set(x.c._k,e);L.push(e)}
+    const t=x.late?['Part delivery delayed','bad']:['Awaiting parts','am'];if(!e.r.some(r=>r[0]===t[0]))e.r.push(t);e.sev=Math.max(e.sev,x.late?2:1)}
+  return L.sort((a,b)=>b.sev-a.sev||(b.age||0)-(a.age||0))};
+SECS[1].groups[2][1].push(['parts-awaited','Parts awaited']);
+Object.assign(PT,{'parts-awaited':'Parts awaited'});Object.assign(NAVIC,{'parts-awaited':'wrench'});
+
+/* ===== Phase 3: repeat-fault depth ===== */
+const _rf=VIEWS['repeat-faults'];
+VIEWS['repeat-faults']=()=>{const base=_rf();const cl=fil(claimsAll()).filter(c=>c.type!=='CMI'&&c.sheetMonth&&c.sheetMonth>=START);
+  const fk=c=>shortFault(c.fault||c.part);
+  const g={};for(const c of cl){const f=fk(c);if(!c.vin||f==='Not recorded')continue;const k=c.vin+'|'+f.toLowerCase();(g[k]=g[k]||[]).push(c)}
+  const conf=Object.values(g).filter(x=>x.length>1).map(x=>{x.sort((a,b)=>String(a.date).localeCompare(String(b.date)));const ds=x.map(c=>dOf(c.date)).filter(Boolean);const gaps=[];for(let i=1;i<ds.length;i++)gaps.push(days(ds[i-1],ds[i]));
+    return {vin:x[0].vin,f:fk(x[0]),x,n:x.length,gap:gaps.length?Math.round(gaps.reduce((s,v)=>s+v,0)/gaps.length):null,minGap:gaps.length?Math.min(...gaps):null,pk:x.reduce((s,c)=>s+(c.pk||0),0),region:x[0].region}}).sort((a,b)=>b.n-a.n||(a.gap??9e9)-(b.gap??9e9));
+  const byV={};for(const c of cl)if(c.vin)(byV[c.vin]=byV[c.vin]||[]).push(c);
+  const ms=[...new Set(cl.map(c=>c.sheetMonth))].sort(),last=ms.slice(-3),prev=ms.slice(-6,-3);
+  const cnt=(m)=>{const o={};for(const c of cl)if(m.includes(c.sheetMonth)){const f=fk(c);if(f!=='Not recorded')o[f]=(o[f]||0)+1}return o};
+  const A=cnt(last),B=cnt(prev);
+  const rising=prev.length?Object.keys(A).map(f=>({f,a:A[f],b:B[f]||0})).filter(x=>x.a>x.b&&x.a>=2).sort((p,q)=>(q.a-q.b)-(p.a-p.b)).slice(0,15):[];
+  const regs=TK.rg==='all'?REG():[TK.rg];const tot={};for(const c of cl){const f=fk(c);if(f!=='Not recorded')tot[f]=(tot[f]||0)+1}
+  const top=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,10);
+  const rc=(r,f)=>cl.filter(c=>c.region===r&&fk(c)===f).length;
+  return base+`<div class="panel"><h3>Confirmed repeats · same bus, same fault</h3>${conf.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">VIN / chassis</th><th class="l">Fault</th><th>Times</th><th>Average gap</th><th>Shortest gap</th><th>Amount</th><th class="l">Claims</th></tr></thead><tbody>${conf.map(r=>`<tr><td class="l"><b>${esc(r.vin)}</b><br><span class="note">${esc(r.region||'')}</span></td><td class="l">${esc(r.f)}</td><td><b>${r.n}</b></td><td class="nw">${r.gap==null?'–':r.gap+' days'}</td><td class="nw">${r.minGap==null?'–':`<span class="${r.minGap<=30?'neg':''}">${r.minGap} days</span>`}</td><td>${r.pk?esc(fmtRs(r.pk)):'–'}</td><td class="l">${r.x.map(c=>`<span class="clk rf" data-ck="${esc(c._k)}">${esc(c.claimNo)}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No bus has the same fault twice.</div>'}</div>
+  <div class="panel"><h3>Rising faults · last 3 months vs 3 before</h3>${rising.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Fault</th><th>${esc(prev.map(mShort).join(', ')||'Before')}</th><th>${esc(last.map(mShort).join(', '))}</th><th>Change</th></tr></thead><tbody>${rising.map(x=>`<tr><td class="l">${esc(x.f)}</td><td>${x.b}</td><td><b>${x.a}</b></td><td><b class="neg">+${x.a-x.b}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No rising faults.</div>'}</div>
+  ${top.length&&regs.length>1?`<div class="panel"><h3>Top faults by region</h3><div class="scroll"><table class="stack"><thead><tr><th class="l">Fault</th>${regs.map(r=>`<th>${esc(r)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${top.map(f=>`<tr><td class="l">${esc(f)}</td>${regs.map(r=>{const v=rc(r,f);return `<td>${v||'–'}</td>`}).join('')}<td><b>${tot[f]}</b></td></tr>`).join('')}</tbody></table></div></div>`:''}`};
+
+/* ===== Phase 4: warranty management report ===== */
+async function pagePdf(el,name){if(!window.html2pdf)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=res;s.onerror=()=>rej(new Error('PDF library did not load'));document.head.appendChild(s)});
+  document.body.classList.add('pdfmode');try{const ab=await html2pdf().set({margin:[10,10,10,10],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','.panel h3']}}).from(el).outputPdf('arraybuffer');await saveFile(name,new Uint8Array(ab))}finally{document.body.classList.remove('pdfmode')}}
+VIEWS['warranty-report']=()=>{CIDX=cidx();const F=finData(),fx=CFG.fx,R=v=>fmtRs(v*fx),rg=TK.rg!=='all';
+  const ms=[...new Set(claimsAll().map(c=>c.sheetMonth).filter(m=>m&&m>=START))].sort();
+  const scope=[TK.mk==='all'?'Yutong and Weichai':TK.mk,TK.rg==='all'?'All regions':TK.rg,TF.m==='all'?'Jul 2026 to date':mLabel(TF.m)].join(' · ');$('#sub').textContent=scope;
+  const cl=F.cl,st={};cl.forEach(c=>{const s=c.settled?'Settled':(c.status||'Not recorded');st[s]=(st[s]||0)+1});
+  const fk=c=>shortFault(c.fault||c.part),fa={};cl.filter(c=>c.type!=='CMI').forEach(c=>{const f=fk(c);if(f==='Not recorded')return;fa[f]=fa[f]||{n:0,v:0};fa[f].n++;if(!isPresC(c))fa[f].v+=num(c.total)});
+  const topF=Object.entries(fa).sort((a,b)=>b[1].n-a[1].n).slice(0,10);
+  const regs=rg?[TK.rg]:REG(),T=today(),N=overdueDays();
+  const rr=regs.map(r=>{const x=cl.filter(c=>c.region===r),a=x.filter(c=>!isPresC(c));return {r,n:x.length,sub:a.reduce((s,c)=>s+num(c.total),0),ap:a.filter(c=>c.status==='Approved'||c.settled).reduce((s,c)=>s+num(c.approved??c.total),0),od:x.filter(c=>OPEN.includes(c.status)&&!c.settled&&!isPresC(c)&&(days(dOf(c.date),T)||0)>N).length}});
+  const crit=criticalList().filter(x=>TF.m==='all'||x.c.sheetMonth===TF.m),cr={};crit.forEach(x=>x.r.forEach(([t])=>{const k=t.replace(/ \d+ days| \d{4}-\d\d-\d\d/g,'');cr[k]=(cr[k]||0)+1}));
+  const pa=partRows();
+  const th=a=>`<thead><tr>${a.map((h,i)=>`<th class="${i?'':'l'}">${esc(h)}</th>`).join('')}</tr></thead>`;
+  return tkFilters()+`<div class="frow"><select id="trM" aria-label="Month"><option value="all">All months</option>${ms.map(m=>`<option value="${m}" ${TF.m===m?'selected':''}>${mLabel(m)}</option>`).join('')}</select><button class="btn pri" id="wrPdf">Download PDF</button></div>
+  <div id="wrpt" class="rpt">
+  <div class="panel"><h3>Warranty management report</h3><p class="note">${esc(scope)} · prepared ${esc(new Date().toISOString().slice(0,10))}</p>
+   <table class="stack">${th(['Measure','Claims','PKR','USD'])}<tbody>
+   <tr><td class="l"><b>Submitted</b></td><td>${fmtN(F.sub.length)}</td><td>${esc(R(F.sumL(F.sub,'total')))}</td><td>${esc(usd(F.sumL(F.sub,'total')))}</td></tr>
+   <tr><td class="l"><b>Approved</b></td><td>${fmtN(F.ap.length)}</td><td>${esc(R(F.apV))}</td><td>${esc(usd(F.apV))}</td></tr>
+   <tr><td class="l"><b>Rejected</b></td><td>${fmtN(F.rj.length)}</td><td>${esc(R(F.sumL(F.rj,'total')))}</td><td>${esc(usd(F.sumL(F.rj,'total')))}</td></tr>
+   ${rg?'':`<tr><td class="l"><b>Invoiced</b></td><td>–</td><td>${esc(fmtRs(F.invP))}</td><td>${esc(usd(F.inv))}</td></tr><tr><td class="l"><b>Received</b></td><td>–</td><td>${esc(fmtRs(F.recP))}</td><td>${esc(usd(F.recU))}</td></tr>`}
+   <tr><td class="l"><b>Approved, not invoiced</b></td><td>${fmtN(F.apNotInv.length)}</td><td>${esc(R(F.apNotInvV))}</td><td>${esc(usd(F.apNotInvV))}</td></tr>
+   <tr><td class="l"><b>Preserved (not counted)</b></td><td>${fmtN(F.pr.length)}</td><td>${esc(R(F.sumL(F.pr,'total')))}</td><td>${esc(usd(F.sumL(F.pr,'total')))}</td></tr></tbody></table></div>
+  <div class="grid g2"><div class="panel"><h3>Claims by status</h3><table class="stack">${th(['Status','Claims'])}<tbody>${Object.entries(st).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<tr><td class="l">${esc(s)}</td><td>${fmtN(n)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><h3>Needs attention</h3><table class="stack">${th(['Reason','Claims'])}<tbody>${Object.entries(cr).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<tr><td class="l">${esc(s)}</td><td>${fmtN(n)}</td></tr>`).join('')||'<tr><td class="l">None</td><td></td></tr>'}<tr><td class="l">Parts awaited</td><td>${fmtN(pa.length)}</td></tr></tbody></table></div></div>
+  <div class="panel"><h3>By region</h3><table class="stack">${th(['Region','Claims','Submitted','Approved','Overdue'])}<tbody>${rr.map(x=>`<tr><td class="l"><b>${esc(x.r)}</b></td><td>${fmtN(x.n)}</td><td>${esc(R(x.sub))}</td><td>${esc(R(x.ap))}</td><td>${x.od||'–'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><h3>Top faults</h3><table class="stack">${th(['Fault','Claims','Amount'])}<tbody>${topF.map(([f,x])=>`<tr><td class="l">${esc(f)}</td><td>${fmtN(x.n)}</td><td>${x.v?esc(R(x.v)):'–'}</td></tr>`).join('')||'<tr><td class="l">None</td><td></td><td></td></tr>'}</tbody></table></div>
+  ${rg?'':`<div class="panel"><h3>Settlements</h3><table class="stack">${th(['Make','Month','Reference','USD','PKR','Received'])}<tbody>${F.S.map(s=>`<tr><td class="l">${esc(s.make)}</td><td>${esc(mShort(s.month))}</td><td>${esc(s.stmt?.no||'')}</td><td>${esc(usd(s.usd))}</td><td>${num(s.pkr)?esc(fmtRs(num(s.pkr))):'–'}</td><td>${esc(s.date||'Not received')}</td></tr>`).join('')||'<tr><td class="l" colspan="6">None</td></tr>'}</tbody></table></div>`}
+  </div>`};
+AFTER['warranty-report']=()=>{tkBind();$('#trM').onchange=e=>{TF.m=e.target.value;go()};
+  $('#wrPdf').onclick=async()=>{const b=$('#wrPdf');b.disabled=true;b.textContent='Preparing…';try{await pagePdf($('#wrpt'),`warranty-report-${TK.mk==='all'?'all':TK.mk.toLowerCase()}-${TK.rg==='all'?'all-regions':TK.rg.toLowerCase()}-${TF.m}.pdf`)}catch(e){toast(e.message||'PDF failed')}b.disabled=false;b.textContent='Download PDF'}};
+SECS[1].groups[4][1].unshift(['warranty-report','Warranty report']);
+Object.assign(PT,{'warranty-report':'Warranty report'});Object.assign(NAVIC,{'warranty-report':'dl'});
 
 })();
 
