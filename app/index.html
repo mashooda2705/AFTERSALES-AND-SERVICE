@@ -1278,6 +1278,8 @@ body[data-pg=regions] .maphero .pkmap{max-width:620px;max-height:460px;margin:0 
 #pp .lcd{background:linear-gradient(180deg,#f8f3ec,#efe7e9)!important;border-color:#e0d4db!important}
 /* ===== sections, tools, tracking ===== */
 #pp .row1{align-items:flex-start}
+/* the search list hangs below the header, so the header may not cut it off; its decoration still is */
+#pp .top{overflow:visible;z-index:30}#pp .top .claysc{overflow:hidden}#pp .top>.row1{z-index:5}
 #pp .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
 #pp .srch{position:relative}
 #pp .srch input{width:300px;max-width:72vw;min-height:38px;border:1px solid #d9d0dd;border-radius:20px;padding:6px 14px;background:#fffdf9;font:inherit;font-size:14px}
@@ -1358,10 +1360,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798108118"></script>
-<script src="config.js?v=1798108118"></script>
-<script src="supabase.js?v=1798108118"></script>
-<script src="backend.js?v=1798108118"></script>
+<script src="install.js?v=1798110149"></script>
+<script src="config.js?v=1798110149"></script>
+<script src="supabase.js?v=1798110149"></script>
+<script src="backend.js?v=1798110149"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1553,7 +1555,7 @@ function cols(w,{labels,series,stack=false,target=null,fmt=fmtRs,h=260,valTop=fa
       else{const x=x0-(bw*series.length)/2+bw*j;s+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${Math.max(0,T+ch-y(v))}" class="bar" style="animation-delay:${i*60}ms" fill="${GF(se.color)}" rx="4"><title>${esc(lb+' · '+se.name+': '+fmt(v))}</title></rect>`;if(!valTop&&v>0&&rot){const cx=x+(bw-2)/2+3.5;s+=`<text class="lbl" transform="translate(${cx} ${y(v)-4}) rotate(-90)" text-anchor="start" style="font-size:${bw>=22?10:9}px">${esc(short(fmt)(v)+(fmt2?' · '+fmt2(v):''))}</text>`}else if(!valTop&&v>0)s+=`<text class="lbl" x="${x+(bw-2)/2}" y="${y(v)-4}" text-anchor="middle" style="font-size:${bw>=22?10:8}px">${esc(short(fmt)(v))}</text>`+(fmt2?`<text class="lbl" x="${x+(bw-2)/2}" y="${y(v)-15}" text-anchor="middle" style="font-size:${bw>=22?10:8}px">${esc(fmt2(v))}</text>`:'')}});
     if(valTop&&n<=14&&tot[i]>0)s+=`<text class="lbl" x="${x0}" y="${y(tot[i])-6}" text-anchor="middle">${esc(short(fmt)(tot[i]))}</text>`+(fmt2?`<text class="lbl" x="${x0}" y="${y(tot[i])-19}" text-anchor="middle">${esc(fmt2(tot[i]))}</text>`:'');
     if(target&&target[i]!=null)s+=`<line x1="${x0-gw*.42}" x2="${x0+gw*.42}" y1="${y(target[i])}" y2="${y(target[i])}" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 3"><title>${esc('Target: '+fmt(target[i]))}</title></line>`;
-    if(n<=14||i%Math.ceil(n/12)===0)s+=`<text x="${x0}" y="${h-8}" text-anchor="middle">${esc(lb)}</text>`});
+    if(n<=14||i%Math.ceil(n/12)===0)s+=`<text x="${x0}" y="${h-8}" text-anchor="middle">${esc(gw<lb.length*6.8&&/^[A-Z][a-z]{2} \d\d$/.test(lb)?lb.slice(0,3):lb)}</text>`});
   const lt=target?[...target].reverse().find(v=>v!=null):null;
   if(lt!=null)s+=`<line x1="${L+cw}" x2="${w-50}" y1="${y(lt)}" y2="${y(lt)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/><text x="${w-2}" y="${y(lt)+4}" text-anchor="end" style="fill:#d71920;font-weight:800;font-size:11px;letter-spacing:.05em">TARGET</text>`;
   return s+'</svg>';
@@ -2125,7 +2127,7 @@ VIEWS.warranty=()=>{
   const apprC=cl.filter(c=>c.status==='Approved'),appr=apprC.reduce((s,c)=>s+(c.approved??c.total),0);
   const fb=(k,v,t)=>`<button class="pill" data-w="${k}" data-v="${esc(v)}" aria-pressed="${W[k]===v}">${esc(t)}</button>`;
   const pages=Math.ceil(cl.length/25);W.page=Math.min(W.page,Math.max(0,pages-1));
-  const avg=t=>{const c=cl.filter(x=>x.type===t);return c.length?c.reduce((s,x)=>s+x.total,0)/c.length:0};
+  const avg=t=>{const c=cl.filter(x=>x.type===t&&x.total>0);return c.length?c.reduce((s,x)=>s+x.total,0)/c.length:0};
   return `<div class="panel" style="display:grid;gap:10px">
    ${YU?`<div class="frow"><span class="lb" style="width:110px">Claim type</span>${fb('ytype','all','CMI and Repair')}${fb('ytype','CMI','CMI')}${fb('ytype','Repair','Repair')}</div>`:''}
    
@@ -3400,9 +3402,9 @@ const CKF={g:'all'};
 VIEWS['claim-check']=()=>{$('#sub').textContent='';CIDX=cidx();const CK=checkAll(),MC=mrmChecks(),gs=Object.keys(CK.by).sort((a,b)=>CK.by[b].length-CK.by[a].length);
   const V=CKF.g==='all'?CK.res:CK.res.filter(x=>x.is.some(i=>i.g===CKF.g)),miss=CK.res.filter(x=>x.is.some(i=>i.g==='Missing information')).length,sus=CK.res.filter(x=>x.is.some(i=>i.k==='am')).length;
   return `<div class="grid g4">${kpiS('Claims checked','check','#173f50',fmtN(CK.n),'From '+mShort(START))}${kpiS('With problems','listck','#d93b30',fmtN(CK.res.length),CK.n?Math.round(CK.res.length/CK.n*100)+'% of claims':'')}${kpiS('Missing information','fileplus','#ff9a3c',fmtN(miss),'')}${kpiS('Looks unusual','spark','#7b61c9',fmtN(sus),'Duplicates, repeats, amounts, dates')}</div>
-  <div class="grid g2"><div class="panel"><h3>Problems found</h3>${gs.length?xBarsX(gs.map(g=>({l:g,val:fmtN(new Set(CK.by[g].map(x=>x.c._k||x.c.claimNo)).size)+' claims',f:CK.by[g].length/Math.max(...gs.map(k=>CK.by[k].length)),col:g==='Missing information'?'#ff9a3c':g==='Duplicate claim no.'?'#d93b30':'#7b61c9'}))):'<div class="empty">No problems found.</div>'}</div>
+  <div class="grid g2"><div class="panel"><h3>Problems found</h3>${gs.length?xBarsX(gs.map(g=>({l:g,val:fmtN(new Set(CK.by[g].map(x=>x.c)).size)+' claims',f:CK.by[g].length/Math.max(...gs.map(k=>CK.by[k].length)),col:g==='Missing information'?'#ff9a3c':g==='Duplicate claim no.'?'#d93b30':'#7b61c9'}))):'<div class="empty">No problems found.</div>'}</div>
   <div class="panel"><h3>MRM checks</h3>${MC.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Region</th><th class="l">Month</th><th class="l">Problem</th></tr></thead><tbody>${MC.slice(0,40).map(x=>`<tr><td class="l">${esc(x.r)}</td><td class="l">${esc(mShort(x.m))}</td><td class="l"><span class="chip ${x.k}">${esc(x.t)}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">All MRM records look complete.</div>'}</div></div>
-  <div class="panel"><h3>Claims to fix</h3><div class="frow">${pills('ckg',[['all','All · '+CK.res.length],...gs.map(g=>[g,g+' · '+new Set(CK.by[g].map(x=>x.c._k||x.c.claimNo)).size])],CKF.g)}<button class="btn sm" id="ckXl">Download Excel</button></div>
+  <div class="panel"><h3>Claims to fix</h3><div class="frow">${pills('ckg',[['all','All · '+CK.res.length],...gs.map(g=>[g,g+' · '+new Set(CK.by[g].map(x=>x.c)).size])],CKF.g)}<button class="btn sm" id="ckXl">Download Excel</button></div>
   ${V.length?`<div class="scroll"><table class="stack"><thead><tr><th class="l">Claim no.</th><th class="l">Make</th><th class="l">Region</th><th class="l">Month</th><th class="l">Problems</th></tr></thead><tbody>${V.slice(0,300).map(({c,is})=>`<tr>${ck(c)}<td class="l">${esc(c.make)}</td><td class="l">${esc(c.region||'–')}</td><td class="l">${esc(mShort(c.sheetMonth))}</td><td class="l">${is.filter(i=>CKF.g==='all'||i.g===CKF.g).map(i=>`<span class="chip ${i.k}">${esc(i.t)}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>${V.length>300?`<div class="note">Showing 300 of ${fmtN(V.length)}. The Excel file has all.</div>`:''}`:'<div class="empty">Nothing to fix.</div>'}</div>`};
 AFTER['claim-check']=()=>{document.querySelectorAll('[data-ckg]').forEach(b=>b.onclick=()=>{CKF.g=b.dataset.ckg;go()});
   $('#ckXl').onclick=async()=>{try{const X=await loadXLSX(),CK=checkAll(),rows=[];CK.res.forEach(({c,is})=>is.forEach(i=>rows.push({'Claim no.':c.claimNo||'',Make:c.make,Region:c.region||'',Month:c.sheetMonth||'',Type:c.type||'',Group:i.g,Problem:i.t})));
@@ -4271,6 +4273,9 @@ AFTER['jc-upload']=()=>{const F=$('#juF'),D0=$('#juD');if(!F)return;const read=a
   F.onchange=()=>read(F.files);D0.ondragover=e=>{e.preventDefault();D0.classList.add('on')};D0.ondragleave=()=>D0.classList.remove('on');D0.ondrop=e=>{e.preventDefault();D0.classList.remove('on');read(e.dataTransfer.files)};
   $('#juX')&&($('#juX').onclick=()=>{UP=null;go()});$('#juS')&&($('#juS').onclick=async()=>{const b=$('#juS');b.disabled=true;b.textContent='Saving…';try{const n=UP.nw+UP.ch;await jSave(UP);jMerge();await audit('Job cards uploaded','jobcards',UP.map(u=>u.name).join(', ')+' · '+UP.nw+' new, '+UP.ch+' changed');UP=null;toast(pl(n,'job card')+' saved');go()}catch(e){b.disabled=false;b.textContent='Save again';toast('Could not save: '+(e.message||e.code))}})};
 
+/* phones: tables that are not cards yet get a label in each cell, and become cards by jc.css */
+const phoneTb=()=>document.querySelectorAll('#view table:not(.stack):not(.heat)').forEach(t=>{const H=t.tHead&&t.tHead.rows[0];if(!H)return;const L=[];[...H.cells].forEach(c=>{for(let i=0;i<c.colSpan;i++)L.push(c.textContent.trim())});let g='';const N=L.map(x=>{if(/^ach\.?$/i.test(x)&&g)return g+' achieved';if(x)g=x;return x});t.classList.add('phs');[...t.rows].slice(1).forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=N[i]||'';if(/^[–-]?$/.test(c.textContent.trim())&&!c.querySelector('input,button,select,svg'))c.dataset.dash=1;i+=c.colSpan})})});
+const _gph=go;go=function(){_gph();try{phoneTb()}catch(e){}};
 /* ---- menu, alerts, search and Ask AI ---- */
 const PAGES=[['jc-analysis','Job card analysis','listck'],['jc-faults','All faults','wrench'],['chassis','Chassis profiles','bus'],['contact','Customers to contact','bell'],['jc-upload','Upload job cards','fileplus'],['customers','Customer profiles','listck'],['comebacks','Comeback repairs','clock'],['fault-warning','Fault warning','bell'],['top-customers','Top customers','check'],['slow-jobs','Slow job cards','clock'],['busy-days','Busy days','grid'],['region-report','Region report','dl'],['win-back','Win back customers','heart'],['missed-claims','Missed warranty claims','shield'],['work-list','Work list','listck'],['bookings','Workshop bookings','grid'],['ratings','Customer rating','heart'],['advisors','Service advisors','gauge'],['repair-guide','Repair guide','wrench'],['mrm-ppt','MRM presentation','dl'],['qr-stickers','QR stickers','grid']];
 const _aaj=aiAlerts;aiAlerts=function(){const out=_aaj();if(!JC)return out;const sl=slow(),rs=rising('all'),lt=tasks().filter(t=>t.late);
@@ -5128,6 +5133,32 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
 @media(max-width:1100px){.jcg{grid-template-columns:minmax(0,1fr)}.jpp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.jcw{gap:4px}.jcd{min-height:52px;padding:5px;align-items:center;border-radius:11px}.jcd.on{padding:4px}.jcd>i,.jcd>em{display:none}.jcd>u{display:grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#7a5cff;color:#fff;font:700 11.5px Inter,system-ui,sans-serif;text-decoration:none}.jpp{grid-template-columns:minmax(0,1fr)}.jgm,.jge{margin-inline-start:0}.jrn{width:100%}}
 .jad .jwt b,.jad .jwt span{display:block}.jhw .jhb{max-width:46%}#pp .jhw .jhb>b{font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.5px}@media(max-width:700px){.jhw .jhb{max-width:calc(100% - 132px)}}
+/* ---- phones (Haya 2026-12-24) ---- */
+@media(max-width:900px){body:has(#side.open) #aiBtn,body:has(#side.open) #aiPops,body:has(#dlg .dlg) #aiBtn,body:has(#dlg .dlg) #aiPops{display:none!important}html{overflow-x:clip}
+#pp main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}#pp .gsr{left:0;right:auto;width:100%;max-height:55vh}}
+@media(max-width:600px){
+#pp .top{padding:12px 16px 4px}#pp .top .row1>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;width:100%}#pp .menu{margin:0!important}#pp .top h1#ttl{font-size:21px!important;margin:0!important;overflow-wrap:anywhere}#pp .top .sub{grid-column:1/-1}#pp .row1{gap:10px}#pp #view.wrap{padding-top:14px}
+#aiBtn{padding:11px 17px!important;font-size:15.5px!important;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}#aiPops{right:14px!important;bottom:calc(68px + env(safe-area-inset-bottom))!important}
+/* bars: long names wrap, the figures stay on the right */
+#pp .xb{grid-template-columns:minmax(0,1fr) minmax(0,auto)!important}#pp .xb .xl{white-space:normal;min-width:0!important;max-width:none!important;overflow-wrap:break-word}#pp .xb .xv{justify-content:flex-end!important;max-width:58vw}#pp .rg5 .xv{display:flex!important;flex-wrap:wrap;gap:0 9px}
+/* two small tiles in a row */
+#pp .grid.g4:has(>.kpi),#pp .grid.g2:has(>.kpi),#pp .grid.g3:has(>.kpi),#pp .tiles:has(>.kpi){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#pp .kpi:has(.brk,.br,.xbars,.fbars,.busrow,.bar,.meter,svg.tk),#pp .grid>.panel{grid-column:1/-1}#pp .kpi{padding:13px 12px!important;min-width:0}#pp .kpi .kh{gap:8px;align-items:center}#pp .kpi .kh .l{font-size:11.5px!important;letter-spacing:.03em!important;white-space:normal;min-width:0}#pp .kpi .kh .ic{width:28px!important;height:28px!important;flex:none}#pp .kpi .v{font-size:21px!important;overflow-wrap:anywhere}#pp .kpi:last-child:nth-child(odd){grid-column:1/-1}
+/* nothing is cut off inside table cards */
+#pp .stack td,#pp .stack td small,#pp .stack td .chip,#pp .frow>.chip,#pp .phs td .chip{white-space:normal}#pp .stack td{overflow-wrap:anywhere}#pp .stack td .jlk,#pp .stack td.nw{white-space:normal}
+/* wide sheets become cards: a small label over each figure, two in a row */
+#pp table.phs,#pp table.phs tbody,#pp table.phs tfoot{display:block;width:100%!important;min-width:0!important}#pp table.phs thead{display:none}#pp table.phs tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px;padding:13px 12px;border-bottom:1px solid #e3d9e6}
+#pp table.phs td{display:block;position:static!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;text-align:start!important;white-space:normal!important;overflow-wrap:anywhere;font-size:14px}#pp table.phs td::before{content:attr(data-l);display:block;font-size:11.5px;color:#6b6475;font-weight:500}#pp table.phs td:empty,#pp table.phs td.rn,#pp table.phs td[data-dash]{display:none}#pp table.phs td.l,#pp table.phs td[colspan],#pp table.phs td:first-child:not(.rn){grid-column:1/-1}#pp table.phs td:first-child:not(.rn){font-weight:700;font-size:15.5px}
+#pp table.phs td[colspan]::before,#pp table.phs td:first-child:not(.rn):not(:has(input))::before{display:none}#pp table.phs tr.xgrp{background:#efe9f8;position:sticky;top:0;z-index:2}#pp table.phs tr.xsub{background:#f6f2f8}#pp table.phs tfoot tr{background:#f7d9c9}#pp table.phs tr.tot{background:#f3eefb}#pp table.phs input{width:100%!important}
+#pp table.heat td.l,#pp table.heat th.l{min-width:0;width:38%;white-space:normal}#pp table.heat{table-layout:fixed;width:100%!important;min-width:0!important}#pp table.heat td,#pp table.heat th{padding:7px 2px!important;font-size:12px;letter-spacing:0!important;overflow-wrap:break-word;white-space:normal}
+#pp .btn.sm{min-height:36px}#pp #c_total{min-height:40px}#pp .jsp small,#pp .jcb small{font-size:11.5px}#pp .aisv{font-size:11.5px}
+}
+@media(max-width:400px){.jb2{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:600px){#pp .xb{grid-template-columns:minmax(104px,1fr) minmax(0,auto)!important}#pp .xb .xl{overflow-wrap:normal}#pp .xb .xv{max-width:52vw;flex-wrap:wrap;gap:0 7px;text-align:end}
+#pp .grid.g4:has(>.kpi),#pp .grid.g2:has(>.kpi),#pp .grid.g3:has(>.kpi),#pp .tiles:has(>.kpi){grid-auto-flow:dense}
+#pp table.heat th,#pp table.heat td{overflow-wrap:normal;word-break:normal}#pp table.heat th{font-size:10.5px!important}#pp table.heat th.l,#pp table.heat td.l{width:33%}#pp table.heat th:last-child{width:38px}
+#pp input[type=range]{height:36px}}
+@media(max-width:600px){#pp .kpi .kh:has(.chip){flex-wrap:wrap}#pp .kpi .kh .chip{position:static!important;margin:0!important;order:3}#pp .kpi .kh .l{overflow:visible!important;text-overflow:clip!important}}
+@media(max-width:600px){#pp .kpi:has(.pbar){grid-column:1/-1}}
 </style>
 <script id="ai-js">
 (function(){
