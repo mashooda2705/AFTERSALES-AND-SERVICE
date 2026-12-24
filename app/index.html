@@ -1360,10 +1360,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798110149"></script>
-<script src="config.js?v=1798110149"></script>
-<script src="supabase.js?v=1798110149"></script>
-<script src="backend.js?v=1798110149"></script>
+<script src="install.js?v=1798119145"></script>
+<script src="config.js?v=1798119145"></script>
+<script src="supabase.js?v=1798119145"></script>
+<script src="backend.js?v=1798119145"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4276,6 +4276,74 @@ AFTER['jc-upload']=()=>{const F=$('#juF'),D0=$('#juD');if(!F)return;const read=a
 /* phones: tables that are not cards yet get a label in each cell, and become cards by jc.css */
 const phoneTb=()=>document.querySelectorAll('#view table:not(.stack):not(.heat)').forEach(t=>{const H=t.tHead&&t.tHead.rows[0];if(!H)return;const L=[];[...H.cells].forEach(c=>{for(let i=0;i<c.colSpan;i++)L.push(c.textContent.trim())});let g='';const N=L.map(x=>{if(/^ach\.?$/i.test(x)&&g)return g+' achieved';if(x)g=x;return x});t.classList.add('phs');[...t.rows].slice(1).forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=N[i]||'';if(/^[–-]?$/.test(c.textContent.trim())&&!c.querySelector('input,button,select,svg'))c.dataset.dash=1;i+=c.colSpan})})});
 const _gph=go;go=function(){_gph();try{phoneTb()}catch(e){}};
+/* ---- How to use (Mashooda 2026-12-24): a button in the header opens a few short steps for the page that is open; closed by default,
+   outside #view so that Excel, PDF and PowerPoint never pick it up. page: [what it is for, steps for everyone, extra steps with the Edit password] ---- */
+const HOW={
+ overview:['After-sales income, vehicles and productivity against target.',['Choose Month, YTD (year to date) or Annual at the top, then the month and the region.','Green means the target is reached. Amber and red mean below target.','Press Table view to see charts as numbers.']],
+ regions:['Compare the regions, or look at one region closely.',['Choose the period and month at the top.','Tap a region to see only its figures, or All regions to compare them.','The comparison table shows how far each region is above or below target.']],
+ productivity:['How much of the available technician time was used.',['Choose the period, month and region at the top.','Compare the used hours with the available hours. Unused hours are free workshop time.']],
+ scorecard:['Ranks the regions on income, productivity, vehicles and claim speed.',['Choose the period and month at the top.','The # number beside each figure is the region’s rank for that measure.']],
+ forecast:['Where the year will end if work continues at today’s pace.',['Compare the year-end figure with the annual target.','“Needed per month” is what each remaining month must bring to reach the target.']],
+ manager:['The month on one page, with the work that needs action.',['Choose the month.','Under Needs action now, press Open to go to the page behind that line.','Press PDF to save or share the page.']],
+ report:['The monthly report, ready to send.',['Choose the month and region at the top.','Press Download PDF.']],
+ 'region-report':['A one-page report for one region.',['Tap the region and choose the month.','Press PDF, then share it with the region.']],
+ 'mrm-ppt':['Makes the MRM PowerPoint with the latest figures.',['Choose the month and look through the slides.','Press Download PowerPoint. You can change the file in PowerPoint afterwards.']],
+ export:['Download the data behind the app.',['Choose what you need: MRM figures, warranty claims or settlements.','Press Excel or CSV. Excel (MRM format) gives the MRM sheet layout.']],
+ 'mrm-entry':['Enter the monthly MRM of a region.',[],['Choose the region and month.','Fill in the job cards and amounts in rupees. Enter 0 where there is none. Totals add up by themselves.','Press Submit. The figures count in the dashboards after they are approved in Approvals.']],
+ approvals:['Check and approve what was submitted.',[],['Choose the month to see which regions have submitted.','Open an item under Waiting for head office and check the figures.','Approve it, or reject it with a reason.']],
+ warranty:['Yutong claims: how many, how much, and what was received.',['Choose CMI, Repair or both, then the month, region and status.','“Data to check” lists claims with missing details.','Press Reset to clear the filters.']],
+ weichai:['Weichai claims: how many, how much, and what was received.',['Choose the month, region and status.','“Data to check” lists claims with missing details.','Press Reset to clear the filters.']],
+ 'yutong-claims':['Every Yutong claim, one by one.',['Choose CMI or Repair, then the month and region, or search by claim no. or VIN.','Tap Open, Overdue or Settled to see only those claims.','For all details of one claim, type its number in the search at the top of the app.','Press Excel to download the list.'],['Press Edit to correct a claim.','Press Approve when Yutong has approved it, and enter the approved amount.']],
+ 'weichai-claims':['Every Weichai claim, one by one.',['Choose the month and region, or search by claim no., VIN or engine no.','Tap Open, Overdue or Settled to see only those claims.','For all details of one claim, type its number in the search at the top of the app.','Press Excel to download the list.'],['Press Edit to correct a claim.','Press Approve when Weichai has approved it, and enter the approved amount.']],
+ 'missed-claims':['Warranty visits that may still need a claim.',['Choose the region and month.','Start with “No claim for this bus”. Look at the job card and check if a claim was sent.','These are visits to check. Some may already have a claim that is not in the app.'],['Press Claim made or No claim needed when you have checked a visit.','Press Give as work to hand the list to a person.']],
+ settlements:['Money received from Yutong and Weichai.',['The bars show what was received each month.','The tables show the date, amount, rate and invoice of each settlement.'],['To add one, fill in Add a settlement, attach the invoice and press Save settlement.']],
+ 'claims-entry':['Enter one warranty claim.',[],['Fill in the claim no., make, dates, VIN, fault and amounts in US dollars.','The notes above the status tell you what is still missing.','Press Submit. Press New claim to enter the next one.']],
+ 'claims-upload':['Add many claims from one Excel file.',[],['Choose the make and type, then the Excel file.','Check the list and untick any claim you don’t want.','Press Save.']],
+ 'warranty-report':['The warranty report, ready to send.',['Choose the make, region and month.','Press Download PDF.']],
+ 'jc-analysis':['What the workshops did, from the job cards.',['Choose the region and month.','See the type of work, who paid and the open job cards.','Tap a chassis number to see that bus’s history.']],
+ 'slow-jobs':['Job cards that are open for too long.',['Choose the region. The oldest job cards are at the top.','Tap a chassis or customer to see more.'],['Change “Slow after” if you want a different number of days.','Press Give as work to ask a person to close them.']],
+ advisors:['Work done by each service advisor.',['Choose the region and month.','Compare usual days to close, open job cards and comebacks.','Press See job cards for the details.'],['If an advisor shows only an ID, press Name to enter the name.']],
+ 'busy-days':['Which days are full and which have space.',['Choose the region and month.','“Invite on” is the quietest day, so invite customers for that day.']],
+ chassis:['The full history of one bus.',['Type the chassis no., registration, engine no. or customer.','Tap the bus to see its visits, faults, services and mileage.','Press QR sticker to print a sticker that opens this page.']],
+ contact:['Customers to call or message.',['Choose the region, then a list such as Call today or Bus ready.','Choose Urdu or English and press WhatsApp. The message is ready, you only press send.','Tap a phone number to call.'],['After the call, press Call result, choose what the customer said and press Save.','If you choose a date, the customer comes back to the list on that day.']],
+ 'win-back':['Regular customers who stopped coming.',['Choose the region. The customers who paid the most are first.','Choose Urdu or English and press WhatsApp to send the invitation.'],['After the call, press Call result and save the answer.','Press Give as work to hand the list to a person.']],
+ ratings:['What customers think of our service.',['Choose Urdu or English and press WhatsApp to ask for a rating from 1 to 5.','Unhappy customers are shown first, so they can be called.'],['When the customer replies, tap the number of stars.','Press Solved when an unhappy customer has been helped.']],
+ customers:['All buses, visits and payments of one customer.',['Type the customer name, phone or registration.','Tap the customer to open the profile.']],
+ 'top-customers':['The customers who pay the most or visit the most.',['Choose the region and month.','Tap Most paid, Most visits or Stopped coming.','Tap a customer to open the profile.']],
+ 'jc-upload':['Add new job cards from the ERP.',[],['In the ERP, export the Job Card Detail Report for each region.','Choose the files, or drop them on the page.','Check the numbers under Check before saving, then press Save.','You can upload the same dates again. The app updates job cards it already has.']],
+ 'qr-stickers':['Stickers that open a bus’s history.',['Choose the buses, by search or by region.','Press Print stickers and print the PDF.','Scan a sticker with the phone camera. The history opens after sign-in.']],
+ 'jc-faults':['All faults from the job cards, by who paid.',['Choose the region and month.','Tap Warranty, Cash, Goodwill or Other (credit).','Tap a fault group to see its faults.']],
+ 'yutong-analysis':['Faults in the Yutong claims.',['Choose CMI, Repair or both, then the month, region and status.','Dark boxes show the months with the most claims for a fault.','Look at “Vehicles with repeat claims” for buses that keep coming back.']],
+ 'weichai-analysis':['Parts and faults in the Weichai claims.',['Choose the month, region and status.','Dark boxes show the months with the most claims.','Look at “Vehicles with repeat claims” for buses that keep coming back.']],
+ 'repeat-faults':['Faults and buses that come back in the claims.',['Choose the make and region.','“Rising faults” shows what grew in the last 3 months.']],
+ 'repair-guide':['How a fault was fixed before.',['Type the fault or part, or tap a fault in the list.','See which repairs were done most, with the job cards behind them.','Use it as a hint. Always inspect the bus first.']],
+ comebacks:['Buses that came back with the same fault within 30 days.',['Choose the region and month.','Look at the share for each region, then the list below.','Tap a chassis number to see both repairs.']],
+ 'fault-warning':['Faults that are suddenly more common.',['Choose the region.','Compare the last 30 days with the usual number.','Check the buses in the list for a common cause.']],
+ 'ai-center':['What needs attention today.',['Read the alerts, red ones first.','Press Open page to go to the details, or Why? for an explanation.','Press Write today’s briefing for a short summary.'],['Choose a person or team under Assign, and press Resolve when it is done.']],
+ leakage:['Warranty money that may be lost or late.',['Look first at “Approved, not received” and “Rejected, not resubmitted”.','The region table compares warranty job cards with claims.','Amounts marked “About” are estimates.']],
+ 'bus-health':['Buses at risk of another breakdown, from their claims.',['Choose the region, or search by VIN or customer.','Tap High or Medium to see the buses to check first.','Tap a bus to see its history.']],
+ 'root-cause':['Which faults to investigate, and why they repeat.',['Look at the rising faults first.','Tap a fault group, then a fault, to see its claims.'],['Write the corrective action, the person and the date, then save.']],
+ 'claim-check':['Finds mistakes and gaps in the claims.',['Tap a problem, such as Missing information.','Tap a claim number to see it, or press Download Excel for the full list.']],
+ 'invoice-reader':['Reads a Yutong or Weichai settlement invoice and compares it with the claims.',['Press Choose PDF or picture and wait for the result.','Check the claims marked as different or not found.'],['Choose the month and save it as a settlement.']],
+ simulator:['Try a change and see the result for the year.',['Choose the region and move the sliders.','Outcome shows the new year-end income.','Nothing is saved. Press Reset to start again.']],
+ meeting:['Prepares a meeting: agenda, figures and decisions.',['Choose the month and region.','Press Prepare with AI for a written summary.','Press PowerPoint or PDF to download it.']],
+ 'work-list':['Work given to people, with a due date.',['Late work is at the top.','Tap a person to see only their work.'],['Press New work, or Give beside a suggestion. Choose the person and the date.','Press WhatsApp to send it, and Done when it is finished.']],
+ bookings:['Workshop visits, day by day.',['Choose the region and tap a day.','Press WhatsApp to remind the customer.'],['Press New booking or Book this day, fill in the bus and time, and save.','Mark the visit as Came. Call the customers who did not come.']],
+ settings:['Targets, rates and technicians.',[],['Change a rate, target or number of technicians.','Press Save settings. All pages use the new figures at once.']]};
+const HOWS={mrm:'Monthly income and targets of the workshops.',claims:'Claims sent to Yutong and Weichai, and the money received.',jobs:'Workshop visits, buses and customers.',faults:'What breaks, how often, and how it was fixed.',ai:'Alerts, checks and help from AI.',work:'Who has to do what, and booked visits.'};
+const HOWED=['mrm-entry','claims-entry','claims-upload','jc-upload','approvals','settings'];
+function howOpen(){const d=$('#dlg'),ed=!!(ME.admin&&db),ol=(A,s)=>A.length?`<ol class="hws"${s?` start="${s}"`:''}>${A.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'';let t,b;const H=HOW[page];
+  if(page==='home'||!H){t='How to use this app';
+    b=ol(['Tap a section to open it. Use Menu for its other pages, and All sections to come back here.','Search at the top finds a bus, customer or claim on any page.','Press Excel to download the page you are on.','Press Ask AI and write your question in your own words.','Press How to use on any page to see its steps.'])
+     +`<p class="hwn">${ed?'You are signed in with the Edit password, so you can enter and change data.':'You can see everything. Entering or changing data needs the Edit password.'}</p><h3>Sections</h3>`
+     +SECS.map(s=>{const P=[...new Map(s.groups.flatMap(g=>g[1]).filter(([k])=>HOW[k]&&(ed||!HOWED.includes(k))).map(p=>[p[0],p])).values()];return P.length?`<details class="hwd"><summary><b>${esc(s.name)}</b><span>${esc(HOWS[s.k]||'')}</span></summary>${P.map(([k,n])=>`<a href="#${k}" data-hws="${s.k}"><b>${esc(n)}</b><span>${esc(HOW[k][0])}</span></a>`).join('')}</details>`:''}).join('')}
+  else{t=PT[page]||'How to use';const E=ed?H[2]||[]:[];b=`<p class="hwp">${esc(H[0])}</p>${ol(H[1])}${E.length?(H[1].length?'<h3>To enter or change data</h3>':'')+ol(E):''}`}
+  d.innerHTML=`<div class="dlg hwx" role="dialog" aria-modal="true" aria-label="How to use"><div><div class="hwh"><h2>${esc(t)}</h2><button class="btn sm" id="hwC">Close</button></div>${b}</div></div>`;
+  const off=()=>{d.innerHTML='';document.removeEventListener('keydown',esk);$('#tHow').focus()},esk=e=>{if(!d.querySelector('.hwx'))document.removeEventListener('keydown',esk);else if(e.key==='Escape')off()};
+  document.addEventListener('keydown',esk);$('#hwC').onclick=off;$('#hwC').focus();d.firstElementChild.onclick=e=>{if(e.target===e.currentTarget)off()};
+  d.querySelectorAll('[data-hws]').forEach(a=>a.onclick=()=>{SEC=a.dataset.hws;sessionStorage.setItem('asSec',SEC);off()})}
+{const b=document.createElement('button');b.className='btn sm';b.id='tHow';b.type='button';b.textContent='How to use';b.onclick=howOpen;$('#tTbl').before(b)}
+
 /* ---- menu, alerts, search and Ask AI ---- */
 const PAGES=[['jc-analysis','Job card analysis','listck'],['jc-faults','All faults','wrench'],['chassis','Chassis profiles','bus'],['contact','Customers to contact','bell'],['jc-upload','Upload job cards','fileplus'],['customers','Customer profiles','listck'],['comebacks','Comeback repairs','clock'],['fault-warning','Fault warning','bell'],['top-customers','Top customers','check'],['slow-jobs','Slow job cards','clock'],['busy-days','Busy days','grid'],['region-report','Region report','dl'],['win-back','Win back customers','heart'],['missed-claims','Missed warranty claims','shield'],['work-list','Work list','listck'],['bookings','Workshop bookings','grid'],['ratings','Customer rating','heart'],['advisors','Service advisors','gauge'],['repair-guide','Repair guide','wrench'],['mrm-ppt','MRM presentation','dl'],['qr-stickers','QR stickers','grid']];
 const _aaj=aiAlerts;aiAlerts=function(){const out=_aaj();if(!JC)return out;const sl=slow(),rs=rising('all'),lt=tasks().filter(t=>t.late);
@@ -5159,6 +5227,10 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
 #pp input[type=range]{height:36px}}
 @media(max-width:600px){#pp .kpi .kh:has(.chip){flex-wrap:wrap}#pp .kpi .kh .chip{position:static!important;margin:0!important;order:3}#pp .kpi .kh .l{overflow:visible!important;text-overflow:clip!important}}
 @media(max-width:600px){#pp .kpi:has(.pbar){grid-column:1/-1}}
+/* ---- How to use ---- */
+#pp .hwx>div{max-width:560px;border-radius:24px;padding:22px 24px}.hwh{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}.hwh h2{margin:0!important}#pp .hwh .btn{flex:none;min-height:40px}.hwp{margin:0 0 12px;font-size:15px;color:#5d5667}.hwx h3{margin:18px 0 8px;font-size:15px}.hws{margin:0;padding-inline-start:24px;display:grid;gap:9px;font-size:15px;line-height:1.5}.hws li::marker{font-weight:700;color:#6a56c9}.hwn{margin:14px 0 0;padding:11px 14px;border-radius:14px;background:#f1edfb;font-size:14px}
+.hwd{border-top:1px solid #e6dde6}.hwd summary{cursor:pointer;padding:12px 2px;font-size:15px}.hwd summary span,.hwd a span{display:block;font-size:13.5px;font-weight:400;color:#5d5667}.hwd summary b{margin-inline-start:4px}.hwd a{display:block;padding:9px 12px;margin:0 0 6px;border-radius:14px;background:#f8f4f9;color:inherit;text-decoration:none;font-size:14.5px}.hwd a:hover,.hwd a:focus-visible{background:#efe8f9}@media print{#tHow,.hwx{display:none!important}}
+@media(min-width:901px) and (max-width:1500px){#pp .srch input{width:200px}}
 </style>
 <script id="ai-js">
 (function(){
