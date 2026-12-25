@@ -1360,10 +1360,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798121643"></script>
-<script src="config.js?v=1798121643"></script>
-<script src="supabase.js?v=1798121643"></script>
-<script src="backend.js?v=1798121643"></script>
+<script src="install.js?v=1798218621"></script>
+<script src="config.js?v=1798218621"></script>
+<script src="supabase.js?v=1798218621"></script>
+<script src="backend.js?v=1798218621"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1519,11 +1519,12 @@ const trendMonths=P=>{const last=P.months[P.months.length-1];return F.mode==='cu
 
 /* claims + settlements */
 function stOf(id,fb){const s=LEDGER['st_'+id];const it=INBOX[id];if(s&&it&&(it.rev||0)>(s.rev||0))return it.status;return s?s.status:fb}
+const HELD=['Draft','To approve','Returned'],upMk=()=>window.AS_MAKE||'',heldIds=S=>Object.entries(INBOX).filter(([id,x])=>x&&x.kind==='claim'&&S.includes(stOf(id,x.status))).sort((a,b)=>(a[1].updatedAt||'').localeCompare(b[1].updatedAt||''));
 function allClaims(){
-  const rep=new Set(Object.values(INBOX).filter(x=>x.kind==='claim'&&x.data?.replaces&&x.status!=='Draft').map(x=>String(x.data.replaces).toUpperCase()));
+  const rep=new Set(Object.values(INBOX).filter(x=>x.kind==='claim'&&x.data?.replaces&&!HELD.includes(x.status)).map(x=>String(x.data.replaces).toUpperCase()));
   const out=D.claims.map((c,_i)=>({...c,_i,src:c.src||'file',region:c.region==='Unspecified'?'':c.region,status:c.wstatus||'Not recorded'}));
   for(let k=out.length-1;k>=0;k--)if(rep.has(String(out[k].claimNo||'').toUpperCase()))out.splice(k,1);
-  for(const id in INBOX){const it=INBOX[id];if(it.kind!=='claim')continue;const st=stOf(id,it.status);if(st==='Draft')continue;const c=it.data||{};const L=LEDGER['st_'+id]||{};
+  for(const id in INBOX){const it=INBOX[id];if(it.kind!=='claim')continue;const st=stOf(id,it.status);if(HELD.includes(st))continue;const c=it.data||{};const L=LEDGER['st_'+id]||{};
     out.push({src:'app',engine:c.engine,customer:c.customer,part:c.part,qty:c.qty,hours:c.hours,recv:c.recv,remarks:c.remarks,rejection:L.reason,enteredAt:it.updatedAt,sheetMonth:c.claimMonth,type:c.make==='Weichai'?'Weichai':(c.ytype||'Repair'),make:c.make,region:it.region,claimNo:c.claimNo||it.recId,date:c.claimDate,vin:c.vin,fault:c.fault,labour:num(c.labour),parts:num(c.parts),total:num(c.labour)+num(c.parts),status:st,approved:L.approvedAmount!=null?num(L.approvedAmount):null,id})}
   return out;
 }
@@ -1631,7 +1632,7 @@ function hbars(rows,{fmt=fmtRs,max=null}={}){
 }
 const SC=['var(--sl)','var(--y)','var(--te)','var(--red)','#8c6bb1','var(--gr)'];
 const legend=items=>`<div class="legend">${items.map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`;
-const stBadge=s=>`<span class="badge ${s==='Rejected'?'red':s==='Approved'?'ok':s==='Pending'||s==='Submitted'||String(s).startsWith('Preserved')?'y':''}">${esc(s)}</span>`;
+const stBadge=s=>`<span class="badge ${s==='Rejected'||s==='Returned'?'red':s==='Approved'?'ok':s==='Pending'||s==='Submitted'||s==='To approve'||String(s).startsWith('Preserved')?'y':''}">${esc(s)}</span>`;
 
 /* ---------- navigation ---------- */
 const PAGES=[
@@ -2392,10 +2393,10 @@ VIEWS['claims-entry']=()=>{
   $('#sub').textContent=fyLabel(nowM());
   if(needDb())return needDb();
   const e=sub.entry&&INBOX[sub.entry]&&INBOX[sub.entry].kind==='claim'?INBOX[sub.entry]:null;const st=e?stOf(sub.entry,e.status):'New';
-  const locked=false;const d=e?e.data:{make:'Yutong',ytype:'Repair',claimMonth:nowM()};const reg=e?e.region:(ME.region||REG()[0]);
-  const mine=Object.entries(INBOX).filter(([,x])=>x.kind==='claim'&&(ME.admin||x.by===ME.id||(ME.region&&x.region===ME.region))).sort((a,b)=>(b[1].updatedAt||'').localeCompare(a[1].updatedAt||''));
+  const locked=!!(upMk()&&e&&!['To approve','Returned'].includes(st));const d=e?e.data:{make:upMk()||'Yutong',ytype:'Repair',claimMonth:nowM()};const reg=e?e.region:(ME.region||REG()[0]);
+  const mine=Object.entries(INBOX).filter(([,x])=>x.kind==='claim'&&(!upMk()||x.data?.make===upMk())&&(ME.admin||x.by===ME.id||(ME.region&&x.region===ME.region))).sort((a,b)=>(b[1].updatedAt||'').localeCompare(a[1].updatedAt||''));
   const inp=([k,l,t])=>{const v=d[k]??'';const dis=locked?'disabled':'';
-    if(t.startsWith('sel:'))return `<label>${l}<select id="c_${k}" ${dis}>${t.slice(4).split(',').map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
+    if(t.startsWith('sel:'))return `<label>${l}<select id="c_${k}" ${dis}>${t.slice(4).split(',').filter(o=>k!=='make'||!upMk()||o===upMk()).map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
     if(t==='area')return `<label style="grid-column:1/-1">${l}<textarea id="c_${k}" ${dis}>${esc(v)}</textarea></label>`;
     return `<label>${l}<input id="c_${k}" type="${t}" ${t==='number'?'min="0" step="0.01" inputmode="decimal"':''} ${t==='month'?`min="${START}"`:''} value="${esc(v)}" ${dis}></label>`};
   return `<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start" id="eGrid">
@@ -2404,14 +2405,14 @@ VIEWS['claims-entry']=()=>{
   <div class="form" style="margin-top:14px"><label>Region<select id="c_region" ${myRegionLocked()||locked?'disabled':''}>${REG().map(r=>`<option ${r===reg?'selected':''}>${esc(r)}</option>`).join('')}</select>${myRegionLocked()?'<span class="h">Locked to your region</span>':''}</label>${CF.map(inp).join('')}
   <label>Total claim<input id="c_total" disabled></label></div>
   <div id="clChk" style="margin-top:12px"></div>
-  <div class="actions" style="margin-top:16px;align-items:flex-end"><label class="stsel">Status<select id="c_status">${['Submitted','Approved'].map(o=>`<option ${o===(st==='Approved'?'Approved':'Submitted')?'selected':''}>${o}</option>`).join('')}</select></label><button type="button" class="btn pri" id="cSub">${e?'Save changes':'Submit'}</button><button type="button" class="btn" id="cNew">New claim</button></div></form>
+  <div class="actions" style="margin-top:16px;align-items:flex-end"><label class="stsel" ${upMk()?'style="display:none"':''}>Status<select id="c_status">${['Submitted','Approved'].map(o=>`<option ${o===(st==='Approved'?'Approved':'Submitted')?'selected':''}>${o}</option>`).join('')}</select></label><button type="button" class="btn pri" id="cSub" ${locked?'style="display:none"':''}>${e?'Save changes':'Submit'}</button><button type="button" class="btn" id="cNew">New claim</button></div></form>
   ${(()=>{const item=([id,x])=>{const g=claimGaps(x.data);return `<button class="btn clitem ${sub.entry===id?'on':''}" data-open="${esc(id)}"><span><b>${esc(x.data?.claimNo||x.recId)}</b><br><small class="note">${esc(x.region)} · ${esc(x.data?.make||'')} ${esc(x.data?.make==='Yutong'?x.data?.ytype||'':'')}${(num(x.data?.labour)||num(x.data?.parts))?' · '+pk(num(x.data?.labour)+num(x.data?.parts)):''}</small>${g.length?`<br><small class="miss">Missing: ${esc(g.join(', '))}</small>`:''}</span>${stBadge(stOf(id,x.status))}</button>`};
    const inc=mine.filter(([,x])=>claimGaps(x.data).length),ok=mine.filter(([,x])=>!claimGaps(x.data).length);
    const rep=new Set(Object.values(INBOX).filter(x=>x.kind==='claim'&&x.data?.replaces).map(x=>x.data.replaces));
    const finc=D.claims.map((c,i)=>[c,i]).filter(([c])=>c.sheetMonth>=fyStartOf(nowM())&&c.labour==null&&c.parts==null&&c.wstatus!=='Rejected'&&!rep.has(c.claimNo)&&(ME.admin||(ME.region&&c.region===ME.region))).sort((a,b)=>(b[0].sheetMonth||'').localeCompare(a[0].sheetMonth||''));
    const fitem=([c,i])=>`<button class="btn clitem" data-fopen="${i}"><span><b>${esc(c.claimNo)}</b><br><small class="note">${esc(c.region)} · ${esc(c.make)} ${esc(c.make==='Yutong'?c.type:'')} · ${esc(mShort(c.sheetMonth))}</small><br><small class="miss">Missing: Amount</small></span>${stBadge(c.wstatus||'Not recorded')}</button>`;
    return `<div style="display:grid;gap:16px"><div class="panel incp"><h3>Incomplete claims (${inc.length+finc.length})</h3>${inc.length+finc.length?`<div class="hb">${inc.slice(0,80).map(item).join('')}${finc.slice(0,400).map(fitem).join('')}</div>`:'<div class="empty"><b>None.</b></div>'}</div>
-   <div class="panel"><h3>${ME.admin?'Complete claims':'Your region\'s complete claims'} (${ok.length})</h3>${ok.length?`<div class="hb">${ok.slice(0,80).map(item).join('')}</div>`:'<div class="empty"><b>No complete claims yet.</b></div>'}</div></div>`})()}</div>`;
+   <div class="panel"><h3>${ME.admin||upMk()?'Complete claims':'Your region\'s complete claims'} (${ok.length})</h3>${ok.length?`<div class="hb">${ok.slice(0,80).map(item).join('')}</div>`:'<div class="empty"><b>No complete claims yet.</b></div>'}</div></div>`})()}</div>`;
 };
 AFTER['claims-entry']=()=>{
   if(!db)return;fitGrid();
@@ -2426,15 +2427,16 @@ AFTER['claims-entry']=()=>{
   $('#clF').addEventListener('input',show);show();
   const save=async status=>{const {d,w}=show();const reg=$('#c_region').value;
     if(status!=='Draft'&&(!d.claimNo||!d.claimMonth||d.claimMonth<START||w.some(t=>t.includes('negative')))){toast('Claim number, month (Jul 2026 onward) and non-negative amounts are needed.');return}
+    if(upMk()&&w.some(t=>/already/.test(t))){toast('This claim number is already in the app.');return}
     const isEdit=!!sub.entry;if(status!=='Draft'){const r=await ask(isEdit?'Save changes to this claim?':'Submit this claim?',`${d.make} ${d.make==='Yutong'?d.ytype:''} claim ${d.claimNo} for ${reg} · ${status}`,isEdit?'Save':'Submit');if(!r.ok)return}
     if(d.make==='Weichai')d.ytype=null;
     const old=sub.entry?INBOX[sub.entry]:null;if(old?.data?.replaces)d.replaces=old.data.replaces;let recId=old?.recId;
     if(!recId){do{recId='CLM-'+reg.slice(0,3).toUpperCase()+'-'+(d.claimMonth||nowM()).replace('-','')+'-'+uid().slice(0,4)}while(Object.values(INBOX).some(x=>x.recId===recId))}
     const id=sub.entry||recId;const now=new Date().toISOString();
-    const doc={kind:'claim',recId,region:reg,month:d.claimMonth,data:d,status,by:old?.by||ME.id,updatedBy:ME.id,updatedAt:now,createdAt:old?.createdAt||now,rev:(old?.rev||0)+1,history:[...(old?.history||[]).slice(-30),{at:now,by:ME.id,action:status}]};
+    const doc={kind:'claim',recId,region:reg,month:d.claimMonth,data:d,status,...(upMk()&&old?.want?{want:old.want}:{}),by:old?.by||ME.id,updatedBy:ME.id,updatedAt:now,createdAt:old?.createdAt||now,rev:(old?.rev||0)+1,history:[...(old?.history||[]).slice(-30),{at:now,by:ME.id,action:status}]};
     try{await db.doc('inbox/'+id).set(doc);INBOX[id]=doc;sub.entry=id;await audit(status==='Draft'?'Claim draft saved':old?'Claim edited ('+status+')':'Claim submitted ('+status+')','inbox/'+id,recId);toast(old?'Changes saved':'Claim saved');go()}
     catch(e){toast(e.code==='invalid_argument'?'You do not have permission to save. Ask for Contributor access.':'Save failed: '+(e.message||e.code))}};
-  $('#cDraft')&&($('#cDraft').onclick=()=>save('Draft'));$('#cSub')&&($('#cSub').onclick=()=>save($('#c_status').value||'Submitted'));
+  $('#cDraft')&&($('#cDraft').onclick=()=>save('Draft'));$('#cSub')&&($('#cSub').onclick=()=>save(upMk()?'To approve':$('#c_status').value||'Submitted'));
 };
 
 /* Approvals */
@@ -2802,6 +2804,7 @@ const HM=[['claimNo',/claim\s*(no|number|#)|^claim$/i],['vin',/vin|chassis/i],['
 const xd=v=>{if(v==null||v==='')return '';if(typeof v==='number'){const d=new Date(Math.round((v-25569)*DAY));return isNaN(d)?'':d.toISOString().slice(0,10)}if(v instanceof Date)return v.toISOString().slice(0,10);
   const s=String(v).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}return ''};
 const stMap=s=>{s=String(s||'').toLowerCase();if(!s)return 'Submitted';if(/settle|clear|approv/.test(s))return 'Approved';if(/discard|withdraw|reject/.test(s))return 'Rejected';if(/yutong|weichai|officer|external|manufact|preserv/.test(s))return 'Pending';return 'Submitted'};
+const heldNo=()=>new Set(heldIds(['To approve','Returned']).map(([,x])=>String(x.data?.claimNo||'').toUpperCase()));
 function parseSheet(X,ws){const aoa=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});let hi=-1,map=null;
   for(let i=0;i<Math.min(aoa.length,30);i++){const m={};aoa[i].forEach((h,j)=>{const t=String(h).trim();if(!t)return;for(const [k,re] of HM)if(re.test(t)&&!(k in m)){if(k==='part'&&'parts' in m&&m.parts===j)continue;m[k]=j;break}});if(Object.keys(m).length>=3&&'claimNo' in m){hi=i;map=m;break}}
   if(hi<0)return null;const have=cidx();const regs=REG();
@@ -2810,12 +2813,12 @@ function parseSheet(X,ws){const aoa=X.utils.sheet_to_json(ws,{header:1,raw:true,
     const d={claimNo:cn,vin:String(g('vin')).trim(),engine:String(g('engine')).trim(),customer:String(g('customer')).trim(),recv:xd(g('recv')),claimDate:xd(g('date')),fault:String(g('fault')).trim(),part:String(g('part')).trim(),
       qty:g('qty')===''?null:num(g('qty')),hours:g('hours')===''?null:num(g('hours')),labour:g('labour')===''?null:num(g('labour')),parts:g('parts')===''?null:num(g('parts')),remarks:String(g('remarks')).trim(),status:stMap(g('status'))};
     d.claimMonth=d.claimDate?d.claimDate.slice(0,7):'';
-    const dup=cn&&have.has(cn.toUpperCase());return {d,reg,dup,ok:!!cn&&!dup,use:!!cn&&!dup}}).filter(x=>x.d.claimNo||x.d.vin)}
-VIEWS['claims-upload']=()=>{$('#sub').textContent='';if(needDb())return needDb();
+    const dup=cn&&(have.has(cn.toUpperCase())||heldNo().has(cn.toUpperCase()));return {d,reg,dup,ok:!!cn&&!dup,use:!!cn&&!dup}}).filter(x=>x.d.claimNo||x.d.vin)}
+VIEWS['claims-upload']=()=>{$('#sub').textContent='';if(needDb())return needDb();if(upMk())UP.make=upMk();
   const R=UP.rows;const regs=myRegionLocked()?[ME.region]:REG();if(!UP.region||!regs.includes(UP.region))UP.region=regs[0];
   const miss=x=>{const d=x.d,g=[];if(!d.claimDate)g.push('date');if(UP.make!=='Weichai'&&!d.vin)g.push('VIN');if(d.labour==null&&d.parts==null)g.push('amount');if(!d.fault&&!d.part)g.push('fault');return g};
   return `<div class="panel"><h3>Upload claims from Excel</h3><div class="form upf">
-   <label><span>Make</span><select id="uMk">${['Yutong','Weichai'].map(x=>`<option ${UP.make===x?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label><span>Make</span><select id="uMk">${(upMk()?[upMk()]:['Yutong','Weichai']).map(x=>`<option ${UP.make===x?'selected':''}>${x}</option>`).join('')}</select></label>
    ${UP.make==='Yutong'?`<label><span>Type</span><select id="uTy">${['Repair','CMI'].map(x=>`<option ${UP.ytype===x?'selected':''}>${x}</option>`).join('')}</select></label>`:''}
    <label><span>Region (when the file has none)</span><select id="uRg">${regs.map(x=>`<option ${UP.region===x?'selected':''}>${x}</option>`).join('')}</select></label>
    <label><span>Excel file</span><input type="file" id="uF" accept=".xlsx,.xls,.csv"></label></div>${UP.file?`<p class="note">${esc(UP.file)}</p>`:''}</div>
@@ -2833,7 +2836,7 @@ AFTER['claims-upload']=()=>{if(!db)return;
     const b=$('#uSave');b.disabled=true;let ok=0;const now=new Date().toISOString();
     for(const x of sel){const reg=myRegionLocked()?ME.region:(x.reg||UP.region);const d={...x.d,make:UP.make,ytype:UP.make==='Weichai'?null:UP.ytype};const st=d.status;delete d.status;
       let recId;do{recId='CLM-'+reg.slice(0,3).toUpperCase()+'-'+(d.claimMonth||nowM()).replace('-','')+'-'+uid().slice(0,4)}while(INBOX[recId]);
-      const doc={kind:'claim',recId,region:reg,month:d.claimMonth||null,data:d,status:st,by:ME.id,updatedBy:ME.id,updatedAt:now,createdAt:now,rev:1,source:'upload:'+UP.file,history:[{at:now,by:ME.id,action:'Uploaded ('+st+')'}]};
+      const doc={kind:'claim',recId,region:reg,month:d.claimMonth||null,data:d,status:upMk()?'To approve':st,...(upMk()?{want:st}:{}),by:ME.id,updatedBy:ME.id,updatedAt:now,createdAt:now,rev:1,source:'upload:'+UP.file,history:[{at:now,by:ME.id,action:upMk()?'Uploaded':'Uploaded ('+st+')'}]};
       try{await db.doc('inbox/'+recId).set(doc);INBOX[recId]=doc;ok++}catch(er){toast('Stopped: '+(er.message||er.code));break}}
     await audit('Claims uploaded','inbox',ok+' claims from '+UP.file);toast(ok+' claims saved');UP.rows=null;UP.file='';go()})};
 
@@ -3146,7 +3149,8 @@ function aiAlerts(){
   const pm=addM(nowYM(),-1),dd=dueDay();
   if(pm>=START&&new Date().getDate()>dd){const miss=regs.filter(r=>!rec(r,pm));
     if(miss.length)add({id:'mrm-'+pm+'-'+miss.join(''),sev:'red',kind:'MRM',title:(miss.length===regs.length?'All regions':miss.join(', '))+': MRM for '+mLabel(pm)+' not received',detail:'Due on '+dd+' '+MN[+addM(pm,1).slice(5)-1],page:'approvals',act:'Remind '+(miss.length===1?miss[0]:'the regions')+' to submit the MRM today.',imp:5e6*miss.length,owner:miss.length===1?miss[0]:'Head office'})}
-  if(ME.admin){const W=Object.keys(INBOX).filter(id=>stOf(id,INBOX[id].status)==='Submitted'),w=W.filter(id=>INBOX[id].kind==='mrm'),wc=W.filter(id=>INBOX[id].kind!=='mrm');
+  if(ME.admin){const uh=heldIds(['To approve']);if(uh.length)add({id:'uclm-'+uh.length+'-'+uh[uh.length-1][0],sev:'amber',kind:'Approvals',title:pl(uh.length,'new claim')+' to approve',detail:[...new Set(uh.map(([,x])=>x.data?.make))].join(', '),page:'approvals',act:'Approve or return them.',imp:8e5,owner:'Head office'});
+    const W=Object.keys(INBOX).filter(id=>stOf(id,INBOX[id].status)==='Submitted'),w=W.filter(id=>INBOX[id].kind==='mrm'),wc=W.filter(id=>INBOX[id].kind!=='mrm');
     if(w.length)add({id:'appr-'+w.length+'-'+w[w.length-1],sev:'amber',kind:'Approvals',title:pl(w.length,'MRM report')+' waiting for your approval',detail:[...new Set(w.map(id=>INBOX[id].region))].join(', '),page:'approvals',act:'Review and approve or reject.',imp:1e6,owner:'Head office'});
     if(wc.length){const yu=wc.some(id=>(INBOX[id].data||{}).make!=='Weichai');add({id:'capp-'+wc.length+'-'+wc[wc.length-1],sev:'amber',kind:'Approvals',title:pl(wc.length,'claim')+' waiting for your approval',detail:[...new Set(wc.map(id=>(INBOX[id].data||{}).claimNo).filter(Boolean))].slice(0,3).join(', '),page:yu?'yutong-claims':'weichai-claims',trk:'wait',act:'Approve them on the claims data page.',imp:5e5,owner:'Head office'})}}
   if(L){
@@ -4366,7 +4370,7 @@ const HOW={
  'mrm-ppt':['Makes the MRM PowerPoint with the latest figures.',['Choose the month and look through the slides.','Press Download PowerPoint. You can change the file in PowerPoint afterwards.']],
  export:['Download the data behind the app.',['Choose what you need: MRM figures, warranty claims or settlements.','Press Excel or CSV. Excel (MRM format) gives the MRM sheet layout.']],
  'mrm-entry':['Enter the monthly MRM of a region.',[],['Choose the region and month.','Fill in the job cards and amounts in rupees. Enter 0 where there is none. Totals add up by themselves.','Press Submit. The figures count in the dashboards after they are approved in Approvals.']],
- approvals:['Check and approve what was submitted.',[],['Choose the month to see which regions have submitted.','Open an item under Waiting for head office and check the figures.','Approve it, or reject it with a reason.']],
+ approvals:['Check and approve what was submitted.',[],['Choose the month to see which regions have submitted.','Open an item under Waiting for head office and check the figures.','Approve it, or reject it with a reason.','New claims from the uploaders are at the top. Untick any you are not sure of, then press Approve. Return sends a claim back with your reason.']],
  warranty:['Yutong claims: how many, how much, and what was received.',['Choose CMI, Repair or both, then the month, region and status.','“Data to check” lists claims with missing details.','Press Reset to clear the filters.']],
  weichai:['Weichai claims: how many, how much, and what was received.',['Choose the month, region and status.','“Data to check” lists claims with missing details.','Press Reset to clear the filters.']],
  'yutong-claims':['Every Yutong claim, one by one.',['Choose CMI or Repair, then the month and region, or search by claim no. or VIN.','Tap Open, Overdue or Settled to see only those claims.','For all details of one claim, type its number in the search at the top of the app.','Press Excel to download the list.'],['Press Edit to correct a claim.','Press Approve when Yutong has approved it, and enter the approved amount.']],
@@ -4409,7 +4413,7 @@ const HOW={
  settings:['Targets, rates and technicians.',[],['Change a rate, target or number of technicians.','Press Save settings. All pages use the new figures at once.']]};
 const HOWS={mrm:'Monthly income and targets of the workshops.',claims:'Claims sent to Yutong and Weichai, and the money received.',jobs:'Workshop visits, buses and customers.',faults:'What breaks, how often, and how it was fixed.',ai:'Alerts, checks and help from AI.',work:'Who has to do what, and booked visits.'};
 const HOWED=['mrm-entry','claims-entry','claims-upload','jc-upload','approvals','settings'];
-function howOpen(){const d=$('#dlg'),ed=!!(ME.admin&&db),ol=(A,s)=>A.length?`<ol class="hws"${s?` start="${s}"`:''}>${A.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'';let t,b;const H=HOW[page];
+function howOpen(){const d=$('#dlg'),ed=!!((ME.admin||upMk()&&/^claims-(entry|upload)$/.test(page))&&db),ol=(A,s)=>A.length?`<ol class="hws"${s?` start="${s}"`:''}>${A.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'';let t,b;const H=HOW[page];
   if(page==='home'||!H){t='How to use this app';
     b=ol(['Tap a section to open it. Use Menu for its other pages, and All sections to come back here.','Search at the top finds a bus, customer or claim on any page.','Press Excel to download the page you are on.','Press Ask AI and write your question in your own words.','Press How to use on any page to see its steps.'])
      +`<p class="hwn">${ed?'You are signed in with the Edit password, so you can enter and change data.':'You can see everything. Entering or changing data needs the Edit password.'}</p><h3>Sections</h3>`
@@ -4505,7 +4509,17 @@ const mrmOnly=fn=>{const hid={};for(const id in INBOX)if(INBOX[id]&&INBOX[id].ki
 const _apv=VIEWS.approvals;
 VIEWS.approvals=()=>mrmOnly(()=>_apv()).replace('<div class="panel"><h3>Claims pending with manufacturer (0)</h3><div class="empty">No claims are with the manufacturer.</div></div>','').replace('Submitted MRM reports and claims appear here.','Submitted MRM reports appear here.');
 const mrmWaiting=()=>Object.keys(INBOX).filter(id=>INBOX[id]&&INBOX[id].kind==='mrm'&&stOf(id,INBOX[id].status)==='Submitted').length;
-const _rn=renderNav;renderNav=function(){_rn();const a=document.querySelector('#nav a[href="#approvals"] .n');if(a){const n=mrmWaiting();if(n)a.textContent=n;else a.remove()}};
+/* claims sent by the Yutong and Weichai uploaders: nothing counts until it is approved here */
+const clN=n=>fmtN(n)+' claim'+(n===1?'':'s');const UH={off:new Set()},heldWant=x=>['Submitted','Pending','Approved','Rejected'].includes(x.want)?x.want:'Submitted';
+const _apu=VIEWS.approvals;VIEWS.approvals=()=>{const r=_apu();if(!db||!ME.admin)return r;const L=heldIds(['To approve']);if(!L.length)return r;const on=L.filter(([id])=>!UH.off.has(id)).length;
+  return `<div class="panel"><div class="actions" style="justify-content:space-between"><h3>New claims to approve (${fmtN(L.length)})</h3><button class="btn pri" id="uhAll" ${on?'':'disabled'}>Approve ${fmtN(on)} ticked</button></div><div class="scroll"><table class="stack"><thead><tr><th></th><th class="l">Claim no.</th><th class="l">Make</th><th class="l">Region</th><th class="l">Claim date</th><th class="l">Fault</th><th>Amount</th><th class="l">Status</th><th></th></tr></thead><tbody>${L.slice(0,200).map(([id,x])=>{const d=x.data||{},g=claimGaps(d);return `<tr><td><input type="checkbox" data-uh="${esc(id)}" ${UH.off.has(id)?'':'checked'} aria-label="Approve this claim"></td><td class="l"><b>${esc(d.claimNo||x.recId)}</b></td><td class="l">${esc(d.make)}${d.make==='Yutong'?' '+esc(d.ytype||''):''}</td><td class="l">${esc(x.region)}</td><td class="l nw">${esc(d.claimDate||'–')}</td><td class="l">${esc(shortFault(d.fault||d.part)||'–')}${g.length?`<br><small class="miss">Missing: ${esc(g.join(', '))}</small>`:''}</td><td class="nw">${num(d.labour)||num(d.parts)?both(num(d.labour)+num(d.parts)):'–'}</td><td class="l">${esc(heldWant(x))}</td><td><div class="actions" style="justify-content:flex-end"><button class="btn" data-uo="${esc(id)}">Open</button><button class="btn" data-ur="${esc(id)}">Return</button></div></td></tr>`}).join('')}</tbody></table></div></div>`+r};
+const _apuA=AFTER.approvals;AFTER.approvals=()=>{_apuA&&_apuA();if(!db||!ME.admin)return;const put=(id,o)=>db.doc('ledger/st_'+id).set({rev:INBOX[id].rev||0,by:ME.id,at:new Date().toISOString(),...o}).then(()=>LEDGER['st_'+id]={rev:INBOX[id].rev||0,...o});
+  document.querySelectorAll('[data-uh]').forEach(c=>c.onchange=()=>{UH.off[c.checked?'delete':'add'](c.dataset.uh);const n=document.querySelectorAll('[data-uh]:checked').length,b=$('#uhAll');b.textContent='Approve '+fmtN(n)+' ticked';b.disabled=!n});
+  document.querySelectorAll('[data-uo]').forEach(b=>b.onclick=()=>{sub.entry=b.dataset.uo;location.hash='claims-entry'});
+  document.querySelectorAll('[data-ur]').forEach(b=>b.onclick=async()=>{const id=b.dataset.ur,x=INBOX[id],r=await askWhy('Return claim '+(x.data?.claimNo||x.recId)+'?');if(!r.ok)return;try{await put(id,{status:'Returned',reason:r.reason});await audit('Claim returned','inbox/'+id,(x.data?.claimNo||x.recId)+(r.reason?' · '+r.reason:''));toast('Returned');go()}catch(e){toast('Failed: '+(e.message||e.code))}});
+  const A=$('#uhAll');if(A)A.onclick=async()=>{const ids=[...document.querySelectorAll('[data-uh]:checked')].map(c=>c.dataset.uh),r=await ask('Approve '+clN(ids.length)+'?','They will count in the figures.','Approve');if(!r.ok)return;A.disabled=true;let n=0;try{for(const id of ids){await put(id,{status:heldWant(INBOX[id])});n++}}catch(e){toast('Stopped: '+(e.message||e.code))}await audit('Claims approved','inbox',clN(n)+' from the uploaders');toast(clN(n)+' approved');go()}};
+const askWhy=t=>new Promise(res=>{const d=$('#dlg');d.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div><h2>${esc(t)}</h2><label class="form" style="display:block"><span>Reason</span><textarea id="dlgR"></textarea></label><div class="actions" style="margin-top:14px"><button class="btn pri" id="dOk">Return</button><button class="btn" id="dNo">Cancel</button></div></div></div>`;$('#dOk').onclick=()=>{const v=$('#dlgR').value.trim();d.innerHTML='';res({ok:true,reason:v})};$('#dNo').onclick=()=>{d.innerHTML='';res({ok:false})};$('#dlgR').focus()});
+const _rn=renderNav;renderNav=function(){_rn();const h=ME.admin?heldIds(['To approve']).length:0,A=document.querySelector('#nav a[href="#approvals"]');if(h&&A&&!A.querySelector('.n'))A.insertAdjacentHTML('beforeend','<span class="n"></span>');const a=document.querySelector('#nav a[href="#approvals"] .n');if(a){const n=mrmWaiting()+h;if(n)a.textContent=n;else a.remove()}};
 
 /* Tracking on the claims data pages */
 const TRK={f:'all',r:'all'};let TI=null;window.__TRK=f=>{TRK.f=f||'all';TRK.r='all'};
