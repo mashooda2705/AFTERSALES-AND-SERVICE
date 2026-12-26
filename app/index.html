@@ -1360,10 +1360,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798218621"></script>
-<script src="config.js?v=1798218621"></script>
-<script src="supabase.js?v=1798218621"></script>
-<script src="backend.js?v=1798218621"></script>
+<script src="install.js?v=1798291429"></script>
+<script src="config.js?v=1798291429"></script>
+<script src="supabase.js?v=1798291429"></script>
+<script src="backend.js?v=1798291429"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5327,6 +5327,31 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
 .jamb{position:sticky;bottom:12px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:20px;background:#efe9fb;box-shadow:0 10px 24px rgba(80,60,100,.18)}.jamb[hidden]{display:none}.jamb span{font-weight:700;margin-inline-end:auto}
 .jaml{display:grid;gap:6px;max-height:44vh;overflow:auto;margin:10px 0}#pp .jaml label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:0;padding:9px 12px;border-radius:14px;background:#f8f4f9;font-weight:400}#pp .jaml label.w{background:#fff6e3}#pp .jaml input{width:20px;height:20px;min-height:0;margin:0}.jaml small{display:block;font-size:12.5px;color:#5d5667}.jaml span:last-child{text-align:end}.jaml em{font-style:normal}.jamo{margin:0 0 8px;padding-inline-start:20px;font-size:14px;max-height:24vh;overflow:auto}
 @media(max-width:600px){#pp .jaml label{grid-template-columns:auto minmax(0,1fr)}#pp .jaml label>span:last-child{grid-column:2;text-align:start}#pp .jamt td .jami{width:100%;max-width:170px}.jamb{bottom:calc(66px + env(safe-area-inset-bottom))}}
+
+/* Outside answers (2026-12-26): general knowledge and web results, kept apart from the app's figures */
+#aiPanel .aiob{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:7px 12px;border-radius:12px;font:600 12.5px Inter,sans-serif}
+#aiPanel .aiob span{font:500 11.5px Inter,sans-serif;border-radius:999px;padding:1px 9px;background:rgba(255,255,255,.8);color:#6b7385}
+#aiPanel .aiob.g{background:linear-gradient(100deg,#f1eeff,#fbf2ff);color:#4b38c9;border:1px solid #e2dbff}
+#aiPanel .aiob.w{background:linear-gradient(100deg,#e2f5fb,#eaf8f0);color:#16799c;border:1px solid #cbe8f2}
+#aiPanel .aiox{margin:12px 0 6px;border-radius:14px;padding:10px 14px;border:1px solid #e2dbff;background:#f8f6ff}
+#aiPanel .aiox.w{background:#f1f9fc;border-color:#cbe8f2}
+#aiPanel .aiox p:last-child{margin-bottom:0}
+#aiPanel .aioxh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:700 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:#5b4bd6;margin-bottom:4px}
+#aiPanel .aiox.w .aioxh{color:#16799c}
+#aiPanel .aioxh span{font:500 11px Inter,sans-serif;text-transform:none;letter-spacing:0;color:#7b8494}
+#aiPanel .aiwsrc{margin-top:12px;border:1px solid #e3ecf2;border-radius:14px;padding:10px 14px;background:#fff}
+#aiPanel .aiwsh{font:700 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:#16799c;margin-bottom:6px}
+#aiPanel .aiwsrc ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:13px;color:#3a4254}
+#aiPanel .aiwsrc a{color:#16799c;text-decoration:none;font-weight:600;word-break:break-word}
+#aiPanel .aiwsrc a:hover{text-decoration:underline}
+#aiPanel .aiwsrc small{margin-left:8px;color:#8a93a3;font-size:11.5px}
+#aiPanel .aiwsq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#aiPanel .aiwsq a{border:1px solid #e3e6ee;border-radius:999px;padding:3px 10px;font:500 12px Inter,sans-serif!important;color:#3a4254!important;background:#fafbfd}
+#aiPanel.ws #aiForm .wsweb{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;border:1px solid #e3e6ee;border-radius:12px;background:#fff;color:#3a4254;font:500 12.5px Inter,sans-serif;padding:0 11px;cursor:pointer;white-space:nowrap;box-shadow:none}
+#aiPanel.ws #aiForm .wsweb i{font-style:normal;font-size:14px}
+#aiPanel.ws #aiForm .wsweb:hover{background:#f6f7fb}
+#aiPanel.ws #aiForm .wsweb.on{background:linear-gradient(100deg,#e2f5fb,#eaf8f0);border-color:#9fd3e4;color:#16799c;font-weight:600}
+@media (max-width:640px){#aiPanel.ws #aiForm .wsweb{width:36px;padding:0;justify-content:center}#aiPanel.ws #aiForm .wsweb span{display:none}}
 </style>
 <script id="ai-js">
 (function(){
@@ -6428,7 +6453,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     var AUTO={id:'auto',name:'Auto · best free model (recommended)'};
     fillModels([AUTO,{id:'gemini-3.8-flash',name:'Gemini 3.8 Flash · Google (free)'}]);
     if(!window.AS_CONFIG||!window.AS_CONFIG.url)return;
-    try{var r=await callFn('ask',{list:true},null,'-');if(r.ok){var j=await r.json();VISION=!!(j&&j.vision);if(j&&Array.isArray(j.auto))AUTO_ORDER=j.auto.filter(function(x){return typeof x==='string'&&x});if(j&&Array.isArray(j.models)&&j.models.length)fillModels([AUTO].concat(j.models.filter(function(m){return m&&m.id&&(!/^or:/.test(m.id)||/deepseek|qwen|llama|gemma|glm|z-ai|mistral|gpt-oss|openai|nvidia|nemotron|kimi|moonshot|microsoft|phi-/i.test(m.id))})))}}catch(e){}
+    try{var r=await callFn('ask',{list:true},null,'-');if(r.ok){var j=await r.json();VISION=!!(j&&j.vision);WEBCAP=Array.isArray(j&&j.web)?j.web.filter(function(v){return typeof v==='string'}):[];if(j&&Array.isArray(j.auto))AUTO_ORDER=j.auto.filter(function(x){return typeof x==='string'&&x});if(j&&Array.isArray(j.models)&&j.models.length)fillModels([AUTO].concat(j.models.filter(function(m){return m&&m.id&&(!/^or:/.test(m.id)||/deepseek|qwen|llama|gemma|glm|z-ai|mistral|gpt-oss|openai|nvidia|nemotron|kimi|moonshot|microsoft|phi-/i.test(m.id))})))}}catch(e){}
   }
   // ---- Voice questions, spoken answers, shortcuts to the AI pages, and window.__AI for those pages ----
   var VISION=false,SRC=window.SpeechRecognition||window.webkitSpeechRecognition,vLang='en-US',speakOn=false,voiceQ=false,rec=null;
@@ -6588,7 +6613,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
   qi.placeholder='Ask anything… e.g. “Why did Karachi miss target in November?”';
   // opening screen
   var WQ=[['📈','How did each region do against target last month?','#e1f4fb'],['⚠️','Which Yutong claims are overdue, and why?','#ffe8e1'],['💰','How much warranty money is still to come?','#e3f6e8'],['🔧','What are the top repeat faults this year?','#ece7ff'],['✉️','Write a short note for my manager on this month','#fff1dc'],['🔎','Look up a claim','#e6effd','Status of claim ']];
-  renderWel=function(){wel.textContent='';wel.className='aiwel wswel';var h=el('h1','wsg',aiGreet());wel.appendChild(h);wel.appendChild(el('p','wssub','Ask about MRM, warranty claims, settlements and faults, or add a file.'));
+  renderWel=function(){wel.textContent='';wel.className='aiwel wswel';var h=el('h1','wsg',aiGreet());wel.appendChild(h);wel.appendChild(el('p','wssub','Ask about MRM, warranty claims, settlements and faults, or anything about buses, engines and parts.'));
     if(!log.querySelector('.aim'))wel.appendChild(foot);
     var list=mode==='ask'?WQ:(WEL[mode]||[]);
     if(mode==='ask'){var ins=insights();if(ins){wel.appendChild(el('div','wslab2','Needs your attention'));ins.classList.add('wsins');wel.appendChild(ins)}}
@@ -6612,6 +6637,149 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
       EXPL=(p&&p.innerText||'').replace(/\n{3,}/g,'\n\n').slice(0,4000);if(mode!=='ask')setMode('ask');pn.classList.add('on');loadModels();
       if(log.querySelector('.aim')&&!busy)newChat();ask('Explain "'+t0+'"'+(pg?' on '+pg.trim():'')+': what it shows, what stands out, and what we should do.')};h.appendChild(b)})}
   (function(){var v=null,mo=new MutationObserver(function(){addExplain()});function hook(){v=document.getElementById('view');if(v){mo.observe(v,{childList:true,subtree:true});addExplain()}else setTimeout(hook,500)}hook()})();
+  // ===== Outside questions (Mashooda 2026-12-26): general After-Sales knowledge and free web search, always kept apart from the app's figures =====
+  // Only the question goes out for a web search, with claim numbers, VINs, engine numbers, phone numbers, amounts, customer names and the company name taken out.
+  var WEBON=false,ROUTE=null,PENDING_WEB=null,WEBRES=null,WEBAV=null,LASTK='',WEBCAP=WEBCAP||[];
+  var REGRX=/\b(karachi|lahore|islamabad|peshawar|multan)\b/i;
+  var APPRX=/\b(our|ours|hamar[aeiy]|apn[aeiy]|mer[aeiy]|region\w*|claims?|mrm|income|targets?|job ?cards?|settle\w*|technicians?|advisors?|customers?|chassis|vin|dashboard|figures?|approv\w*|pending|overdue|preserv\w*|reject\w*|revenue|kamai|productivit\w*|scorecard|forecast\w*|repeat\w*|come ?backs?|invoices?|statements?|ytd|fy|months?|monthly|follow ?ups?|summar\w*|this page|page|app|alerts?|leakage|labou?r|cash|warranty|expenses?|spend\w*|increas\w*|decreas\w*|drop\w*|growth|trend\w*|perform\w*|compar\w*|top \d+|top (three|five|ten)|how many|total|kitn[aeiy]|most|least|highest|lowest|biggest|worst|which (region|bus|buses|customer|claim|advisor|technician)|kis (region|bus|customer)|jan(uary)?|feb(ruary)?|march|apr(il)?|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?|manager|report|presentation|slides?|excel|infographic|records?|list|status)\b/i;
+  var GENRX=/^\s*(what|whats|what's|why|how|explain|define|describe|difference|tell me about|is it|are there|can i|can we|should we|kya|kyun|kyon|kaise|kesay|kaisay|batao|bataen|bataiye|samjhao|matlab)\b|\b(in general|generally|usually|typically|normally|best practices?|procedure|how to|how do|tips|causes? of|reasons? for|symptoms?|meaning of|interval|specifications?|specs|torque|grade|viscosity|recommended|kya hota|kyun hota|kaise kare|kaise karte)\b/i;
+  var WEBRX=/\b(latest|news|recalls?|bulletins?|exchange rate|dollar rate|usd rate|rupee rate|petrol|diesel price|fuel price|prices?|price list|market|competitors?|launch\w*|internet|online|on the web|search the web|search online|google it|website|today'?s|this week|currently|new models?|khabar|qeemat|regulations?|euro ?[2-6]|import duty|sro)\b/i;
+  function routeFor(q){var x=String(q||'');
+    if(mode!=='ask'||DOCS.some(function(d){return !d.err})||EXPL)return {k:'app'};
+    if(/\b(presentation|slides?|deck|ppt|pptx|powerpoint)\b/i.test(x)||(/\b(make|create|generate|draw|design|bana|banao|banaen|banayen)\b/i.test(x)&&/\b(report|pdf|word|docx|document|excel|xlsx|spreadsheet|workbook|sheet|image|picture|photo|poster|infographic|tasveer|banner|graphic|video)\b/i.test(x)))return {k:'app'};
+    var web=WEBON||WEBRX.test(x),app=APPRX.test(x)||(REGRX.test(x)&&!web)||hasId(x),rec='';try{rec=records(x)}catch(e){rec=''}if(rec)app=true;
+    if(app)return web?{k:'mix',sq:scrubQ(webPart(x))}:{k:'app'};
+    if(web)return {k:'web',sq:scrubQ(x)};
+    if(GENRX.test(x)||((LASTK==='gen'||LASTK==='web')&&x.length<80))return {k:'gen'};
+    return {k:'app'}}
+  // a claim number, VIN, chassis or engine number in the question means it is about the app's own records
+  function hasId(q){return (String(q||'').match(/\b[A-Za-z0-9-]{6,}\b/g)||[]).some(function(t){var d=(t.match(/\d/g)||[]).length;return d>=3&&/[A-Za-z]/.test(t)&&!(/^(zk|wp|wd|wt|euro|bs)\d/i.test(t)&&t.length<=10)})}
+  // for a mixed question only its outside part is searched, e.g. "Also what is the diesel price this week"
+  function webPart(q){var c=[];String(q||'').split(/[?!;\n]+|\.(?=\s|$)|\b(?:and also|also|plus|aur|saath hi|as well as)\b/i).forEach(function(x){x=String(x||'').trim();if(x.length<4)return;
+      if(WEBRX.test(x)&&APPRX.test(x))x.split(/,/).forEach(function(y){y=y.trim();if(y.length>3)c.push(y)});else c.push(x)});
+    var w=c.filter(function(x){return WEBRX.test(x)});if(!w.length)w=c.filter(function(x){return !APPRX.test(x)});return (w.length?w:c).join(' ')||String(q||'')}
+  function scrubQ(q){var s=String(q||''),names=[];
+    try{String(records(q)||'').split('\n').forEach(function(l){var m=l.match(/\bcustomer ([^|]+)/i);if(m){var n=m[1].trim();if(n.length>=3&&n!=='–')names.push(n)}})}catch(e){}
+    names.forEach(function(n){s=s.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),' ')});
+    s=s.replace(/\b(m\s*\/\s*s|messrs)\.?\s+([A-Za-z][\w&.'-]*\s*){1,5}/gi,' ').replace(/\b(customer|client|owner|driver|mr|mrs|ms|sahib|sahab)\.?\s+[A-Z][\w'-]*(\s+[A-Z][\w'-]*){0,3}/g,' ')
+      .replace(/\S+@\S+\.\S+/g,' ').replace(/\+?\d[\d\s-]{8,}\d/g,' ')
+      .replace(/\b[A-Za-z0-9-]{6,}\b/g,function(t){var d=(t.match(/\d/g)||[]).length;if(d<3||!/[A-Za-z]/.test(t))return d>=6?' ':t;return (/^(zk|wp|wd|wt|euro|bs)\d/i.test(t)&&t.length<=10)?t:' '})
+      .replace(/(\b(rs\.?|pkr|usd)|\$)\s*[\d,.]+\s*(k|m|mn|million|lacs?|lakhs?|crores?)?\b/gi,' ')
+      .replace(/\b(our|ours|we|us|hamar[aeiy]|apn[aeiy]|company'?s?|mmcl?|master motors?)\b/gi,' ')
+      .replace(/\s+/g,' ').trim();
+    return s.slice(0,200)||'bus after-sales'}
+  function cleanSrc(a){var seen={};return (Array.isArray(a)?a:[]).map(function(x){return {url:String(x&&(x.url||x.uri)||''),title:String(x&&x.title||'').replace(/\s+/g,' ').trim()}})
+    .filter(function(x){if(!/^https?:\/\//i.test(x.url)||seen[x.url])return false;seen[x.url]=1;return true}).slice(0,6)}
+  var GENSYS="You are an experienced After-Sales adviser for a Pakistani bus distributor (Bus Division; principal Yutong buses, Weichai engines). "+
+    "This question is about general After-Sales knowledge (buses, engines, faults, parts, service, warranty practice, workshop work, the bus market), not about the company's own figures, and no app data is given. "+
+    "Answer from general knowledge. Never state or guess the company's own figures (income, claims, targets, customers); if the question needs them, say in one line that they are in the app and can be asked about. "+
+    "Be honest about uncertainty: say when something depends on the bus or engine model or the manufacturer's manual, and never invent part numbers, prices, dates or specifications. "+
+    "Reply in the user's language (English or Roman Urdu).";
+  var GENFMT="ANSWER FORMAT: first line one headline sentence that answers directly, key words in **bold**. Then up to 6 short bullets, or numbered steps for a procedure. A small markdown table only when comparing. "+
+    "When useful, one line starting 'Recommended action:'. No KPI or chart blocks, no SOURCES or SHOW lines. Last line: NEXT: <follow-up question> | <follow-up question>.";
+  function webPrompt(q){return GENSYS+"\nSearch the web for current, factual information to answer this question: "+q+"\n"+GENFMT+" After each fact taken from the web, name its source in brackets, like (Yutong website)."}
+  function snipBlock(w){return (w.snips||[]).map(function(x,i){return '['+(i+1)+'] '+x.title+'\n'+x.text}).join('\n\n')}
+  async function wikiFind(q,signal){
+    var t=String(q).replace(/\b(what|whats|what's|is|are|was|were|the|a|an|of|for|in|on|to|how|why|does|do|did|explain|tell me about|latest|please|kya|hai|hain|ka|ki|ke|mein|batao|bataen|samjhao|about)\b/gi,' ').replace(/[?!.,"'()]/g,' ').replace(/\s+/g,' ').trim()||q;
+    var u='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(t.slice(0,120))+'&gsrlimit=3&prop=extracts%7Cinfo&exintro=1&explaintext=1&exlimit=3&inprop=url&format=json&origin=*';
+    var r=await fetch(u,{signal:signal});if(!r.ok)return null;var j=await r.json();
+    var pg=j&&j.query&&j.query.pages?Object.keys(j.query.pages).map(function(k){return j.query.pages[k]}):[];
+    pg=pg.filter(function(p){return p&&p.extract&&/^https:\/\//.test(p.fullurl||'')}).sort(function(a,b){return (a.index||0)-(b.index||0)});if(!pg.length)return null;
+    return {snips:pg.map(function(p){return {title:String(p.title),url:p.fullurl,text:String(p.extract).slice(0,1600)}}),sources:pg.map(function(p){return {title:String(p.title)+' · Wikipedia',url:p.fullurl}}),via:'Wikipedia'}}
+  // web search order: Claude's own web search (Claude app) > Google search through Gemini or Tavily (online copy, needs the new ai-ask function) > Wikipedia (free, no key)
+  async function webFind(q,signal,onText){var s=await sampleNs();
+    if(s){var lim=null;try{lim=s.limits?await s.limits():null}catch(e){lim=null}
+      if(lim&&lim.webSearch){var o=await s(webPrompt(q),{webSearch:true,cache:false,signal:signal,modelTier:DEEP?'complex':'default',onText:onText?function(x){onText(x.text)}:undefined});
+        if(o&&o.text)return {text:String(o.text),sources:cleanSrc(o.sources),via:'Claude web search'}}}
+    else{try{await loadModels()}catch(e){}
+      if(WEBCAP.length){try{var r=await callFn('ask',{task:'web',query:q,messages:[{role:'user',content:webPrompt(q)}]},signal,'-');
+        if(r.ok&&/json/i.test(r.headers.get('content-type')||'')){var j=await r.json();
+          if(j&&j.text)return {text:String(j.text),sources:cleanSrc(j.sources),queries:(Array.isArray(j.queries)?j.queries:[]).filter(function(x){return typeof x==='string'}).slice(0,3),via:String(j.via||'Google search')};
+          if(j&&Array.isArray(j.snips)&&j.snips.length)return {snips:j.snips.slice(0,5).map(function(x){return {title:String(x.title||''),url:String(x.url||''),text:String(x.text||'').slice(0,1600)}}),sources:cleanSrc(j.sources||j.snips),via:String(j.via||'web search')}}}
+        catch(e){if(signal&&signal.aborted)throw e}}}
+    try{return await wikiFind(q,signal)}catch(e){if(signal&&signal.aborted)throw e;return null}}
+  // the answer for an outside question: general knowledge, or written from the web snippets
+  async function generalAI(q,w,signal,onText){var u=GENSYS+'\n\n'+(w&&w.snips?'WEB RESULTS (from '+w.via+'; not app data). Use them for the facts and name the source title in brackets after each fact. If they do not answer the question, say so in one line, then answer from general knowledge:\n'+snipBlock(w)+'\n\n':'')+'QUESTION: '+q+'\n\n'+GENFMT;
+    var h=hist.slice(-4).map(function(m){return {role:m.role,content:String(m.content||'').slice(0,4000)}}),msgs=h.concat([{role:'user',content:u}]),s=await sampleNs();
+    if(s){var o=await s(msgs,{onText:onText?function(x){onText(x.text)}:undefined,signal:signal,cache:false,modelTier:curTier()});lastUsed='Claude';return o.text}
+    return await askEdge({task:'general',system:GENSYS,messages:msgs},signal,onText)}
+  function outText(k,t,w,nw){var src=w&&w.sources?w.sources:[],qs=w&&w.queries?w.queries:[];
+    return '[[OUT:'+k+']]\n'+(nw?'Web search was not available just now, so this answer is from general knowledge. Check current prices or dates before using them.\n\n':'')+String(t||'').trim()+
+      (src.length||qs.length?'\nWEBSRC: '+JSON.stringify({s:src,q:qs}):'')}
+  function outParse(t){var s=String(t||''),k='',src=[],qs=[];
+    s=s.replace(/^\s*\[\[OUT:(\w+)\]\]\s*\n?/,function(_,x){k=x;return ''});
+    s=s.replace(/^[ \t]*WEBSRC:[ \t]*(\{.*\})[ \t]*$/m,function(_,j){try{var o=JSON.parse(j);src=cleanSrc(o.s);qs=(o.q||[]).filter(function(x){return typeof x==='string'}).slice(0,3)}catch(e){}return ''});
+    return {k:k,t:s.trim(),src:src,qs:qs}}
+  function srcBox(src,qs){var d=el('div','aiwsrc');d.appendChild(el('div','aiwsh','🌐 Web sources'));var ol=el('ol');
+    src.forEach(function(x){var li=el('li'),a=el('a',null,x.title||x.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]);a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';li.appendChild(a);
+      var dm=x.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];if(dm&&dm!==x.title&&!/grounding-api-redirect|vertexaisearch/.test(x.url))li.appendChild(el('small',null,dm));ol.appendChild(li)});if(src.length)d.appendChild(ol);
+    if(qs.length){var g=el('div','aiwsq');qs.forEach(function(x){var a=el('a',null,'🔎 '+x);a.href='https://www.google.com/search?q='+encodeURIComponent(x);a.target='_blank';a.rel='noopener noreferrer';g.appendChild(a)});d.appendChild(g)}
+    return d}
+  function outBanner(k){var b=el('div','aiob '+(k==='web'?'w':'g'));b.appendChild(el('b',null,k==='web'?'🌐 From the web':'📚 General After-Sales knowledge'));b.appendChild(el('span',null,'Not from the app’s data'));return b}
+  // answers keep their markers, so saved chats show the banner and the sources again
+  var _sa=splitAns;splitAns=function(t){return _sa(outParse(t).t)};
+  var _rich=rich;rich=function(a,t,fin){var P=outParse(t);_rich(a,P.t,fin);
+    if(P.k){var tb=a.querySelector('.aiob');if(!tb)a.insertBefore(outBanner(P.k),a.firstChild)}
+    if(fin&&(P.src.length||P.qs.length)&&!a.querySelector('.aiwsrc'))putSrc(a,srcBox(P.src,P.qs))};
+  function putSrc(a,box){var nx=a.querySelector('.ainext');if(nx&&nx.parentNode===a)a.insertBefore(box,nx);else a.appendChild(box)}
+  var _md=mdHTML;mdHTML=function(t,charts,kpis){
+    var s=String(t||'').replace(/^\s*\[\[OUT:\w+\]\]\s*\n?/,'').replace(/\n(?=[ \t]*[*_]*[ \t]*(from the web|general knowledge|aam maloomat)[ \t]*[*_]*[ \t]*:)/gi,'\n\n');
+    var parts=s.split(/\n[ \t]*\n/),o=[],buf=[];
+    parts.forEach(function(p){var m=p.match(/^\s*[*_]*\s*(from the web|general knowledge|aam maloomat)\s*[*_]*\s*:\s*[*_]*\s*([\s\S]*)$/i);
+      if(m){if(buf.length){o.push(_md(buf.join('\n\n'),charts,kpis));buf=[]}var w=/web/i.test(m[1]);
+        o.push('<div class="aiox '+(w?'w':'g')+'"><div class="aioxh">'+(w?'🌐 From the web':'📚 General knowledge')+'<span>not from the app’s data</span></div>'+(_md(m[2],charts,kpis)||'')+'</div>')}
+      else buf.push(p)});
+    if(buf.length)o.push(_md(buf.join('\n\n'),charts,kpis));return o.join('')};
+  // app questions may add a short, clearly marked general-knowledge paragraph; web findings for mixed questions are added here
+  var _b3=build;build=function(q){var m=_b3(q),l=m[m.length-1];
+    l.content+='\n7. If part of the question needs outside knowledge (how a part or engine works, likely causes of a fault, service practice), you may add one short paragraph that starts with "General knowledge:" after the app answer. Keep it apart: never put outside numbers in the KPI cards, charts or tables, and never present outside knowledge as the company\'s data.';return m};
+  async function addWeb(msgs){if(!PENDING_WEB)return;var w=null;try{w=await PENDING_WEB}catch(e){w=null}PENDING_WEB=null;WEBRES=w;if(!w){if(ROUTE)ROUTE.nw=true;return}
+    var l=msgs[msgs.length-1];l.content+='\n\nOUTSIDE FINDINGS (from '+(w.via||'the web')+', not from the app):\n'+(w.text?String(w.text).slice(0,6000):snipBlock(w))+
+      '\nUse these only for the outside part of the question, in one paragraph that starts with "From the web:", naming the source in brackets. Never mix web numbers into the app figures, KPI cards, charts or tables.'}
+  var _vs=viaSample;viaSample=async function(s,msgs,onText,signal){await addWeb(msgs);return _vs(s,msgs,onText,signal)};
+  var _ve=viaEdge;viaEdge=async function(msgs,onText,signal){await addWeb(msgs);return _ve(msgs,onText,signal)};
+  var _sf=stepsFor;stepsFor=function(q){var R=ROUTE;
+    if(R&&R.k==='gen')return R.nw?['Web search not available just now','Used general After-Sales knowledge','Did not use the app’s data']:['Used general After-Sales knowledge','Did not use the app’s data'];
+    if(R&&R.k==='web')return ['Searched '+(R.via==='Wikipedia'?'Wikipedia':'the web')+' for “'+R.sq+'”','Did not use the app’s data'];
+    var s=_sf(q);if(R&&R.k==='mix')s=s.concat([R.nw?'Web search not available just now':'Searched '+(WEBRES&&WEBRES.via==='Wikipedia'?'Wikipedia':'the web')+' for “'+R.sq+'”']);return s};
+  var _at2=answerTools;answerTools=function(a,t,q){var R=ROUTE;
+    if(!RESTORE&&R&&R.k==='mix'&&WEBRES&&(WEBRES.sources||[]).length&&!outParse(t).src.length&&/from the web\s*[*_]*\s*:/i.test(String(t||''))){t=String(t||'')+'\nWEBSRC: '+JSON.stringify({s:WEBRES.sources,q:WEBRES.queries||[]});if(!a.querySelector('.aiwsrc'))putSrc(a,srcBox(cleanSrc(WEBRES.sources),WEBRES.queries||[]))}
+    return _at2(a,t,q)};
+  async function askOutside(q,R){busy=true;go.disabled=true;T0=Date.now();TQ=q;
+    log.appendChild(el('div','aim u',q));var a=el('div','aim a wait');think(a,q);log.appendChild(a);log.scrollTop=log.scrollHeight;await wait(30);
+    ctl=new AbortController();lastUsed='';STAT=function(){};var sig=ctl.signal,w=null,out='',k=R.k,nw=false;
+    var show=function(t){rich(a,'[[OUT:'+k+']]\n'+t,false);log.scrollTop=log.scrollHeight};
+    try{
+      if(k==='web'){try{w=await webFind(R.sq,sig,show)}catch(e){if(sig.aborted)throw e;w=null}
+        if(w){R.via=w.via}else{k='gen';R.k='gen';R.nw=nw=true}}
+      if(w&&w.text){out=w.text;lastUsed=w.via}
+      else out=await generalAI(q,w,sig,show);
+      var T=outText(k,out,w,nw);rich(a,T,true);var tl=answerTools(a,T,q);if(lastUsed)tl.appendChild(el('span','aimodel','Answered by '+lastUsed+(w&&!w.text&&w.via?' · from '+w.via:'')));
+      var ar=a.getBoundingClientRect(),lr=log.getBoundingClientRect();log.scrollTop+=ar.top-lr.top-8;speakIt(plainAns(T));
+      hist.push({role:'user',content:q},{role:'assistant',content:plainAns(T)});LASTK=k;
+    }catch(e){
+      if(!sig.aborted&&!w){try{w=await wikiFind(scrubQ(q),sig)}catch(x){w=null}}
+      if(!sig.aborted&&w&&w.snips&&w.snips.length){var f=w.snips[0],sn=(String(f.text).match(/[^.!?]+[.!?]+/g)||[String(f.text)]).map(function(x){return x.trim()}).filter(Boolean);
+        var T2=outText('web','**'+f.title+':** '+(sn[0]||'')+'\n'+sn.slice(1,4).map(function(x){return '- '+x}).join('\n'),w,false);
+        rich(a,T2,true);answerTools(a,T2,q).appendChild(el('span','aimodel','The free AI is busy, so this is the '+w.via+' summary'));hist.push({role:'user',content:q},{role:'assistant',content:plainAns(T2)});LASTK='web';return}
+      a.className='aim a e';a.textContent=sig.aborted?'Stopped.':(e&&e.code==='rate_limited')?'Too many questions just now. Try again in a minute.':(e&&e.code==='not_granted')?'AI was not allowed for this page.':'The free AI is busy right now. Please ask again in a minute.';
+    }finally{busy=false;go.disabled=false;ctl=null;STAT=null;ROUTE=null}}
+  var _ask3=ask;ask=function(q){var x=String(q||'').trim();if(!x||busy)return _ask3(q);
+    var R=routeFor(x);ROUTE=R;WEBRES=null;
+    if(R.k==='gen'||R.k==='web'){if(DOCS.some(function(d){return d.busy}))R={k:'app'};else{lastQ=x;return askOutside(x,R)}}
+    ROUTE=R;LASTK='app';PENDING_WEB=R.k==='mix'?webFind(R.sq,null,null).catch(function(){return null}):null;
+    return Promise.resolve(_ask3(q)).then(function(v){ROUTE=null;PENDING_WEB=null;return v},function(e){ROUTE=null;PENDING_WEB=null;throw e})};
+  var _mn=modelName;modelName=function(id){if(id==='auto'&&!(window.AS_CONFIG&&window.AS_CONFIG.url))return 'Claude';return _mn(id)};
+  // 🌐 Web: search the web too for the next questions (the app's data never goes out)
+  var wbB=el('button','wsweb');wbB.appendChild(el('i',null,'🌐'));wbB.appendChild(el('span',null,'Web'));wbB.type='button';wbB.title='Also search the web (only your question goes out, never the app’s data)';wbB.setAttribute('aria-pressed','false');
+  wbB.onclick=function(){WEBON=!WEBON;wbB.classList.toggle('on',WEBON);wbB.setAttribute('aria-pressed',WEBON?'true':'false');qi.focus()};
+  crow.insertBefore(wbB,plus.nextSibling);
+  new MutationObserver(function(){wbB.style.display=mode==='ask'?'':'none'}).observe(modes,{attributes:true,subtree:true,attributeFilter:['class']});
+  var _rs=renderSrcs;renderSrcs=function(){_rs();
+    [['General knowledge',1],[WEBAV===false?'Web search':'Web search · '+(WEBAV||'Wikipedia'),WEBAV!==false]].forEach(function(x){var d=el('div','wsrc'+(x[1]?'':' w'));d.appendChild(el('i'));d.appendChild(el('span',null,x[0]));d.appendChild(el('em',null,x[1]?'Live':'Waiting'));srcs.appendChild(d)})};
+  sampleNs().then(async function(s){if(s){var l=null;try{l=s.limits?await s.limits():null}catch(e){}WEBAV=l&&l.webSearch?'Claude':false}else WEBAV='Wikipedia';
+    if(!s&&window.AS_CONFIG&&window.AS_CONFIG.url){try{await loadModels();if(WEBCAP.length)WEBAV='Google'}catch(e){}}renderSrcs()},function(){});
+  renderSrcs();
   function mount(){document.body.appendChild(btn);document.body.appendChild(pn)}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
