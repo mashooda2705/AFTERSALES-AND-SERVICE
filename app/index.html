@@ -1360,10 +1360,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798291429"></script>
-<script src="config.js?v=1798291429"></script>
-<script src="supabase.js?v=1798291429"></script>
-<script src="backend.js?v=1798291429"></script>
+<script src="install.js?v=1798302405"></script>
+<script src="config.js?v=1798302405"></script>
+<script src="supabase.js?v=1798302405"></script>
+<script src="backend.js?v=1798302405"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -6040,7 +6040,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     "3. Then up to 5 short bullets, each with a figure and its month, region or make, key words in **bold**.\n"+
     "4. For comparisons add a small markdown table (up to 8 rows) or one chart block, not both for the same figures. Chart block: ```chart {\"type\":\"bar\",\"title\":\"Income vs target by region, Nov 2026\",\"unit\":\"Rs\",\"labels\":[\"Karachi\",\"Lahore\"],\"values\":[4550000,2100000],\"target\":[4950000,2500000]}``` type is bar for regions, makes or faults; column for months; line for a trend over 4 or more months; donut for shares of a whole. values are plain numbers copied from the app; target is optional with the same count as labels; for two series use \"series\":[{\"name\":\"Yutong\",\"values\":[1,2]},{\"name\":\"Weichai\",\"values\":[3,4]}] instead of values; unit is Rs, %, USD or a count word.\n"+
     "5. Last line of the answer body: ACTION: then the single most important next step, who should do it, and the figure at stake.\n"+
-    "If the user asks for a note, email or message, write it as ready-to-send text and skip rules 2 and 4. For a single claim, bus or customer, use the matching records. Use the DATA BRAIN tables for any month, region or total that is not on screen and the page texts for details. Copy figures exactly; never guess or estimate; if a figure is not recorded, say so. Amounts are PKR unless marked USD. Cash parts is not After-Sales income. Reply in the user's language (English or Roman Urdu).\n"+
+    "If the user asks for a note, email or message, write it as ready-to-send text and skip rules 2 and 4. For a single claim, bus or customer, use the matching records. Use the DATA BRAIN tables for any month, region or total that is not on screen and the page texts for details. Copy figures exactly; never guess or estimate; if a figure is not recorded, say so. Amounts are PKR unless marked USD. Cash parts is not After-Sales income. Reply in the language of the latest question (see the LANGUAGE line).\n"+
     "End with exactly two lines: 'SOURCES: ' and the app page names you used (call the DATA BRAIN 'All months and regions'), separated by ; and 'NEXT: ' and two short follow-up questions separated by |.";
   var RANK=[
     [/fault|problem|issue|failure|defect|kharab|masla/i,['jc-faults','yutong-analysis','weichai-analysis','repeat-faults','root-cause','bus-health']],
@@ -6647,7 +6647,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
   function routeFor(q){var x=String(q||'');
     if(mode!=='ask'||DOCS.some(function(d){return !d.err})||EXPL)return {k:'app'};
     if(/\b(presentation|slides?|deck|ppt|pptx|powerpoint)\b/i.test(x)||(/\b(make|create|generate|draw|design|bana|banao|banaen|banayen)\b/i.test(x)&&/\b(report|pdf|word|docx|document|excel|xlsx|spreadsheet|workbook|sheet|image|picture|photo|poster|infographic|tasveer|banner|graphic|video)\b/i.test(x)))return {k:'app'};
-    var web=WEBON||WEBRX.test(x),app=APPRX.test(x)||(REGRX.test(x)&&!web)||hasId(x),rec='';try{rec=records(x)}catch(e){rec=''}if(rec)app=true;
+    var web=WEBON||WEBRX.test(x),app=APPRX.test(x)||regApp(x)||hasId(x),rec='';try{rec=records(x)}catch(e){rec=''}if(rec)app=true;
     if(app)return web?{k:'mix',sq:scrubQ(webPart(x))}:{k:'app'};
     if(web)return {k:'web',sq:scrubQ(x)};
     if(GENRX.test(x)||((LASTK==='gen'||LASTK==='web')&&x.length<80))return {k:'gen'};
@@ -6658,6 +6658,8 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
   function webPart(q){var c=[];String(q||'').split(/[?!;\n]+|\.(?=\s|$)|\b(?:and also|also|plus|aur|saath hi|as well as)\b/i).forEach(function(x){x=String(x||'').trim();if(x.length<4)return;
       if(WEBRX.test(x)&&APPRX.test(x))x.split(/,/).forEach(function(y){y=y.trim();if(y.length>3)c.push(y)});else c.push(x)});
     var w=c.filter(function(x){return WEBRX.test(x)});if(!w.length)w=c.filter(function(x){return !APPRX.test(x)});return (w.length?w:c).join(' ')||String(q||'')}
+  // a region named in a part of the question that is not a web search ("How did Lahore do? Also diesel price?") is an app question
+  function regApp(x){return String(x||'').split(/[?!;\n]+|\.(?=\s|$)|\b(?:and also|also|plus|aur|saath hi|as well as)\b/i).some(function(c){return c&&REGRX.test(c)&&!WEBRX.test(c)})}
   function scrubQ(q){var s=String(q||''),names=[];
     try{String(records(q)||'').split('\n').forEach(function(l){var m=l.match(/\bcustomer ([^|]+)/i);if(m){var n=m[1].trim();if(n.length>=3&&n!=='–')names.push(n)}})}catch(e){}
     names.forEach(function(n){s=s.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),' ')});
@@ -6674,10 +6676,10 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     "This question is about general After-Sales knowledge (buses, engines, faults, parts, service, warranty practice, workshop work, the bus market), not about the company's own figures, and no app data is given. "+
     "Answer from general knowledge. Never state or guess the company's own figures (income, claims, targets, customers); if the question needs them, say in one line that they are in the app and can be asked about. "+
     "Be honest about uncertainty: say when something depends on the bus or engine model or the manufacturer's manual, and never invent part numbers, prices, dates or specifications. "+
-    "Reply in the user's language (English or Roman Urdu).";
+    "Reply in the language of the latest question (see the LANGUAGE line).";
   var GENFMT="ANSWER FORMAT: first line one headline sentence that answers directly, key words in **bold**. Then up to 6 short bullets, or numbered steps for a procedure. A small markdown table only when comparing. "+
     "When useful, one line starting 'Recommended action:'. No KPI or chart blocks, no SOURCES or SHOW lines. Last line: NEXT: <follow-up question> | <follow-up question>.";
-  function webPrompt(q){return GENSYS+"\nSearch the web for current, factual information to answer this question: "+q+"\n"+GENFMT+" After each fact taken from the web, name its source in brackets, like (Yutong website)."}
+  function webPrompt(q){return GENSYS+"\nSearch the web for current, factual information to answer this question: "+q+"\n"+GENFMT+" After each fact taken from the web, name its source in brackets, like (Yutong website)."+langLine(TQ||q)}
   function snipBlock(w){return (w.snips||[]).map(function(x,i){return '['+(i+1)+'] '+x.title+'\n'+x.text}).join('\n\n')}
   async function wikiFind(q,signal){
     var t=String(q).replace(/\b(what|whats|what's|is|are|was|were|the|a|an|of|for|in|on|to|how|why|does|do|did|explain|tell me about|latest|please|kya|hai|hain|ka|ki|ke|mein|batao|bataen|samjhao|about)\b/gi,' ').replace(/[?!.,"'()]/g,' ').replace(/\s+/g,' ').trim()||q;
@@ -6699,7 +6701,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
         catch(e){if(signal&&signal.aborted)throw e}}}
     try{return await wikiFind(q,signal)}catch(e){if(signal&&signal.aborted)throw e;return null}}
   // the answer for an outside question: general knowledge, or written from the web snippets
-  async function generalAI(q,w,signal,onText){var u=GENSYS+'\n\n'+(w&&w.snips?'WEB RESULTS (from '+w.via+'; not app data). Use them for the facts and name the source title in brackets after each fact. If they do not answer the question, say so in one line, then answer from general knowledge:\n'+snipBlock(w)+'\n\n':'')+'QUESTION: '+q+'\n\n'+GENFMT;
+  async function generalAI(q,w,signal,onText){var u=GENSYS+'\n\n'+(w&&w.snips?'WEB RESULTS (from '+w.via+'; not app data). Use them for the facts and name the source title in brackets after each fact. If they do not answer the question, say so in one line, then answer from general knowledge:\n'+snipBlock(w)+'\n\n':'')+'QUESTION: '+q+'\n\n'+GENFMT+langLine(q);
     var h=hist.slice(-4).map(function(m){return {role:m.role,content:String(m.content||'').slice(0,4000)}}),msgs=h.concat([{role:'user',content:u}]),s=await sampleNs();
     if(s){var o=await s(msgs,{onText:onText?function(x){onText(x.text)}:undefined,signal:signal,cache:false,modelTier:curTier()});lastUsed='Claude';return o.text}
     return await askEdge({task:'general',system:GENSYS,messages:msgs},signal,onText)}
@@ -6735,7 +6737,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     l.content+='\n7. If part of the question needs outside knowledge (how a part or engine works, likely causes of a fault, service practice), you may add one short paragraph that starts with "General knowledge:" after the app answer. Keep it apart: never put outside numbers in the KPI cards, charts or tables, and never present outside knowledge as the company\'s data.';return m};
   async function addWeb(msgs){if(!PENDING_WEB)return;var w=null;try{w=await PENDING_WEB}catch(e){w=null}PENDING_WEB=null;WEBRES=w;if(!w){if(ROUTE)ROUTE.nw=true;return}
     var l=msgs[msgs.length-1];l.content+='\n\nOUTSIDE FINDINGS (from '+(w.via||'the web')+', not from the app):\n'+(w.text?String(w.text).slice(0,6000):snipBlock(w))+
-      '\nUse these only for the outside part of the question, in one paragraph that starts with "From the web:", naming the source in brackets. Never mix web numbers into the app figures, KPI cards, charts or tables.'}
+      '\nUse these only for the outside part of the question, in one paragraph that starts with "From the web:", naming the source in brackets. Never mix web numbers into the app figures, KPI cards, charts or tables.'+langLine(TQ)}
   var _vs=viaSample;viaSample=async function(s,msgs,onText,signal){await addWeb(msgs);return _vs(s,msgs,onText,signal)};
   var _ve=viaEdge;viaEdge=async function(msgs,onText,signal){await addWeb(msgs);return _ve(msgs,onText,signal)};
   var _sf=stepsFor;stepsFor=function(q){var R=ROUTE;
@@ -6765,7 +6767,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
       a.className='aim a e';a.textContent=sig.aborted?'Stopped.':(e&&e.code==='rate_limited')?'Too many questions just now. Try again in a minute.':(e&&e.code==='not_granted')?'AI was not allowed for this page.':'The free AI is busy right now. Please ask again in a minute.';
     }finally{busy=false;go.disabled=false;ctl=null;STAT=null;ROUTE=null}}
   var _ask3=ask;ask=function(q){var x=String(q||'').trim();if(!x||busy)return _ask3(q);
-    var R=routeFor(x);ROUTE=R;WEBRES=null;
+    var R=routeFor(x);ROUTE=R;WEBRES=null;TQ=x;
     if(R.k==='gen'||R.k==='web'){if(DOCS.some(function(d){return d.busy}))R={k:'app'};else{lastQ=x;return askOutside(x,R)}}
     ROUTE=R;LASTK='app';PENDING_WEB=R.k==='mix'?webFind(R.sq,null,null).catch(function(){return null}):null;
     return Promise.resolve(_ask3(q)).then(function(v){ROUTE=null;PENDING_WEB=null;return v},function(e){ROUTE=null;PENDING_WEB=null;throw e})};
@@ -6780,6 +6782,17 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
   sampleNs().then(async function(s){if(s){var l=null;try{l=s.limits?await s.limits():null}catch(e){}WEBAV=l&&l.webSearch?'Claude':false}else WEBAV='Wikipedia';
     if(!s&&window.AS_CONFIG&&window.AS_CONFIG.url){try{await loadModels();if(WEBCAP.length)WEBAV='Google'}catch(e){}}renderSrcs()},function(){});
   renderSrcs();
+  // answers follow the language of the latest question (Mashooda 2026-12-26): English gets English, Roman Urdu gets Roman Urdu
+  var RUW=/^(hai|hain|hay|hy|kya|kia|kiya|kyun|kyon|kyu|kaise|kaisay|kesay|kaisa|kesa|kab|kahan|kidhar|kaun|kon|kis|kisi|kitna|kitni|kitne|ka|ki|ke|ko|se|mein|mien|nahi|nahin|nai|aur|ya|yeh|ye|woh|wo|tha|thi|thay|hoga|hogi|hota|hoti|hua|hui|karo|karen|karein|kren|kar|kr|krna|karna|karte|batao|bataen|bataein|bataiye|btao|samjhao|dikhao|chahiye|chahye|mujhe|humein|hamara|hamari|hamare|apna|apni|apne|wala|wali|wale|sab|abhi|aaj|pichle|pichla|agle|agla|mahine|mahina|saal|zyada|ziada|kam|lekin|magar|phir|bhi|sirf|kuch|koi|kyunke|acha|theek|bohat|bahut|zara|jaldi|jawab|matlab)$/i;
+  function langOf(q){var s=String(q||'');
+    if(/\b(in|mein|me)\s+english\b/i.test(s))return 'en';if(/\b(in|mein|me)\s+(roman\s+)?urdu\b|\broman\s+urdu\b/i.test(s))return 'ru';
+    if(/[\u0600-\u06FF]/.test(s))return 'ur';
+    var w=s.toLowerCase().match(/[a-z']+/g)||[],n=w.filter(function(x){return RUW.test(x)}).length;return (n>=2||(n>=1&&w.length<=6))?'ru':'en'}
+  function langLine(q){var l=langOf(q);
+    return '\n\nLANGUAGE: '+(l==='en'?'The latest question is in English, so write the whole answer in English, even if earlier messages or the app text use Roman Urdu.'
+      :l==='ru'?'The latest question is in Roman Urdu (Urdu written in English letters), so write the answer in Roman Urdu; keep page names, labels and figures as they are.'
+      :'The latest question is in Urdu, so answer in Urdu; keep page names, labels and figures as they are.')}
+  var _b4=build;build=function(q){var m=_b4(q);m[m.length-1].content+=langLine(q);return m};
   function mount(){document.body.appendChild(btn);document.body.appendChild(pn)}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
