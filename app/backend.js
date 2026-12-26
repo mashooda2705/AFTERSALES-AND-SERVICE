@@ -22,7 +22,8 @@ const css=`#asGate{position:fixed;inset:0;z-index:2147483000;display:grid;place-
 #asGate .msg{min-height:20px;margin:10px 0 0;font-size:13.5px}#asGate .msg.e{color:#c0392b}#asGate .msg.o{color:#1f7a45}
 #asGate .files{font-size:13px;color:#6b6475;margin:4px 0 10px}
 .asUser{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#4a4453}
-body.as-viewer :is(${['mrm-entry','claims-entry','claims-upload','jc-upload','approvals','settings'].map(k=>`#nav a[href="#${k}"]`)},#view .rowact,#view [data-jct],#view [data-ced]){display:none!important}`;
+body.as-viewer :is(${['mrm-entry','claims-entry','claims-upload','jc-upload','approvals','settings'].map(k=>`#nav a[href="#${k}"]`)},#view .rowact,#view [data-jct],#view [data-ced]),
+body.as-up :is(${['mrm-entry','jc-upload','approvals','settings'].map(k=>`#nav a[href="#${k}"]`)},#view .rowact,#view [data-jct],#view [data-ced]){display:none!important}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const BUS='<svg width="46" height="30" viewBox="0 0 46 30" aria-hidden="true"><rect x="1" y="3" width="44" height="20" rx="4" fill="#173f50"/><rect x="4" y="6" width="8" height="7" rx="1" fill="#fff"/><rect x="14" y="6" width="8" height="7" rx="1" fill="#fff"/><rect x="24" y="6" width="8" height="7" rx="1" fill="#fff"/><rect x="34" y="6" width="8" height="10" rx="1" fill="#dfeef4"/><circle cx="11" cy="24" r="4" fill="#2c2735"/><circle cx="35" cy="24" r="4" fill="#2c2735"/></svg>';
 let gate=null;
@@ -30,11 +31,12 @@ function shell(inner){if(!gate){gate=document.createElement('div');gate.id='asGa
   gate.innerHTML=`<div class="gc"><div class="gb">${BUS}<div><b>Bus After-Sales</b><span>Bus Division · Yutong</span></div></div>${inner}</div>`;return gate}
 const closeGate=()=>{if(gate){gate.remove();gate=null}};
 /* Two shared logins. The passwords live only in Supabase (Authentication > Users); which account opens decides what the database allows. */
-const EDIT='edit@mashooda2705.github.io',VIEW='view@mashooda2705.github.io';
+const EDIT='edit@mashooda2705.github.io',VIEW='view@mashooda2705.github.io',YUT='yutong@mashooda2705.github.io',WEI='weichai@mashooda2705.github.io';
+const order=()=>{const A=[EDIT,VIEW,YUT,WEI],l=localStorage.getItem('asLast');return A.includes(l)?[l,...A.filter(x=>x!==l)]:A};
 function loginForm(){return new Promise(res=>{const g=shell(`<h2>Sign in</h2><form id="gF" novalidate><label>Password<input type="password" id="gP" autocomplete="current-password" required></label><button class="p" id="gB">Open</button></form><p class="msg" id="gM" role="alert"></p>`);
   const M=g.querySelector('#gM'),B=g.querySelector('#gB'),P=g.querySelector('#gP');P.focus();
   g.querySelector('#gF').onsubmit=async e=>{e.preventDefault();const password=P.value;if(!password)return;B.disabled=true;M.className='msg';M.textContent='';let err;
-    for(const email of [EDIT,VIEW]){const {data,error}=await sb.auth.signInWithPassword({email,password});if(!error)return res(data.session);err=error;if(!/invalid/i.test(error.message))break}
+    for(const email of order()){const {data,error}=await sb.auth.signInWithPassword({email,password});if(!error){localStorage.setItem('asLast',email);return res(data.session)}err=error;if(!/invalid/i.test(error.message))break}
     B.disabled=false;M.className='msg e';M.textContent=/invalid/i.test(err.message)?'Wrong password.':err.status===429?'Too many tries. Wait a few minutes.':'Could not connect. Try again.';P.select()}})}
 const signOut=()=>sb.auth.signOut({scope:'local'}); // local: the account is shared, so other people stay signed in
 function stop(title,text,withOut=true){const g=shell(`<h2>${esc(title)}</h2><p>${esc(text)}</p>${withOut?'<button class="p" id="gO">Sign out</button>':''}`);
@@ -62,7 +64,8 @@ const READY=(async()=>{
     const r=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();p=r.data;
     if(r.error)await stop('Could not connect','Check the internet and reload the page.',false);
     if(!p||!p.active)await stop('Sign in again','The password was changed.')}
-  PROF=p;document.body.classList.toggle('as-viewer',p.role==='viewer');
+  PROF=p;if(p.role==='uploader')UID=p.id;window.AS_MAKE=p.role==='uploader'?p.make:'';document.body.classList.toggle('as-viewer',p.role==='viewer');document.body.classList.toggle('as-up',p.role==='uploader');
+  if(p.role==='uploader'&&!['Yutong','Weichai'].includes(p.make))await stop('Not ready yet','Head office has not finished setting up this password.');
   let d=await baseData();
   if(new URLSearchParams(location.search).has('load')&&p.role==='admin'){const nd=await loader(true);if(nd)d=nd}
   if(!d){if(p.role!=='admin')await stop('Not ready yet','Head office has not loaded the data yet.');d=await loader(false)}
@@ -70,9 +73,9 @@ const READY=(async()=>{
 READY.catch(e=>{console.warn(e);stop('Could not connect','Check the internet and reload the page.',false)});
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload()});
 function addUserBar(){const t=()=>document.querySelector('.tools')||document.querySelector('.row1');const add=()=>{const h=t();if(!h){setTimeout(add,200);return}
-  const s=document.createElement('span');s.className='asUser';s.innerHTML=`<span>${PROF.role==='admin'?'Can edit':'View only'}</span><button class="btn sm" id="asOut">Sign out</button>`;h.appendChild(s);
+  const s=document.createElement('span');s.className='asUser';s.innerHTML=`<span>${PROF.role==='admin'?'Can edit':PROF.role==='uploader'?PROF.make+' claims':'View only'}</span><button class="btn sm" id="asOut">Sign out</button>`;h.appendChild(s);
   s.querySelector('#asOut').onclick=signOut};add();
-  const off=()=>{if(PROF.role==='viewer'&&/^#(mrm-entry|claims-entry|claims-upload|jc-upload|approvals|settings)$/.test(location.hash))location.hash='home'};addEventListener('hashchange',off);off()}
+  const off=()=>{if((PROF.role==='viewer'?/^#(mrm-entry|claims-entry|claims-upload|jc-upload|approvals|settings)$/:PROF.role==='uploader'?/^#(mrm-entry|jc-upload|approvals|settings)$/:/^$/).test(location.hash))location.hash='home'};addEventListener('hashchange',off);off()}
 
 /* ---------- workbook figures come from the database ---------- */
 const of=window.fetch.bind(window),json=d=>new Response(JSON.stringify(d),{status:200,headers:{'content-type':'application/json'}});
