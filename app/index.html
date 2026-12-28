@@ -1362,10 +1362,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798455953"></script>
-<script src="config.js?v=1798455953"></script>
-<script src="supabase.js?v=1798455953"></script>
-<script src="backend.js?v=1798455953"></script>
+<script src="install.js?v=1798457152"></script>
+<script src="config.js?v=1798457152"></script>
+<script src="supabase.js?v=1798457152"></script>
+<script src="backend.js?v=1798457152"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2597,7 +2597,7 @@ renderNav=function(){
 };
 VIEWS.home=()=>{$('#sub').textContent='';
   const card=s=>{const pages=s.groups.flatMap(g=>g[1]).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
-    return `<a class="seccard" href="#${pages[0][0]}" data-sec="${s.k}"><span class="sic">${icon(s.ic)}</span><b>${esc(s.name)}</b><span class="sl">${pages.slice(0,5).map(p=>esc(p[1])).join(' · ')}</span></a>`};
+    return `<a class="seccard" href="#${pages[0][0]}" data-sec="${s.k}"><span class="sic">${icon(s.ic)}</span><b>${esc(s.name)}</b><span class="sl">${pages.slice(0,s.k==='claims'?6:5).map(p=>esc(p[1])).join(' · ')}</span></a>`};
   return `<div class="secgrid">${SECS.map(card).join('')}</div>`};
 AFTER.home=()=>document.querySelectorAll('[data-sec]').forEach(a=>a.addEventListener('click',()=>{SEC=a.dataset.sec;sessionStorage.setItem('asSec',SEC)}));
 if(!location.hash)history.replaceState(null,'','#home');
@@ -3445,19 +3445,20 @@ async function pdfLib(){if(window.pdfjsLib)return window.pdfjsLib;const v='3.11.
 async function pdfLines(pdf){const out=[];for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),tc=await pg.getTextContent(),rows=[];
   tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=it.transform[5],x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r){r={y,c:[]};rows.push(r)}r.c.push({x,s:it.str})});
   rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.c.sort((a,b)=>a.x-b.x).map(c=>c.s).join(' ').replace(/\s+/g,' ').trim()))}return out}
-const IDRE=/\b(KC\s?\d{9,10}|SR\s?\d{9}|IFA\d{8,14})\b/i,NUMS=/-?\d{1,3}(?:,\d{3})*(?:\.\d+)?|-?\d+(?:\.\d+)?/g;
+const IDRE=/\b(KC\s?\d{9,10}|SR\s?\d{9}|HWYG\s?\d{12}|IFA\d{8,14})\b/i,NUMS=/-?\d{1,3}(?:,\d{3})*(?:\.\d+)?|-?\d+(?:\.\d+)?/g;
+const noMake=R=>R.some(r=>/^HWYG/.test(r.no))?'Yuchai':R.some(r=>/^SR/.test(r.no))?'Weichai':R.some(r=>/^KC/.test(r.no))?'Yutong':null;
 function parseInvText(lines){const rows=[];let no=null,date=null,total=null;
   for(const ln of lines){if(!no){const m=ln.match(/\b(CBGJS\d{6,}|JS\d{9})\b/);if(m)no=m[1]}if(!date){const m=ln.match(/\b(20\d\d-\d\d-\d\d)\b/);if(m)date=m[1]}
     const id=ln.match(IDRE);if(id){const after=ln.slice(id.index+id[0].length),ns=(after.match(NUMS)||[]).map(s=>parseFloat(s.replace(/,/g,''))).filter(v=>isFinite(v));const dec=(after.match(NUMS)||[]).filter(s=>/\.\d{1,2}$/.test(s));
       const amt=dec.length?parseFloat(dec[dec.length-1].replace(/,/g,'')):ns.length?ns[ns.length-1]:null;rows.push({no:id[1].replace(/\s/g,'').toUpperCase(),amt});continue}
     if(/^\s*(grand\s+)?total\b/i.test(ln)&&!/total\s*(fee|price|amount\s*of)|totally/i.test(ln)){const ns=(ln.match(NUMS)||[]).filter(s=>/\./.test(s));if(ns.length)total=parseFloat(ns[ns.length-1].replace(/,/g,''))}}
   const seen={},R=rows.filter(r=>{const k=r.no+'|'+r.amt;if(seen[k])return false;seen[k]=1;return true});
-  return {no,date,total,rows:R,make:R.some(r=>/^SR/.test(r.no))?'Weichai':R.some(r=>/^KC/.test(r.no))?'Yutong':null,how:'Read from the PDF text'}}
+  return {no,date,total,rows:R,make:noMake(R),how:'Read from the PDF text'}}
 async function toJpeg(src,w0,h0){const sc=Math.min(1,1700/w0),cv=document.createElement('canvas');cv.width=Math.round(w0*sc);cv.height=Math.round(h0*sc);const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.drawImage(src,0,0,cv.width,cv.height);
   const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.82));cv.width=cv.height=0;return b}
 async function pdfImages(pdf,max){const out=[];for(let i=1;i<=Math.min(pdf.numPages,max);i++){const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(2.4,1700/v0.width)});
   const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;out.push(await new Promise(r=>cv.toBlob(r,'image/jpeg',.82)));cv.width=cv.height=0;IR.msg='Preparing page '+i+' of '+Math.min(pdf.numPages,max)+'…';irMsg()}return out}
-const INVP='These pictures are pages of a warranty settlement document sent to Master Motor by Yutong (bus maker, claim numbers start KC) or Weichai (engine maker, claim numbers start SR). Read every claim row on these pages. Reply with ONLY one JSON object: {"make":"Yutong or Weichai","no":"invoice or statement number","date":"YYYY-MM-DD","currency":"USD","total":0,"rows":[{"claimNo":"KC...","amount":0}]}. amount is the row\'s total in USD as a plain number (use the Total column when there are several). total is the grand total of the whole document if it is on these pages, else null. Copy claim numbers exactly. If a page has no claim rows, return "rows":[]. Never invent rows or numbers.';
+const INVP='These pictures are pages of a warranty settlement document sent to Master Motor by Yutong (bus maker, claim numbers start KC), Weichai (engine maker, claim numbers start SR) or Yuchai (engine maker, claim numbers start HWYG). Read every claim row on these pages. Reply with ONLY one JSON object: {"make":"Yutong, Weichai or Yuchai","no":"invoice or statement number","date":"YYYY-MM-DD","currency":"USD","total":0,"rows":[{"claimNo":"KC...","amount":0}]}. amount is the row\'s total in USD as a plain number (use the Total column when there are several). total is the grand total of the whole document if it is on these pages, else null. Copy claim numbers exactly. If a page has no claim rows, return "rows":[]. Never invent rows or numbers.';
 async function readInvoice(file){const ai=AIX();let lines=[],pdf=null,imgs=[];
   if(/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)){const lib=await pdfLib();IR.msg='Opening the PDF…';irMsg();pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;lines=await pdfLines(pdf);
     const t=parseInvText(lines);if(t.rows.length)return t;IR.msg='This is a scanned PDF. Preparing pages for AI…';irMsg();imgs=await pdfImages(pdf,15)}
@@ -3468,10 +3469,10 @@ async function readInvoice(file){const ai=AIX();let lines=[],pdf=null,imgs=[];
   for(let i=0;i<imgs.length;i+=step){IR.msg='AI is reading pages '+(i+1)+'–'+Math.min(imgs.length,i+step)+' of '+imgs.length+'…';irMsg();
     let o=null;for(let t=0;t<2&&!o;t++){try{o=ai.json(await ai.vision(imgs.slice(i,i+step),INVP))}catch(e){if(/redeploy|not set up|not available/i.test(e.message||''))throw e;o=null}}
     if(!o)continue;res.no=res.no||(o.no?String(o.no).trim():null);res.date=res.date||(/^20\d\d-\d\d-\d\d$/.test(o.date||'')?o.date:null);if(o.total!=null&&isFinite(parseFloat(o.total)))res.total=parseFloat(String(o.total).replace(/,/g,''));
-    res.make=res.make||(/weichai/i.test(o.make||'')?'Weichai':/yutong/i.test(o.make||'')?'Yutong':null);
-    (Array.isArray(o.rows)?o.rows:[]).forEach(r=>{const no=String(r&&r.claimNo||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const a=parseFloat(String(r&&r.amount).replace(/[^0-9.\-]/g,''));if(/^(KC\d{9,10}|SR\d{9}|IFA\d{8,14})$/.test(no))res.rows.push({no,amt:isFinite(a)?a:null})})}
+    res.make=res.make||(MAKES.find(m=>new RegExp(m,'i').test(o.make||''))||null);
+    (Array.isArray(o.rows)?o.rows:[]).forEach(r=>{const no=String(r&&r.claimNo||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const a=parseFloat(String(r&&r.amount).replace(/[^0-9.\-]/g,''));if(/^(KC\d{9,10}|SR\d{9}|HWYG\d{12}|IFA\d{8,14})$/.test(no))res.rows.push({no,amt:isFinite(a)?a:null})})}
   const seen={};res.rows=res.rows.filter(r=>{const k=r.no+'|'+r.amt;if(seen[k])return false;seen[k]=1;return true});
-  if(!res.make)res.make=res.rows.some(r=>/^SR/.test(r.no))?'Weichai':'Yutong';if(!res.rows.length)throw new Error('The AI could not read claim rows from this file. Try a clearer scan, or try again in a minute.');return res}
+  if(!res.make)res.make=noMake(res.rows)||'Yutong';if(!res.rows.length)throw new Error('The AI could not read claim rows from this file. Try a clearer scan, or try again in a minute.');return res}
 function matchInv(r){const C=cidx(),prev={};for(const s of allSettlements())if(s.stmt&&s.stmt.claims)for(const [no] of s.stmt.claims)prev[String(no).toUpperCase()]=s.stmt.no;
   r.rows.forEach(x=>{const c=C.get(x.no);x.c=c||null;x.app=c?num(c.total):null;
     x.res=/^IFA/.test(x.no)?'Adjustment':!c?'Not in the app':(prev[x.no]&&r.no&&prev[x.no]!==r.no)?'Also in '+prev[x.no]:!x.app?'Matched, no amount in app':(x.amt!=null&&Math.abs(x.app-x.amt)>1)?'Amount differs':'Matched'});
@@ -3480,7 +3481,7 @@ function matchInv(r){const C=cidx(),prev={};for(const s of allSettlements())if(s
 const irCls=t=>/^Matched/.test(t)?'ok':t==='Adjustment'?'na':/^Also/.test(t)||t==='Amount differs'?'am':'bad';
 function irMsg(){const m=document.getElementById('irMsg');if(m)m.textContent=IR.msg}
 VIEWS['invoice-reader']=()=>{$('#sub').textContent='';CIDX=cidx();const r=IR.res,cnt=t=>r?r.rows.filter(x=>t instanceof RegExp?t.test(x.res):x.res===t).length:0;
-  return `<div class="panel"><h3>Read a settlement invoice</h3><div class="frow airdz"><label class="btn pri">${icon('scan')}Choose PDF or picture<input id="irF" type="file" accept=".pdf,image/*" hidden></label><span id="irMsg" class="note">${esc(IR.msg||'Yutong invoices and Weichai statements')}</span></div></div>
+  return `<div class="panel"><h3>Read a settlement invoice</h3><div class="frow airdz"><label class="btn pri">${icon('scan')}Choose PDF or picture<input id="irF" type="file" accept=".pdf,image/*" hidden></label><span id="irMsg" class="note">${esc(IR.msg||'Yutong invoices, Weichai and Yuchai statements')}</span></div></div>
   ${r?`<div class="grid g4">${kpiS('Claims listed','receipt','#173f50',fmtN(r.rows.length),[r.make,r.no,r.date].filter(Boolean).join(' · '))}${kpiS('Matched','check','#1f9d55',fmtN(cnt(/^Matched/)),'')}${kpiS('Amount differs','coins','#ff9a3c',fmtN(cnt('Amount differs')+cnt(/^Also/)),'')}${kpiS('Not in the app','shield','#d93b30',fmtN(cnt('Not in the app')),cnt('Adjustment')?cnt('Adjustment')+' adjustments':'')}</div>
   <div class="panel"><h3>${esc((r.make||'')+' '+(r.no||'invoice'))}</h3><div class="frow"><span class="chip ${r.total==null?'na':Math.abs(r.total-r.sum)<=1?'ok':'am'}">${r.total==null?'Rows add up to '+esc(rsU(r.sum)):Math.abs(r.total-r.sum)<=1?'Rows add up to the total '+esc(rsU(r.total)):'Rows add up to '+esc(rsU(r.sum))+', total says '+esc(rsU(r.total))}</span><span class="note">${esc(r.how)}</span>${r.apNot?`<span class="chip na">${fmtN(r.apNot)} approved ${esc(r.make)} claims are not on any statement yet</span>`:''}</div>
   <div class="frow"><button class="btn sm" id="irXl">Download Excel</button>${r.saved?`<span class="chip ok">Already saved as the ${esc(r.saved.make)} ${esc(mShort(r.saved.month))} settlement</span>`:(ME.admin&&db?`<label class="note">Month <input id="irM" type="month" value="${esc((r.date||'').slice(0,7))}"></label><label class="note">Received Rs <input id="irP" type="number" min="0" step="0.01" placeholder="PKR"></label><button class="btn sm pri" id="irSave">Save as settlement</button>`:'')}</div>
@@ -4186,9 +4187,9 @@ function ppSlides(m){const X=ppData(m),{a,t1,t,fy}=X.all,M=v=>v==null?'–':(v/1
   /* 7 to 11 */X.R.slice().sort().forEach(r=>{const D=X.by[r],L=page('Region: '+r,r+': Full Performance Breakdown','YTD  |  '+rg),tg=g(D.t,'overall'),v=D.a.overall-(tg||0),p=P(D.a.overall,tg);
     card(L,.5,1.5,2.97,1.85,'Profit / (loss) vs YTD',(v<0?'-':'+')+'Rs '+M(Math.abs(v))+'M','Income '+M(D.a.overall)+'M vs target '+M(tg)+'M',p,22);card(L,3.62,1.5,2.97,1.85,'Income YTD',pc(p),'Achieved '+M(D.a.overall)+'M  |  Target '+M(tg)+'M',p,22);card(L,6.74,1.5,2.97,1.85,'Productivity',pc(D.a.prod),'Vehicles YTD: '+N(D.a.veh)+' of '+N(D.t.vehicles)+' target',undefined,22);card(L,9.86,1.5,2.97,1.85,'Income % of full year',pc(P(D.a.overall,g(D.fy,'overall'))),'Full-year target '+M(g(D.fy,'overall'))+'M',undefined,22);
     L.push(tab(.5,3.55,12.33,[3,1.5,1.5,1.55,1.6,1.6,1.58],[H7,tr(D,'Total income','overall','overall'),tr(D,'Labour (cash + warranty)','labour','labour'),tr(D,'Cash labour','cashLabour','cashLabour',1),tr(D,'Warranty labour','wLabour','wLabour',1),tr(D,'Parts (warranty)','parts','parts'),tr(D,'Warranty (labour + parts)','warranty','warranty'),tr(D,'Cash (cash labour)','cash','cash'),tr(D,'Vehicles (units)','veh','vehicles')],{rh:.36,z:12}))});
-  /* 12 */{const L=page('Warranty settlements','Warranty Settlements: Yutong and Weichai','YTD  |  '+rg),U=v=>v?'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'–',K=v=>v?'Rs '+fmtN(Math.round(v)):'–',sum=(L,k)=>L.reduce((s,x)=>s+num(x[k]),0);let odd=0;
-    ['Yutong','Weichai'].forEach((mk,i)=>{const A=X.set.filter(s=>s.make===mk);L.push(tab(.5+i*6.27,1.5,6.06,[1.2,1.6,1.5,1.76],[[mk,'Date','USD','PKR'],...X.ms.map(m=>{const s=A.filter(x=>x.month===m),d=s.map(x=>x.date).filter(Boolean),o=d.some(x=>x.slice(0,7)<m);if(o)odd=1;return [MN[+m.slice(5)-1],s.length?(d.map(dShow).join(', ')||'–')+(o?' *':''):'Not recorded',U(sum(s,'usd')),K(sum(s,'pkr'))]}),[{s:'Total',b:1},'',{s:U(sum(A,'usd')),b:1},{s:K(sum(A,'pkr')),b:1}]],{rh:X.n>8?.27:.38,z:X.n>8?10:12}))});
-    const now=X.set.filter(s=>s.month===m),mk=k=>now.filter(s=>s.make===k).length;card(L,.5,5.25,3.9,1.35,'Overall settled',K(sum(X.set,'pkr')),U(sum(X.set,'usd'))+' in total');card(L,4.6,5.25,3.9,1.35,'Settled in '+ML,K(sum(now,'pkr')),now.length?(mk('Yutong')&&mk('Weichai')?'Yutong and Weichai':mk('Yutong')?'Yutong only':'Weichai only'):'No settlement recorded');if(odd)L.push(T(8.8,5.3,4,.6,'* The date is before the month of its row. Please confirm it before presenting.',{z:10,i:1,c:PX.gr}))}
+  /* 12 */{const L=page('Warranty settlements','Warranty Settlements: Yutong, Weichai and Yuchai','YTD  |  '+rg),U=v=>v?'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'–',K=v=>v?'Rs '+fmtN(Math.round(v)):'–',sum=(L,k)=>L.reduce((s,x)=>s+num(x[k]),0);let odd=0;
+    MAKES.forEach((mk,i)=>{const A=X.set.filter(s=>s.make===mk);L.push(tab(.5+i*4.165,1.5,4,[.62,1.18,1,1.2],[[mk,'Date','USD','PKR'],...X.ms.map(m=>{const s=A.filter(x=>x.month===m),d=s.map(x=>x.date).filter(Boolean),o=d.some(x=>x.slice(0,7)<m);if(o)odd=1;return [MN[+m.slice(5)-1],s.length?(d.map(dShow).join(', ')||'–')+(o?' *':''):'Not recorded',U(sum(s,'usd')),K(sum(s,'pkr'))]}),[{s:'Total',b:1},'',{s:U(sum(A,'usd')),b:1},{s:K(sum(A,'pkr')),b:1}]],{rh:X.n>8?.27:.38,z:X.n>8?9:10}))});
+    const now=X.set.filter(s=>s.month===m),mk=k=>now.filter(s=>s.make===k).length;card(L,.5,5.25,3.9,1.35,'Overall settled',K(sum(X.set,'pkr')),U(sum(X.set,'usd'))+' in total');card(L,4.6,5.25,3.9,1.35,'Settled in '+ML,K(sum(now,'pkr')),now.length?((l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]+' only')(MAKES.filter(mk))):'No settlement recorded');if(odd)L.push(T(8.8,5.3,4,.6,'* The date is before the month of its row. Please confirm it before presenting.',{z:10,i:1,c:PX.gr}))}
   /* 13 */S.push([{k:'bg',c:PX.gr},{k:'o',x:9.6,y:1.2,w:3.2,h:3.2,c:PX.or},T(.8,2.4,8,1,'Thank You',{z:48,b:1,c:PX.wh}),T(.8,3.5,8,.4,'After Sales  |  '+ML,{z:18,c:PX.bg}),T(.8,4,8,.4,'Master Motor Corporation Ltd  |  Yutong Bus Division',{z:13,c:PX.bg})]);return S}
 /* preview: 13.33 x 7.5 inch drawn as SVG and HTML, scaled by the slide's own width */
 function ppSvg(L){const I=96,W=13.333*I,H=7.5*I,tw=(s,z)=>String(s).length*z*.68,cell=c=>typeof c==='object'?c:{s:c},txt=(x,y,s,z,c,o={})=>`<text x="${x*I}" y="${y*I}" style="font-size:${(z*1.333).toFixed(1)}px;fill:#${c};${o.b?'font-weight:700':'font-weight:400'}" ${o.i?'font-style="italic"':''} text-anchor="${o.a==='r'?'end':o.a==='c'?'middle':'start'}" ${o.sp?'letter-spacing="1"':''}>${esc(s)}</text>`;let o='',bg='FFFFFF';
@@ -4475,7 +4476,7 @@ const HOW={
  'bus-health':['Buses at risk of another breakdown, from their claims.',['Choose the region, or search by VIN or customer.','Tap High or Medium to see the buses to check first.','Tap a bus to see its history.']],
  'root-cause':['Which faults to investigate, and why they repeat.',['Look at the rising faults first.','Tap a fault group, then a fault, to see its claims.'],['Write the corrective action, the person and the date, then save.']],
  'claim-check':['Finds mistakes and gaps in the claims.',['Tap a problem, such as Missing information.','Tap a claim number to see it, or press Download Excel for the full list.']],
- 'invoice-reader':['Reads a Yutong or Weichai settlement invoice and compares it with the claims.',['Press Choose PDF or picture and wait for the result.','Check the claims marked as different or not found.'],['Choose the month and save it as a settlement.']],
+ 'invoice-reader':['Reads a Yutong, Weichai or Yuchai settlement invoice and compares it with the claims.',['Press Choose PDF or picture and wait for the result.','Check the claims marked as different or not found.'],['Choose the month and save it as a settlement.']],
  simulator:['Try a change and see the result for the year.',['Choose the region and move the sliders.','Outcome shows the new year-end income.','Nothing is saved. Press Reset to start again.']],
  meeting:['Prepares a meeting: agenda, figures and decisions.',['Choose the month and region.','Press Prepare with AI for a written summary.','Press PowerPoint or PDF to download it.']],
  'work-list':['Work given to people, with a due date.',['Late work is at the top.','Tap a person to see only their work.'],['Press New work, or Give beside a suggestion. Choose the person and the date.','Press WhatsApp to send it, and Done when it is finished.']],
@@ -4563,7 +4564,7 @@ jcLoad();
 
 })();
 /* ===== Layout (Haya 2026-12-21): MRM approvals only; claims tracker, settlement tracker, parts awaited, warranty finance removed;
-   tracking and critical data moved onto the Yutong and Weichai claims data pages, where claims are approved ===== */
+   tracking and critical data moved onto the claims data pages, where claims are approved ===== */
 (()=>{
 const GONE=['claims-tracker','settlement-tracker','parts-awaited','warranty-finance'],HIDE=['critical-cases'];
 SECS.forEach(s=>{s.groups.forEach(g=>{g[1]=g[1].filter(([k])=>!GONE.includes(k)&&!HIDE.includes(k)&&!(s.k==='claims'&&k==='approvals'))});s.groups=s.groups.filter(g=>g[1].length)});
@@ -6062,7 +6063,8 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     [/follow|today|pending|overdue|critical|urgent|attention|action/i,['critical-cases','parts-awaited','claims-tracker','settlement-tracker','approvals']],
     [/settle|payment|paid|received|finance|invoice|outstanding/i,['warranty-finance','settlements','settlement-tracker']],
     [/yuchai/i,['yuchai','yuchai-analysis']],
-    [/weichai|engine/i,['weichai','weichai-analysis']],
+    [/weichai/i,['weichai','weichai-analysis']],
+    [/engine/i,['weichai','yuchai','weichai-analysis','yuchai-analysis']],
     [/yutong|claim|warranty|cmi|repair/i,['warranty','claims-tracker']],
     [/productiv|man.?hour|technician/i,['productivity']],
     [/forecast|year.?end|projection/i,['forecast']],
@@ -6123,7 +6125,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
       if(t){var a=colIdx(t,/ach/i);sortRows(t,a).slice(0,6).forEach(function(r){L.push(rowLine(t.columns,r,3))})}
       else if(rg)rg.groups.forEach(function(g){L=L.concat(groupLines(g))})}
     else if(/note|manager|email|memo/i.test(q)){head='After-Sales update'+(filterLine()?' ('+filterLine()+')':'')+':';
-      ['overview','warranty','weichai','critical-cases'].forEach(function(k,n){if(by[k])by[k].kpis.slice(0,n?2:4).forEach(function(x){L.push(kpiLine(x))})})}
+      ['overview','warranty','weichai','yuchai','critical-cases'].forEach(function(k,n){if(by[k])by[k].kpis.slice(0,n?2:4).forEach(function(x){L.push(kpiLine(x))})})}
     if(!L.length){var fs=pickFacts(q,2);if(!fs.length)return '';head=fs[0].title+(filterLine()?' ('+filterLine()+')':'')+':';
       fs.forEach(function(f,n){f.kpis.slice(0,n?3:6).forEach(function(k){L.push(kpiLine(k))});L=L.concat(bulletsFrom(f).slice(0,n?2:4))})}
     return L.length?head+'\n'+L.slice(0,10).map(function(x){return '\u2022 '+x}).join('\n'):'';
@@ -6200,20 +6202,21 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     "If the user asks for a note, email or message, write it as ready-to-send text and skip rules 2 and 4. For a single claim, bus or customer, use the matching records. Use the DATA BRAIN tables for any month, region or total that is not on screen and the page texts for details. Copy figures exactly; never guess or estimate; if a figure is not recorded, say so. Amounts are PKR unless marked USD. Cash parts is not After-Sales income. Reply in the language of the latest question (see the LANGUAGE line).\n"+
     "End with exactly two lines: 'SOURCES: ' and the app page names you used (call the DATA BRAIN 'All months and regions'), separated by ; and 'NEXT: ' and two short follow-up questions separated by |.";
   var RANK=[
-    [/fault|problem|issue|failure|defect|kharab|masla/i,['jc-faults','yutong-analysis','weichai-analysis','repeat-faults','root-cause','bus-health']],
+    [/fault|problem|issue|failure|defect|kharab|masla/i,['jc-faults','yutong-analysis','weichai-analysis','yuchai-analysis','repeat-faults','root-cause','bus-health']],
     [/repeat|again|dobara/i,['repeat-faults','bus-health','root-cause']],
-    [/follow|today|pending|overdue|critical|urgent|attention|action|alert|aaj/i,['ai-center','critical-cases','yutong-claims','weichai-claims','leakage','approvals','claim-check']],
-    [/settle|payment|paid|receiv|finance|invoice|outstanding|leak|recover|money|paisa/i,['settlements','leakage','warranty','weichai']],
+    [/follow|today|pending|overdue|critical|urgent|attention|action|alert|aaj/i,['ai-center','critical-cases','yutong-claims','weichai-claims','yuchai-claims','leakage','approvals','claim-check']],
+    [/settle|payment|paid|receiv|finance|invoice|outstanding|leak|recover|money|paisa/i,['settlements','leakage','warranty','weichai','yuchai']],
     [/yuchai/i,['yuchai','yuchai-analysis','yuchai-claims']],
-    [/weichai|engine/i,['weichai','weichai-analysis','weichai-claims']],
-    [/yutong|claim|warranty|cmi|repair|reject|approv|preserv/i,['warranty','yutong-claims','weichai','weichai-claims','critical-cases']],
+    [/weichai/i,['weichai','weichai-analysis','weichai-claims']],
+    [/engine/i,['weichai','yuchai','weichai-analysis','yuchai-analysis']],
+    [/yutong|claim|warranty|cmi|repair|reject|approv|preserv/i,['warranty','weichai','yuchai','yutong-claims','weichai-claims','yuchai-claims','critical-cases']],
     [/productiv|man.?hour|technician/i,['productivity','scorecard']],
     [/forecast|year.?end|projection|next month|predict/i,['forecast','simulator']],
     [/bus|vin|chassis|vehicle|fleet|gari/i,['chassis','bus-health','jc-analysis','overview']],
     [/contact|call|customer|service due|invite|visit|next service/i,['contact','chassis']],
     [/mrm|income|target|cash|labour|labor|parts|job.?card|executive|overview|revenue|dashboard|performance|kamai/i,['overview','regions','productivity','scorecard','report','jc-analysis']],
     [/region|compare|karachi|lahore|islamabad|peshawar|multan|scorecard|rank|best|worst/i,['regions','scorecard','overview']],
-    [/note|manager|update|summary|overall|monthly|review|brief|meeting/i,['overview','warranty','weichai','ai-center','meeting']]];
+    [/note|manager|update|summary|overall|monthly|review|brief|meeting/i,['overview','warranty','weichai','yuchai','ai-center','meeting']]];
   var APPC={k:'',t:0,pages:null};
   function appPages(){
     var A=window.__AS;if(!A||!A.pages)return [];
