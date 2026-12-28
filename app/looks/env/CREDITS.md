@@ -30,7 +30,8 @@ Files are in looks/env/ (<name>.jpg full size, -m phones, -t thumbnails). Shown 
 | women.jpg | women | Amit Chattopadhyay, CC BY 2.0 | https://www.flickr.com/photos/amitchat/4542863246 |
 | health.jpg | health | Donnie Nunley, CC BY 2.0 | https://www.flickr.com/photos/dbnunley/8384340359 |
 | bluemarble.jpg | earth, solstice, spaceday | NASA | https://images.nasa.gov/details/as17-148-22727 |
-| cricket.jpg | cricket, football | wonker, CC BY 2.0 | https://www.flickr.com/photos/wonker/12285782066 |
+| cricketground.jpg | cricket | Tourism Victoria, CC BY 2.0 (Melbourne Cricket Ground, Cricket World Cup 2015) | https://www.flickr.com/photos/visitmelbourne/15999598503 |
+| cricket.jpg | football | wonker, CC BY 2.0 | https://www.flickr.com/photos/wonker/12285782066 |
 | space.jpg | science, meteor | Zexsen Xie, CC BY 2.0 | https://www.flickr.com/photos/zexsenxiephotography/13962771565 |
 | stars.jpg | stars | Post Memes, CC BY 2.0 | https://www.flickr.com/photos/postmemes/15905427470 |
 | moon.jpg | moon | Rachel Kramer, CC BY 2.0 | https://www.flickr.com/photos/rkramer62/14408695072 |
