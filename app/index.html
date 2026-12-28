@@ -1362,10 +1362,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798459958"></script>
-<script src="config.js?v=1798459958"></script>
-<script src="supabase.js?v=1798459958"></script>
-<script src="backend.js?v=1798459958"></script>
+<script src="install.js?v=1798463916"></script>
+<script src="config.js?v=1798463916"></script>
+<script src="supabase.js?v=1798463916"></script>
+<script src="backend.js?v=1798463916"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -7499,8 +7499,12 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     return s.replace('viewBox="0 0 640 150"','viewBox="0 '+f1(-E)+' 640 '+f1(150+E)+'" preserveAspectRatio="xMidYMax slice"').replace('<rect width="640" height="150"','<rect y="'+f1(-E-1)+'" width="640" height="'+f1(151+E)+'"')}
   function lvWord(L,photo){return lkUid('<svg viewBox="104 36 432 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+lkWord(L,photo?{cap:1,shc:'#1d2a44',sho:.45}:{cap:L.sc==='winter'?1:0})+'</svg>')}
   // real photos for the big days (openly licensed, credited where the licence asks), loaded only while their day is showing
-  var LKPHOTO={newyear:'newyear',azadi:'pakistan',pakday:'pakistan',defence:'pakistan',takbeer:'pakistan',iqbal:'pakistan',ramadan:'ramadan',nights:'ramadan',hijri:'ramadan',milad:'ramadan',eid:'eid',eidadha:'eid',cricket:'cricket',football:'football',meteor:'space',moon:'space',eclipse:'space',science:'space',spring:'spring',monsoon:'monsoon'};
-  var LKPH={newyear:{pos:'center 46%',by:'Photo: spurekar · CC BY 2.0',page:'https://commons.wikimedia.org/wiki/File:Fireworks_over_Central_Park_(27491389593).jpg'}};
+  var LKPHOTO={newyear:'newyear',ramadan:'eid',nights:'eid',hijri:'eid',milad:'eid',eid:'eid',eidadha:'eid',meteor:'space',moon:'space',eclipse:'space',science:'space',spring:'spring',monsoon:'monsoon'};
+  var LKPH={newyear:{pos:'center 46%',by:'Photo: spurekar · CC BY 2.0',page:'https://commons.wikimedia.org/wiki/File:Fireworks_over_Central_Park_(27491389593).jpg'},
+    eid:{pos:'center 64%',by:'Photo: Adhi Rachdian · CC BY 2.0',page:'https://www.flickr.com/photos/rachdian/14787558166'},
+    space:{pos:'center 72%',by:'Photo: Zexsen Xie · CC BY 2.0',page:'https://www.flickr.com/photos/zexsenxiephotography/13962771565'},
+    spring:{pos:'center 38%',by:'Photo: Mike Licht · CC BY 2.0',page:'https://www.flickr.com/photos/notionscapital/17239237602'},
+    monsoon:{pos:'center 62%',by:'Photo: Miran Rijavec · CC BY 2.0',page:'https://www.flickr.com/photos/miran/3943791747'}};
   function lvPhoto(st,L,R){var k=LKPHOTO[L.id],ph=k&&LKPH[k];if(!ph||LKIMG[L.id])return;var im=new Image();im.decoding='async';
     im.onload=function(){if(!st.isConnected)return;st.classList.add('lkimg','lkph');st.style.backgroundImage='url('+im.src+')';st.style.backgroundPosition=ph.pos||'center 60%';var bg=st.querySelector('.lkbg');if(bg)bg.innerHTML='';
       var w=st.querySelector('.lkwd');if(w)w.innerHTML=lvWord(L,true);if(R){R.photo=true;R.own=false}
