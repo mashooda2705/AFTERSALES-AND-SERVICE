@@ -1362,10 +1362,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798477100"></script>
-<script src="config.js?v=1798477100"></script>
-<script src="supabase.js?v=1798477100"></script>
-<script src="backend.js?v=1798477100"></script>
+<script src="install.js?v=1798477527"></script>
+<script src="config.js?v=1798477527"></script>
+<script src="supabase.js?v=1798477527"></script>
+<script src="backend.js?v=1798477527"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5630,6 +5630,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
 #aiPanel.ws .lkbgx .lkamb{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #aiPanel.ws .lkveil{position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(6,9,20,.62) 0%,rgba(6,9,20,.30) 22%,rgba(6,9,20,.10) 44%,rgba(6,9,20,.22) 62%,rgba(6,9,20,.72) 100%),
+  radial-gradient(46% 26% at 50% 24%,rgba(6,9,20,.42) 0%,rgba(6,9,20,.22) 55%,rgba(6,9,20,0) 100%),
   radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
 #aiPanel.ws .wsm.lklt .lkveil{background:linear-gradient(180deg,rgba(248,250,253,.80) 0%,rgba(248,250,253,.40) 24%,rgba(248,250,253,.06) 46%,rgba(248,250,253,.18) 64%,rgba(248,250,253,.86) 100%)}
 @keyframes lkKB{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.09) translate3d(-1.2%,-.8%,0)}}
@@ -5677,7 +5678,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
 #aiPanel.ws .wsm.lkfull.lkdk .lkdots>button>span{background:#fff}
 #aiPanel.ws .lkdots>button:focus-visible{outline:2px solid #7aa7ff}
 @keyframes lkBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#aiPanel.ws .wsm.lkfull .wssub{color:rgba(255,255,255,.82)!important;text-shadow:0 1px 14px rgba(0,0,0,.35);margin:14px 0 0!important}
+#aiPanel.ws .wsm.lkfull .wssub{align-self:center;max-width:min(94%,880px);font-size:14px!important;line-height:1.45!important;box-sizing:border-box;color:#fff!important;font-weight:500!important;text-shadow:0 1px 2px rgba(0,0,0,.45);margin:14px 0 0!important;padding:7px 16px!important;border-radius:14px;background:rgba(8,12,24,.38);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}
 #aiPanel.ws .wsm.lkfull.lklt .wssub{color:#334055!important;text-shadow:none}
 #aiPanel.ws .wsm.lkfull .lkst{position:relative;height:clamp(96px,22vh,230px)!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 #aiPanel.ws .wsm.lkfull .lkst::before,#aiPanel.ws .wsm.lkfull .lkst::after{display:none!important}
@@ -8017,7 +8018,8 @@ newyear:{pos:'center 46%',by:'Photo: spurekar · CC BY 2.0',page:'https://common
       fragmentShader:'uniform sampler2D map;uniform vec3 Ld;uniform float amb;uniform vec3 rim;uniform vec3 shC;uniform float shR;uniform vec3 tint;varying vec2 vU;varying vec3 vN;varying vec3 vP;varying vec3 vV;void main(){vec3 b=texture2D(map,vU).rgb*tint;float d=dot(normalize(vN),Ld);float l=smoothstep(-.08,.35,d)*1.05;vec3 c=b*(l+amb);'+
         'if(shR>0.){float r=distance(vP.xy,shC.xy);float u=1.-smoothstep(shR*.6,shR*.68,r);float p=1.-smoothstep(shR*.68,shR,r);c*=1.-p*.45;c=mix(c,b*vec3(.62,.24,.12)*.9+vec3(.05,.012,0.),u);}'+
         'float f=pow(1.-max(dot(normalize(vN),vV),0.),3.);c+=rim*f*(.35+.65*max(d+.3,0.));gl_FragColor=vec4(c,1.);}'}));return m}
-    function globe(r,map,o){var seg=hi?64:36;return new T.Mesh(keep(new T.SphereGeometry(r,seg,Math.round(seg/2))),globeMat(map,o))}
+    function globe(r,map,o){var seg=hi?64:36,gm=new T.Mesh(keep(new T.SphereGeometry(r,seg,Math.round(seg/2))),globeMat(map,o));rnd(gm);return gm}
+    function rnd(m){m.onBeforeRender=function(rr,ss,c){try{var f=rr.info.render.frame;if(m._rf===f)return;m._rf=f;var e=m.matrixWorld.elements,C=new T.Vector3(e[12],e[13],e[14]).applyMatrix4(c.matrixWorldInverse),L=C.length();if(L<1e-6)return;var co=-C.z/L;if(co>.9995||co<.05)return;var Ch=C.clone().divideScalar(L),w=new T.Vector3(C.x,C.y,0).normalize();w.sub(Ch.clone().multiplyScalar(w.dot(Ch))).normalize();var k=co-1,S=new T.Matrix4().set(1+k*w.x*w.x,k*w.x*w.y,k*w.x*w.z,0,k*w.y*w.x,1+k*w.y*w.y,k*w.y*w.z,0,k*w.z*w.x,k*w.z*w.y,1+k*w.z*w.z,0,0,0,0,1),M=new T.Matrix4().makeTranslation(C.x,C.y,C.z).multiply(S).multiply(new T.Matrix4().makeTranslation(-C.x,-C.y,-C.z));M.premultiply(c.matrixWorld).multiply(c.matrixWorldInverse);m.matrixWorld.premultiply(M)}catch(x){}}}
     function geo(){if(!BGX){var c0=FW!==R.W||FH!==R.H;FW=R.W||1;FH=R.H||1;OX=OY=0;return c0?2:0}var b=BGX.getBoundingClientRect(),q=R.st.getBoundingClientRect(),fw=Math.max(1,Math.round(b.width)),fh=Math.max(1,Math.round(b.height)),ox=Math.round(q.left-b.left),oy=Math.round(q.top-b.top),c=fw!==FW||fh!==FH?2:ox!==OX||oy!==OY?1:0;FW=fw;FH=fh;OX=ox;OY=oy;return c}
     function view(){if(BGX)cam.setViewOffset(R.W,R.H,-OX,-OY,FW,FH);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
     function vw(){return 2*cam.position.z*Math.tan(cam.fov*Math.PI/360)*cam.aspect}
@@ -8084,9 +8086,9 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
     function mkEclipse(){var ann=EV.k==='annular';W.ann=ann;W.cov=0;W.tot=false;
       W.sunM=new T.Mesh(keep(new T.SphereGeometry(1,hi?48:28,hi?24:14)),keep(new T.ShaderMaterial({uniforms:{t:{value:0}},vertexShader:'varying vec3 vN;varying vec3 vP;void main(){vN=normal;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
         fragmentShader:'uniform float t;varying vec3 vN;varying vec3 vP;float h(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){float mu=max(normalize(vN).z,0.);float ld=.55+.45*pow(mu,.4);float g=n(vP*14.+t*.4)*.6+n(vP*31.-t*.3)*.4;vec3 c=vec3(1.,.98,.9)*ld*(1.05+.12*g);c=mix(c,vec3(1.,.72,.38),(1.-ld)*1.2);c=min(c*1.15,vec3(1.));gl_FragColor=vec4(c,1.);}'})));
-      W.sunG=new T.Group();W.sunG.add(W.sunM);W.glow=sprite(glowTex('rgba(255,236,190,1)',true),9,1);W.sunG.add(W.glow);
+      W.sunG=new T.Group();W.sunG.add(W.sunM);rnd(W.sunM);W.glow=sprite(glowTex('rgba(255,236,190,1)',true),9,1);W.sunG.add(W.glow);
       W.cor=sprite(tex('corona.jpg'),5.1,0);W.cor.material.blending=T.AdditiveBlending;W.sunG.add(W.cor);scn.add(W.sunG);
-      W.moonE=new T.Mesh(keep(new T.SphereGeometry(1,hi?40:24,hi?20:12)),keep(new T.MeshBasicMaterial({color:0x050608})));scn.add(W.moonE);W.ring=sprite(glowTex('rgba(255,250,235,1)'),.9,0);scn.add(W.ring);
+      W.moonE=new T.Mesh(keep(new T.SphereGeometry(1,hi?40:24,hi?20:12)),keep(new T.MeshBasicMaterial({color:0x050608})));scn.add(W.moonE);rnd(W.moonE);W.ring=sprite(glowTex('rgba(255,250,235,1)'),.9,0);scn.add(W.ring);
       W.day=new T.Color(0x2f6fb3);W.night=new T.Color(0x03040b);
       W.lay=function(){var h=vh(),r=h*.17;W.sr=r;W.sunG.position.copy(at(.7,.5,0));W.sunG.scale.set(r,r,r);W.moonE.scale.setScalar(r*(W.ann?.93:AMB?1.06:1.03));if(!W.mset){W.mset=1;W.moonE.position.copy(at(.28,.56,.6))}W.moonE.position.z=.6}}
     function overlap(r1,r2,d){if(d>=r1+r2)return 0;if(d<=Math.abs(r1-r2))return Math.min(1,Math.pow(Math.min(r1,r2)/r1,2));var a=r1*r1*Math.acos((d*d+r1*r1-r2*r2)/(2*d*r1))+r2*r2*Math.acos((d*d+r2*r2-r1*r1)/(2*d*r2))-.5*Math.sqrt((-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2));return a/(Math.PI*r1*r1)}
@@ -8104,7 +8106,7 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
       W.moon.rotation.y=-Math.PI/2+(reduce?0:Math.sin(t*.12)*.05);W.shRing.material.opacity=.18+.12*Math.sin(t*2);
       if(inside&&!W.got){W.got=true;score(1);lvBeep('win');say('Blood Moon!','Sunlight bent by Earth\'s air turns the Moon red','#ff9a6a')}if(!inside&&d>W.shR*.6+W.mR)W.got=false}
     // ===== line up the planets =====
-    function mkPlanets(){W.pl=[];W.ord=0;W.sunGl=sprite(glowTex('rgba(255,200,120,1)',true),8,1);scn.add(W.sunGl);W.sunC=new T.Mesh(keep(new T.SphereGeometry(1,32,16)),keep(new T.MeshBasicMaterial({color:0xfff1c8})));scn.add(W.sunC);
+    function mkPlanets(){W.pl=[];W.ord=0;W.sunGl=sprite(glowTex('rgba(255,200,120,1)',true),8,1);scn.add(W.sunGl);W.sunC=new T.Mesh(keep(new T.SphereGeometry(1,32,16)),keep(new T.MeshBasicMaterial({color:0xfff1c8})));scn.add(W.sunC);rnd(W.sunC);
       W.sun.intensity=0;W.pt=new T.PointLight(0xfff2dc,2.2,0,0);scn.add(W.pt);var hiP=[EV.p,EV.q].filter(Boolean);
       W3PL.forEach(function(P,i){var m=globe(1,tex(P.t+'.jpg'),{amb:.08,rim:P.n==='Earth'?0x4f8fff:P.n==='Venus'?0xffe6aa:0x000000});var g=new T.Group();g.add(m);m.rotation.y=-Math.PI/2;
         if(P.ring){var rg=keep(new T.RingGeometry(1.25,2.3,96,1)),uv=rg.attributes.uv,pos=rg.attributes.position;for(var k=0;k<uv.count;k++){var v=new T.Vector3().fromBufferAttribute(pos,k);uv.setXY(k,(v.length()-1.25)/1.05,.5)}
@@ -8371,8 +8373,8 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
   var LKAMB=1;W3MODE.spaceday='earth';W3MODE.moonday='constel';
   var LKENV=LKENVD,LKRI=0,LKRT=0,LKRL=[],LKRA=Date.now();
   var LKREL=/^(ramadan|eid|eidadha|milad|nights|hijri|ashura)$/;
-  var LKGRP=[['Seasons',/^(winter|spring|summer|monsoon|autumn)$/],['Pakistan',/^(azadi|pakday|defence|takbeer|iqbal|kashmir|national|labour)$/],['Islamic days',LKREL],
-    ['Sky and space',/^(meteor|moon|eclipse|leclipse|planets|stars|solstice|spaceday|moonday)$/],['World festivals',/^(newyear|christmas|lights|lunar|culture|hearts|women)$/],['Sport',/^(cricket|football)$/],['Science, industry and nature',/^(science|engineer|health|earth)$/],['Remembrance',/^(remember)$/]];
+  var LKGRP=[['Seasons',/^(winter|spring|summer|monsoon|autumn)$/],['Pakistan',/^(azadi|pakday|defence|takbeer|iqbal|kashmir)$/],['Islamic days',LKREL],
+    ['Sky and space',/^(meteor|moon|eclipse|leclipse|planets|stars|solstice|spaceday|moonday)$/],['World days and festivals',/^(national|newyear|christmas|lights|lunar|culture|hearts|women)$/],['Sport',/^(cricket|football)$/],['Science, work and nature',/^(science|engineer|labour|health|earth)$/],['Remembrance',/^(remember)$/]];
   function lkEnvOf(L){var id=L&&L.id||'winter',E=LKENV[id]||{};if(!E.img&&!W3MODE[id]){var f=LKENV[LKENVFB[id]||'culture']||{};E=Object.assign({},f,{name:(LK[id]&&LK[id].n)||f.name})}return E}
   var LKENVFB={plain:'winter',women:'hearts',labour:'engineer',national:'pakday'};
   function lkEnvUrl(E,small){if(!E||!E.img)return '';if(E.img.indexOf('data:')===0)return E.img;return 'looks/env/'+E.img+(small?'-m':'')+'.jpg'}
@@ -8399,7 +8401,7 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
     if(!L.plain){st.setProperty('--lk1',L.p[0]);st.setProperty('--lk2',L.p[1]);st.setProperty('--lk3',L.p[2]);st.setProperty('--lks',L.s||'#f3f0ff')}else ['--lk1','--lk2','--lk3','--lks'].forEach(function(v){st.removeProperty(v)});
     var lg=pn.querySelector('.wslogo');if(lg){lg.classList.remove('lk');lg.textContent='✦';lg.title=''}
     fxStop();return L}
-  function lkHeadP(L){var hd=lkHead(L);if(hd.length>46&&L.hd)hd=L.hd;return hd.replace(/^(Good [a-z]+, )(The|Happy|A|An|It's|Today|Wishing|Warm) /,function(m,p,w){return p+w.toLowerCase()+' '})}
+  function lkHeadP(L){var hd=lkHead(L);if(hd.length>46&&L.hd)hd=L.hd;return hd.replace(/^(Good [a-z]+, )(The|Happy|A|An|It's|Today|Wishing|Warm|Lunar|Solar|Full|Total|Partial|Annular|Meteor|Shooting|Blessed) /,function(m,p,w){return p+w.toLowerCase()+' '})}
   // ---- the welcome screen: wordmark, greeting, event line, the environment behind everything, the question box ----
   function lkWel(){var L=LKC||lkApply(),h=wel.querySelector('h1.wsg');if(!h)return;
     wel.querySelectorAll('.lkdd,.lkline,.lkp0,.lkst,.lkwd2,.lkdots,.lkbrand,.lkchip').forEach(function(x){x.remove()});lvStop();LKRT=Date.now();
