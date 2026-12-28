@@ -1362,10 +1362,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798457240"></script>
-<script src="config.js?v=1798457240"></script>
-<script src="supabase.js?v=1798457240"></script>
-<script src="backend.js?v=1798457240"></script>
+<script src="install.js?v=1798457792"></script>
+<script src="config.js?v=1798457792"></script>
+<script src="supabase.js?v=1798457792"></script>
+<script src="backend.js?v=1798457792"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -7027,7 +7027,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
       else if(m===8&&day<14)add('azadi','Jashn-e-Azadi in '+(14-day)+(14-day===1?' day':' days')+'. Pakistan Zindabad',64,'Independence Day');
       if(m===9&&day===6)add('defence','Defence Day. Pakistan Zindabad',70);
       if(m===11&&day===9)add('iqbal','Happy Iqbal Day',70);
-      if(m===12&&day===25)add('christmas','Merry Christmas, and happy Quaid-e-Azam Day!',86,'Quaid-e-Azam Day');
+      if(m===12&&day===25)add('christmas','Merry Christmas, and happy Quaid-e-Azam Day!',86,'Quaid-e-Azam Day',{h:'Merry Christmas and happy Quaid Day'});
     }else{var N=LKNAT[LKCC];if(N)N.forEach(function(x){if(Array.isArray(x)&&x[0]===m&&x[1]===day)add('national','Happy '+x[2]+', '+lkCountry(LKCC)+'!',95,x[2],{pal:N[N.length-1].split(',')})})}
     // Islamic days
     var h=lkHijri(d);if(h){
@@ -7044,11 +7044,122 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
       if(h.m===8&&(h.d===14||h.d===15))add('nights','Shab-e-Barat',72,'Shab-e-Barat');
     }
     var sk=lkSky(y)[iso];if(sk)sk.forEach(function(e){add(e.look,e.g,e.pr,e.name)});
+    try{lkMoreEvents(d,add,{m:m,day:day,y:y,wd:wd,iso:iso,sk:sk||[]})}catch(e){}
     out.sort(function(a,b){return b.pr-a.pr});return out}
   function lkSeason(d){var m=d.getMonth()+1;return m===12||m<=2?{look:'winter',g:'Winter is here. Stay warm!'}:m<=4?{look:'spring',g:'Spring is here. Enjoy the sunshine!'}:m<=6?{look:'summer',g:'Summer is here. Stay cool!'}:m<=8?{look:'monsoon',g:'Monsoon is here. Drive safe in the rain!'}:{look:'autumn',g:'Autumn is here.'}}
   function lkUpcoming(n){var out=[],seen={},t0=lkDay(Date.now()).getTime(),today=lkEvents(new Date(t0)).map(function(e){return e.name});today.forEach(function(x){seen[x]=1});
     for(var i=1;i<=240&&out.length<n;i++){var d=new Date(t0+i*864e5);d.setHours(12,0,0,0);var ev=lkEvents(d);ev.forEach(function(e){if(out.length>=n||seen[e.name]||e.pr<45||e.look==='ashura')return;seen[e.name]=1;out.push({name:e.name,look:e.look,d:new Date(d.getTime()),i:i})})}
     return out}
+  // ---- many more days (Mashooda 2026-12-28: "each and every thing, every events"): world and UN days, sports, science and space, culture, other faiths, famous birthdays, transport and engineering ----
+  // [month, day, look, greeting, priority, name, country only, short headline]
+  var LKWD=[[1,4,'culture','Happy World Braille Day',50],[1,19,'engineer','James Watt, who perfected the steam engine, was born today',50,'James Watt\'s birthday','','James Watt was born today'],
+    [1,24,'culture','Happy International Day of Education',52],[1,27,'remember','International Holocaust Remembrance Day',52,'Holocaust Remembrance Day'],
+    [1,29,'science','Dr Abdus Salam, Pakistan\'s Nobel physicist, was born today',56,'Dr Abdus Salam\'s birthday','PK','Remembering Dr Abdus Salam'],
+    [2,2,'earth','Happy World Wetlands Day',50],[2,4,'health','World Cancer Day. Care, check-ups and hope',52,'World Cancer Day','','It\'s World Cancer Day'],
+    [2,11,'science','International Day of Women and Girls in Science. Thomas Edison was also born today',54,'Women and Girls in Science Day','','Happy Women in Science Day'],
+    [2,13,'culture','Happy World Radio Day. Faiz Ahmed Faiz was born today',52,'World Radio Day'],[2,14,'hearts','Happy Valentine\'s Day',54,'Valentine\'s Day'],
+    [2,15,'science','Galileo Galilei was born today',48,'Galileo\'s birthday','','Galileo was born today'],[2,21,'culture','Happy International Mother Language Day',56,'Mother Language Day'],
+    [2,28,'hearts','Abdul Sattar Edhi was born today. A day for kindness',54,'Edhi\'s birthday','PK','Remembering Abdul Sattar Edhi'],
+    [3,3,'earth','Happy World Wildlife Day',52],[3,4,'engineer','Happy World Engineering Day. Thank you, engineers and technicians!',58,'World Engineering Day'],
+    [3,14,'science','Happy Pi Day! Albert Einstein was born today',56,'Pi Day','','Happy Pi Day'],[3,15,'culture','Happy World Consumer Rights Day. Thank you, customers!',56,'World Consumer Rights Day'],
+    [3,17,'engineer','Gottlieb Daimler, a pioneer of the car engine, was born today',48,'Gottlieb Daimler\'s birthday','','Gottlieb Daimler was born today'],
+    [3,18,'engineer','Rudolf Diesel, inventor of the diesel engine, was born today',58,'Rudolf Diesel\'s birthday','','Rudolf Diesel was born today'],
+    [3,20,'culture','Happy International Day of Happiness',52,'Day of Happiness'],[3,21,'culture','Happy World Poetry Day',50],[3,22,'earth','Happy World Water Day',54],
+    [3,23,'earth','Happy World Meteorological Day',46],[4,1,'culture','Happy April Fools\' Day. Don\'t believe everything today!',48,'April Fools\' Day'],
+    [4,7,'health','Happy World Health Day',56],[4,12,'science','Happy International Day of Human Space Flight. Yuri Gagarin flew on this day in 1961',56,'Human Space Flight Day','','Happy Space Flight Day'],
+    [4,14,'culture','Happy Vaisakhi',52,'Vaisakhi'],[4,15,'culture','Happy World Art Day',50],[4,18,'culture','Happy World Heritage Day',50],[4,21,'remember','Allama Iqbal\'s death anniversary',56,'Iqbal\'s death anniversary','PK'],
+    [4,23,'culture','Happy World Book Day',54],[4,28,'engineer','World Day for Safety and Health at Work. Safety first in the workshop!',58,'Safety at Work Day','','Safety first today'],
+    [4,29,'culture','Happy International Dance Day',48],[5,3,'culture','Happy World Press Freedom Day',48],[5,4,'engineer','Happy International Firefighters\' Day',48,'Firefighters\' Day'],
+    [5,8,'health','Happy World Red Cross and Red Crescent Day',50,'Red Crescent Day'],[5,12,'health','Happy International Nurses Day',52,'Nurses Day'],
+    [5,15,'hearts','Happy International Day of Families',54,'Day of Families'],[5,17,'science','Happy World Telecommunication Day',48],
+    [5,18,'culture','Happy International Museum Day',48],[5,20,'engineer','Happy World Metrology Day. Every measurement counts!',50,'World Metrology Day'],[5,20,'earth','Happy World Bee Day',48],
+    [5,21,'culture','Happy International Tea Day',50,'International Tea Day'],[5,22,'earth','Happy International Day for Biodiversity',50,'Biodiversity Day'],[5,31,'health','World No Tobacco Day',50],
+    [6,1,'hearts','Happy Global Day of Parents',52,'Day of Parents'],[6,3,'engineer','Happy World Bicycle Day',52],[6,8,'earth','Happy World Oceans Day',52],
+    [6,14,'health','Happy World Blood Donor Day. Thank you, donors!',52,'Blood Donor Day'],[6,21,'culture','Happy World Music Day and International Day of Yoga',54,'World Music Day'],
+    [6,23,'culture','Happy Olympic Day',48],[6,25,'engineer','Happy Day of the Seafarer',48],[6,30,'science','Happy Asteroid Day',50],
+    [7,10,'science','Nikola Tesla was born today',52,'Nikola Tesla\'s birthday','','Nikola Tesla was born today'],[7,11,'earth','World Population Day',48],
+    [7,17,'culture','Happy World Emoji Day 😄',50,'World Emoji Day'],[7,18,'culture','Nelson Mandela International Day',48,'Mandela Day'],
+    [7,20,'science','Happy International Moon Day. People first walked on the Moon on this day in 1969',56,'International Moon Day','','Happy Moon Day'],
+    [7,28,'earth','Happy World Nature Conservation Day',48,'Nature Conservation Day'],[7,30,'hearts','Happy International Day of Friendship. Henry Ford was also born today',54,'Day of Friendship'],
+    [7,31,'culture','Madar-e-Millat Fatima Jinnah was born today',52,'Fatima Jinnah\'s birthday','PK','Remembering Fatima Jinnah'],
+    [8,6,'remember','Hiroshima Day. A day to wish for peace',50,'Hiroshima Day'],[8,12,'culture','Happy International Youth Day',52],
+    [8,19,'culture','Happy World Photography Day',50],[9,3,'engineer','Ferdinand Porsche, car engineer, was born today',46,'Ferdinand Porsche\'s birthday','','Ferdinand Porsche was born today'],
+    [9,8,'culture','Happy International Literacy Day',52],[9,11,'remember','Quaid-e-Azam\'s death anniversary',60,'Quaid-e-Azam\'s death anniversary','PK'],
+    [9,16,'earth','Happy World Ozone Day',48],[9,21,'hearts','Happy International Day of Peace',52,'Day of Peace'],[9,22,'engineer','Happy World Car Free Day. Walk, cycle or take the bus!',52,'World Car Free Day'],
+    [9,27,'culture','Happy World Tourism Day',50],[9,29,'health','Happy World Heart Day',50],[10,1,'culture','Happy International Coffee Day',48,'Coffee Day'],
+    [10,1,'hearts','Happy International Day of Older Persons',46,'Day of Older Persons'],[10,5,'culture','Happy World Teachers\' Day',54,'Teachers\' Day'],
+    [10,10,'health','World Mental Health Day. Take care of yourself and your team',52,'World Mental Health Day','','It\'s World Mental Health Day'],
+    [10,14,'engineer','Happy World Standards Day',52],[10,16,'earth','Happy World Food Day',50],[10,24,'culture','Happy United Nations Day',52],[10,31,'engineer','Happy World Cities Day',46],
+    [11,7,'science','Marie Curie was born today',50,'Marie Curie\'s birthday','','Marie Curie was born today'],[11,10,'science','Happy World Science Day',54,'World Science Day'],
+    [11,13,'hearts','Happy World Kindness Day',50],[11,14,'health','World Diabetes Day',50],[11,17,'engineer','Soichiro Honda, founder of Honda, was born today',46,'Soichiro Honda\'s birthday','','Soichiro Honda was born today'],
+    [11,19,'hearts','Happy International Men\'s Day',52,'Men\'s Day'],[11,20,'culture','Happy World Children\'s Day',54,'Children\'s Day'],[11,21,'culture','Happy World Television Day',46],
+    [11,25,'engineer','Karl Benz, who built the first car, was born today',56,'Karl Benz\'s birthday','','Karl Benz was born today'],
+    [11,26,'engineer','Happy World Sustainable Transport Day. Buses move people best!',56,'Sustainable Transport Day'],[12,1,'remember','World AIDS Day',48],
+    [12,3,'hearts','International Day of Persons with Disabilities',50,'Day of Persons with Disabilities'],[12,5,'hearts','Happy International Volunteer Day',50,'Volunteer Day'],
+    [12,7,'engineer','Happy International Civil Aviation Day',50,'Civil Aviation Day'],[12,10,'culture','Human Rights Day',50],[12,11,'earth','Happy International Mountain Day',52,'Mountain Day'],
+    [12,16,'remember','Remembering the children of APS Peshawar',62,'APS Peshawar day','PK'],[12,17,'engineer','The Wright brothers made the first powered flight on this day in 1903',48,'First flight day','','The first flight was on this day'],
+    [12,18,'culture','Happy Arabic Language Day',46],[12,21,'culture','Happy World Meditation Day',46],[12,27,'culture','Mirza Ghalib was born today',50,'Ghalib\'s birthday','','Mirza Ghalib was born today']];
+  // tournaments and big sports events (dates checked 2026-12-28)
+  var LKSP=[['2027-03-18','2027-05-02','cricket','PSL is on. Enjoy the cricket!',57,'Pakistan Super League','PSL final today!'],
+    ['2027-06-24','2027-07-25','football','The Women\'s Football World Cup is on in Brazil',52,'Women\'s World Cup','The Women\'s World Cup final is today!'],
+    ['2027-10-02','2027-11-21','cricket','The Cricket World Cup is on. Go Pakistan!',62,'Cricket World Cup','The Cricket World Cup final is today!'],
+    ['2028-07-14','2028-07-30','culture','The Summer Olympics are on in Los Angeles 🏅',56,'Summer Olympics','The Olympics end today 🏅']];
+  var LKGN={2026:'2026-11-24',2027:'2027-11-14',2028:'2028-11-02'},LKDIW={2026:'2026-11-08',2027:'2027-10-29',2028:'2028-10-17',2029:'2029-11-05',2030:'2030-10-26'},LKHOLI={2027:'2027-03-22',2028:'2028-03-11',2029:'2029-03-01',2030:'2030-03-20'};
+  function lkEaster(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
+  var LKHEBF=null;function lkHeb(d){try{if(!LKHEBF)LKHEBF=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'});var p=LKHEBF.formatToParts(d),o={};p.forEach(function(x){o[x.type]=x.value});return {d:+o.day,m:(o.month||'').replace(/\s/g,'')}}catch(e){return null}}
+  var LKCNF=null;function lkChin(d){try{if(!LKCNF)LKCNF=new Intl.DateTimeFormat('en-u-ca-chinese',{day:'numeric',month:'numeric'});var p=LKCNF.formatToParts(d),o={};p.forEach(function(x){o[x.type]=x.value});return {d:+o.day,m:String(o.month||'')}}catch(e){return null}}
+  function lkNth(d,wd,n){return d.getDay()===wd&&Math.ceil(d.getDate()/7)===n}
+  function lkLastWd(d,wd){return d.getDay()===wd&&d.getDate()+7>new Date(d.getFullYear(),d.getMonth()+1,0).getDate()}
+  function lkMoreEvents(d,add,c){var m=c.m,day=c.day,y=c.y,iso=c.iso;
+    LKWD.forEach(function(w){if(w[0]===m&&w[1]===day&&(!w[6]||w[6]===LKCC))add(w[2],w[3],w[4]||50,w[5]||w[3].replace(/^Happy /,'').split(/[.!]/)[0],w[7]?{h:w[7]}:null)});
+    if(m===3&&lkLastWd(d,6))add('earth','Earth Hour tonight: switch off the lights for one hour at 8:30 pm',52,'Earth Hour');
+    if(m===11&&lkNth(d,4,2))add('engineer','Happy World Quality Day. Quality is our promise to every customer',58,'World Quality Day');
+    if(m===11&&lkNth(d,0,3))add('remember','World Day of Remembrance for Road Traffic Victims. Please drive safely',62,'Road Traffic Victims Day',{h:''});
+    if(m===10){var fm=1;while(new Date(y,9,fm).getDay()!==1)fm++;if(day>=fm&&day<=fm+4)add('culture','Happy Customer Service Week. Thank you, After-Sales team!',57,'Customer Service Week')}
+    if(m===10&&day>=4&&day<=10)add('science','World Space Week is on 🚀',49,'World Space Week');
+    if(LKCC==='US'&&m===11&&lkNth(d,4,4))add('national','Happy Thanksgiving!',90,'Thanksgiving');
+    LKSP.forEach(function(s){if(iso>=s[0]&&iso<=s[1]){if(iso===s[1])add(s[2],s[6],s[4]+6,s[5],{h:s[6].replace(/!$/,'')});else if(iso===s[0])add(s[2],s[5]+' starts today! '+s[3].replace(/^.*?\. ?/,''),s[4],s[5],{h:s[5]+' starts today'});else add(s[2],s[3],47,s[5],{h:s[5]+' is on'})}});
+    var ea=lkEaster(y),ei=lkIso(ea),gf=lkIso(new Date(ea.getTime()-2*864e5));if(iso===ei)add('spring','Happy Easter!',55,'Easter');if(iso===gf)add('remember','Good Friday',50,'Good Friday',{h:''});
+    var cn=lkChin(d);if(cn&&cn.m==='1'&&cn.d<=3)add('lunar',cn.d===1?'Happy Lunar New Year!':'Lunar New Year celebrations go on',cn.d===1?60:54,'Lunar New Year');
+    var hb=lkHeb(d);if(hb){if(hb.m==='Tishri'&&hb.d<=2)add('culture','Shana Tova. Happy Rosh Hashanah',48,'Rosh Hashanah');if(hb.m==='Tishri'&&hb.d===10)add('remember','Yom Kippur',46,'Yom Kippur',{h:''});
+      if(hb.m==='Nisan'&&hb.d>=15&&hb.d<=16)add('spring','Happy Passover',48,'Passover');if((hb.m==='Kislev'&&hb.d>=25)||(hb.m==='Tevet'&&hb.d<=2))add('lights','Happy Hanukkah',48,'Hanukkah')}
+    if(LKDIW[y]===iso)add('lights','Happy Diwali, the festival of lights',58,'Diwali');if(LKHOLI[y]===iso)add('culture','Happy Holi, the festival of colours',56,'Holi');
+    var sk=c.sk||[];sk.forEach(function(e){if(/^March equinox/.test(e.g||''))add('spring','Nowruz Mubarak! Happy Persian New Year',56,'Nowruz')});
+    if(sk.some(function(e){return e.look==='moon'})){var S=lkSky(y),first=true,mm=('0'+m).slice(-2);for(var k in S)if(k.slice(0,7)===y+'-'+mm&&k<iso&&S[k].some(function(e){return e.look==='moon'}))first=false;
+      if(m===5&&first)add('lights','Happy Vesak, Buddha Purnima',48,'Vesak');}
+    if(LKGN[y]===iso)add('culture','Happy Guru Nanak Gurpurab',54,'Guru Nanak Gurpurab');
+    var W=lkWikiGet(iso);W.forEach(function(e){add(e.look,e.g,e.pr,e.name,{h:e.h,wiki:1,keepSeason:e.keepSeason})})}
+  // ---- online calendar: Wikipedia's free "on this day" holidays list (no key; only the date is sent). Wars, disasters, deaths and church feast days are left out ----
+  var LKWK=null;function lkWikiAll(){if(LKWK)return LKWK;try{LKWK=JSON.parse(localStorage.getItem('aiWiki1')||'null')}catch(e){}if(!LKWK||typeof LKWK!=='object')LKWK={d:{},at:''};return LKWK}
+  function lkWikiKind(t){var s=t.toLowerCase();
+    if(/feast|saint|\bst\.?\s|blessed|church|orthodox|catholic|anglican|episcopal|lutheran|liturgical|apostle|martyr|nativity|advent|\blent|octave|vigil|pope|bishop|innocents|commemoration/.test(s))return null;
+    if(/remembrance|memorial|mourning|victim|genocide|holocaust|massacre|tragedy|disaster|earthquake|flood|\bwars?\b|attack|bomb|famine|death|\bdead\b|funeral|killed|abolition|slavery|terror|armistice|occupation/.test(s))return null;
+    if(/eid|ramadan|islam|muharram|ashura|hijri|milad|christmas|new year'?s|women'?s day|labou?r day|workers'? day|earth day|football day/.test(s))return null;
+    if(/independence|\bnational day|republic day|liberation|unity day|constitution day|statehood|revolution day|victory day|flag day|heroes|foundation day|king'?s birthday|queen'?s birthday|day of the republic|union day|day of the nation/.test(s))return 'national';
+    if(/football|soccer/.test(s))return 'football';if(/cricket/.test(s))return 'cricket';
+    if(/engineer|automobile|\bcars?\b|transport|aviation|railway|road safety|vehicle|\bbus\b|bicycle|metrolog|standard|quality|safety|industr|mechanic|machin|driver/.test(s))return 'engineer';
+    if(/science|space|astronaut|cosmonaut|astronom|physic|chemist|mathemat|\bpi\b|technolog|internet|computer|programmer|radio|telecom|inventor|invention/.test(s))return 'science';
+    if(/earth|environment|water|ocean|\bsea\b|forest|tree|wildlife|animal|bird|biodiversity|nature|climate|wetland|mountain|soil|\bbees?\b|desert|ozone|recycl/.test(s))return 'earth';
+    if(/health|nurse|doctor|cancer|aids|diabetes|heart|blood|disease|mental|hygiene|malaria|tuberculosis|hepatitis|vaccin|epidemic|pandemic|medic|autism|braille/.test(s))return 'health';
+    if(/women|girls?\b|mother/.test(s))return 'women';
+    if(/father|men'?s day|family|friend|love|valentine|kind|parents|child|elder|older persons|volunteer|charity|solidarity|peace|toleran|happiness/.test(s))return 'hearts';
+    if(/diwali|deepavali|hanukkah|chanukah|lights|lantern|candle/.test(s))return 'lights';if(/lunar new year|chinese new year|spring festival|\btet\b|seollal/.test(s))return 'lunar';
+    if(/music|book|poet|\barts?\b|dance|theat|film|cinema|language|literacy|teacher|education|culture|heritage|museum|photograph|television|press|jazz|youth|tourism|festival|carnival|chocolate|coffee|tea\b|\bday\b|\bweek\b/.test(s))return 'culture';
+    return null}
+  function lkWikiGet(iso){var A=lkWikiAll().d[iso];if(!A||!A.length)return [];var out=[],seen={};
+    A=A.slice().sort(function(a,b){return (/\([^)]+\)\s*$/.test(a)?1:0)-(/\([^)]+\)\s*$/.test(b)?1:0)});
+    A.forEach(function(t){if(out.length>=2)return;t=String(t||'').replace(/\s+/g,' ').trim();if(!t||t.length>90)return;var k=lkWikiKind(t);if(!k||seen[t])return;seen[t]=1;
+      var name=t.replace(/\s*\[[^\]]*\]/g,'');if(k==='national'){var mt=name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);if(!mt)return;var place=mt[2].replace(/^(the )/i,'');if(/pakistan/i.test(place))return;out.push({look:'culture',g:'Happy '+mt[1]+', '+place+'!',h:'Happy '+mt[1]+', '+place,pr:44,name:mt[1]+' ('+place+')',keepSeason:1});return}
+      var loc=/\([^)]+\)\s*$/.test(name);if(name.length>60)return;var the=/^(International|Day|Week) /.test(name)&&/ of /.test(name)?'the ':'';out.push({look:k,g:'Today is '+the+name+'.',h:'It\'s '+the+name,pr:loc?44:46,name:name,keepSeason:loc?1:0})});
+    return out}
+  function lkWikiLoad(){var W=lkWikiAll(),today=lkIso(lkDay(Date.now()));if(W.at===today||!window.fetch)return;W.at=today;var keep={};Object.keys(W.d).forEach(function(k){if(k>=today)keep[k]=W.d[k]});W.d=keep;
+    var days=[];for(var i=0;i<7;i++){var dd=new Date(lkDay(Date.now()).getTime()+i*864e5);days.push(dd)}
+    var urls=function(dd){var mm=('0'+(dd.getMonth()+1)).slice(-2),da=('0'+dd.getDate()).slice(-2);return ['https://en.wikipedia.org/api/rest_v1/feed/onthisday/holidays/'+mm+'/'+da,'https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/holidays/'+mm+'/'+da]};
+    var got=0;(function next(i){if(i>=days.length){try{localStorage.setItem('aiWiki1',JSON.stringify(W))}catch(e){}if(got&&pn.classList.contains('on')){lkApply();if(!log.querySelector('.aim'))renderWel()}return}
+      var dd=days[i],key=lkIso(dd);if(W.d[key]){next(i+1);return}var u=urls(dd);
+      function tryU(j){if(j>=u.length){next(i+1);return}var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},6000);
+        fetch(u[j],{signal:ctl?ctl.signal:undefined,headers:{'Accept':'application/json'}}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).then(function(j2){var h=(j2&&(j2.holidays||j2.holiday))||[];W.d[key]=h.map(function(x){return x&&x.text||''}).filter(Boolean).slice(0,40);got++;next(i+1)}).catch(function(){clearTimeout(tm);tryU(j+1)})}
+      tryU(0)})(0)}
   // ---- the looks ----
   var LK={
     winter:{n:'Winter',sc:'winter',ic:'flake',fx:'snow',e:'❄️',p:['#2f8fd8','#6c63ff','#38b2ac'],s:'#e4f1ff',gm:'snowman',g0:'Winter is here. Stay warm!'},
@@ -7080,6 +7191,14 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     moon:{n:'Full moon and supermoon',sc:'sky',v:'moon',ic:'moon',fx:'stars',e:'🌕',p:['#4f5bd5','#8b5cf6','#e0b040'],s:'#eeeeff',gm:'meteors',g0:'Supermoon tonight!'},
     eclipse:{n:'Eclipse',sc:'sky',v:'eclipse',ic:'eclipse',fx:'stars',e:'🌑',p:['#4f46e5','#f28c28','#e2366b'],s:'#f0edff',gm:'meteors',g0:'Total solar eclipse today.'},
     solstice:{n:'Equinox and solstice',sc:'sky',v:'sun',ic:'sun',fx:'none',e:'🌅',p:['#f28c28','#e2366b','#7a5cff'],s:'#fff0e8',gm:'meteors',g0:'The longest day of the year.'},
+    cricket:{n:'Cricket',sc:'cricket',ic:'ball',fx:'confetti',e:'🏏',p:['#1f9d55','#0f6b3a','#f5b83d'],s:'#eaf7ee',gm:'cricket',g0:'The Cricket World Cup is on. Go Pakistan!'},
+    science:{n:'Science and space',sc:'sky',v:'rocket',ic:'star',fx:'stars',e:'🚀',p:['#4f46e5','#06b6d4','#f5b83d'],s:'#eef0ff',gm:'meteors',g0:'Happy World Science Day'},
+    engineer:{n:'Engineering and transport',sc:'workshop',ic:'gear',fx:'none',e:'⚙️',p:['#1e88a8','#f28c28','#33575b'],s:'#e8f3f6',gm:'parts',g0:'Happy World Engineering Day'},
+    health:{n:'Health days',sc:'hearts',ic:'heart',fx:'petals',e:'💚',p:['#0f9d8a','#22a06b','#7dd3c0'],s:'#e8f8f4',gm:'hearts',g0:'Happy World Health Day'},
+    culture:{n:'Culture and celebrations',sc:'fest',ic:'burst',fx:'confetti',e:'🎨',p:['#7a5cff','#e2366b','#f5b83d'],s:'#f3efff',gm:'balloons',g0:'Happy World Book Day'},
+    lights:{n:'Festival of lights',sc:'lights',bgd:['#4a1606','#7a2410','#a8401a'],ic:'star',fx:'lights',e:'🪔',p:['#e07a12','#d6283a','#f5c542'],s:'#fff3e0',gm:'lamps',g0:'Happy Diwali, the festival of lights'},
+    lunar:{n:'Lunar New Year',sc:'lights',bgd:['#5a0d12','#8e1520','#b71c1c'],ic:'lantern',fx:'confetti',e:'🏮',p:['#d6283a','#b71c1c','#f5b83d'],s:'#fff0ec',gm:'fireworks',g0:'Happy Lunar New Year!'},
+    remember:{n:'Day of remembrance',sc:'calm',v:'leaf',ic:'leaf',fx:'none',calm:1,e:'🕊️',p:['#4f6470','#6b7f8a','#a7b4bc'],s:'#f1f4f5',g0:'A day to remember'},
     national:{n:'National day',sc:'fest',ic:'burst',fx:'confetti',e:'🎉',p:['#e2366b','#7a5cff','#f5b83d'],s:'#fff0f4',gm:'balloons',g0:'Happy National Day!',hide:1},
     plain:{n:'Plain (no theme)',plain:1,e:''}
   };
@@ -7106,7 +7225,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
   function lkKite(x,y,s,c1,c2,cl){return '<g class="lk-fl '+(cl||'')+'" style="animation-delay:-'+f1((x%5))+'s"><path d="M'+x+' '+f1(y-14*s)+'L'+f1(x+10*s)+' '+y+'L'+x+' '+f1(y+16*s)+'L'+f1(x-10*s)+' '+y+'Z" fill="'+c1+'"/><path d="M'+x+' '+f1(y-14*s)+'L'+f1(x+10*s)+' '+y+'L'+x+' '+y+'Z" fill="'+c2+'" opacity=".9"/><path d="M'+x+' '+f1(y+16*s)+'q-8 10 0 18t0 18" stroke="'+c1+'" stroke-width="1.5" fill="none"/><path d="M'+f1(x-4)+' '+f1(y+26*s)+'l4 3 4-3M'+f1(x-4)+' '+f1(y+40*s)+'l4 3 4-3" stroke="'+c2+'" stroke-width="2" fill="none"/></g>'}
   function lkLeaf(x,y,s,rot,c,cl){return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')"'+(cl?' class="'+cl+'"':'')+'><path d="M0 -12C8 -8 9 4 0 12C-9 4 -8 -8 0 -12Z" fill="'+c+'"/><path d="M0 -10V12" stroke="rgba(0,0,0,.18)" stroke-width="1"/></g>'}
   function lkGear(x,y,r,c,cl,dur){var n=10,p=[];for(var i=0;i<n*2;i++){var a=i*Math.PI/n,q=i%2?r:r*.8;p.push(f1(x+q*Math.cos(a-.12))+','+f1(y+q*Math.sin(a-.12)),f1(x+q*Math.cos(a+.12))+','+f1(y+q*Math.sin(a+.12)))}return '<g class="lk-sp '+(cl||'')+'" style="animation-duration:'+(dur||12)+'s"><polygon points="'+p.join(' ')+'" fill="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="'+f1(r*.34)+'" fill="#fff" opacity=".9"/></g>'}
-  function lkHeart(x,y,s,c,cl){return '<path'+(cl?' class="'+cl+'"':'')+' style="animation-delay:-'+f1(x%4)+'s" transform="translate('+x+' '+y+') scale('+s+')" d="M0 6C-10 -2 -9 -10 -4 -11C-1.5 -11.5 0 -9.5 0 -8C0 -9.5 1.5 -11.5 4 -11C9 -10 10 -2 0 6Z" fill="'+c+'"/>'}
+  function lkHeart(x,y,s,c,cl){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path'+(cl?' class="'+cl+'"':'')+' style="animation-delay:-'+f1(x%4)+'s" d="M0 6C-10 -2 -9 -10 -4 -11C-1.5 -11.5 0 -9.5 0 -8C0 -9.5 1.5 -11.5 4 -11C9 -10 10 -2 0 6Z" fill="'+c+'"/></g>'}
   function lkBall(x,y,r,cl){return '<g class="'+(cl||'')+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="#1d2433" stroke-width="1.6"/>'+lkPoly(x,y,r*.38,'#1d2433',5,-90)+[0,72,144,216,288].map(function(a){var b=(a-90)*LKR;return lkPoly(x+r*.86*Math.cos(b),y+r*.86*Math.sin(b),r*.22,'#1d2433',5,a+90)}).join('')+'</g>'}
   function lkPoly(x,y,r,f,n,rot){var p=[];for(var i=0;i<n;i++){var a=(rot||0)*LKR+i*Math.PI*2/n;p.push(f1(x+r*Math.cos(a))+','+f1(y+r*Math.sin(a)))}return '<polygon points="'+p.join(' ')+'" fill="'+f+'"/>'}
   function lkCloud(x,y,s,c){return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M-28 8H28C38 8 40 -6 30 -8C30 -20 14 -24 6 -14C0 -26 -22 -24 -22 -8C-34 -8 -36 8 -28 8Z" fill="'+c+'"/>'}
@@ -7194,8 +7313,8 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
       [[560,128,34,'#d6283a','#e0a030'],[598,134,24,'#1f8a5b','#ffffff'],[530,138,18,'#6c63ff','#ffd166']].forEach(function(g){b+='<rect x="'+(g[0]-g[2]/2)+'" y="'+(g[1]-g[2]*.8)+'" width="'+g[2]+'" height="'+f1(g[2]*.8)+'" rx="4" fill="'+g[3]+'"/><rect x="'+(g[0]-2)+'" y="'+(g[1]-g[2]*.8)+'" width="4" height="'+f1(g[2]*.8)+'" fill="'+g[4]+'"/><path d="M'+g[0]+' '+f1(g[1]-g[2]*.8)+'q-8 -8 -10 0q6 2 10 0q8 -8 10 0q-6 2 -10 0" fill="'+g[4]+'"/>'});
       [[470,40,6],[180,30,5],[610,60,6],[150,96,4]].forEach(function(f){b+=lkFlake(f[0],f[1],f[2],'#9cc3ea','lk-tw')});return lkSvg(L,['#fff4ef','#ffe6e6'],b+lkWord(L,{y:94}))}
     if(sc==='flowers'||sc==='hearts'){if(sc==='flowers')[[40,120,12,'#c084fc'],[78,138,9,'#f472b6'],[24,92,8,'#f9a8d4'],[110,124,8,'#a78bfa'],[600,120,12,'#f472b6'],[566,138,9,'#c084fc'],[616,90,8,'#a78bfa'],[530,124,8,'#f9a8d4']].forEach(function(f){b+=lkFlower(f[0],f[1],f[2],f[3])});
-      else [[50,60,1.6,'#e2366b'],[100,104,1.1,'#ff7a59'],[30,118,.9,'#f5a3c7'],[590,52,1.5,'#ff7a59'],[560,108,1.1,'#e2366b'],[616,118,.9,'#f5a3c7'],[150,34,.8,'#f5a3c7'],[500,30,.8,'#e2366b']].forEach(function(h){b+=lkHeart(h[0],h[1],h[2],h[3],'lk-fl')});
-      b+=lkStars(10,5,p[1],0,640,0,150);return lkSvg(L,sc==='flowers'?['#f6ecff','#ffeef6']:['#fff0f4','#ffeee6'],b+lkWord(L))}
+      else [[50,60,1.6,0],[100,104,1.1,1],[30,118,.9,2],[590,52,1.5,1],[560,108,1.1,0],[616,118,.9,2],[150,34,.8,2],[500,30,.8,0]].forEach(function(h){b+=lkHeart(h[0],h[1],h[2],(L.id==='health'?p:['#e2366b','#ff7a59','#f5a3c7'])[h[3]],'lk-fl')});
+      b+=lkStars(10,5,p[1],0,640,0,150);return lkSvg(L,sc==='flowers'?['#f6ecff','#ffeef6']:L.id==='health'?['#e9f8f3','#f4fbf8']:['#fff0f4','#ffeee6'],b+lkWord(L))}
     if(sc==='earth'){b+='<g transform="translate(578 76)"><circle r="48" fill="#3b9de0"/><path d="M-30 -26C-14 -34 0 -20 -8 -8S-30 6 -36 -6Z M4 -40C22 -40 34 -26 26 -14S8 -16 4 -28Z M-6 10C10 4 30 12 26 28S2 44 -8 32Z" fill="#4cc38a"/><circle r="48" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g>';
       b+='<path d="M54 140V104" stroke="#2f8f55" stroke-width="3"/>'+lkLeaf(44,100,1.3,-40,'#4cc38a','lk-fl')+lkLeaf(66,92,1.4,40,'#22a06b','lk-fl')+'<path d="M0 140Q160 130 330 140T640 136V150H0Z" fill="#cdeccf"/>';return lkSvg(L,['#e3f4ff','#eafaf0'],b+lkWord(L,{x:300}))}
     if(sc==='workshop'){b+=lkGear(560,62,34,'#33575b','',16)+lkGear(612,108,22,'#f28c28','',10)+lkGear(520,116,16,'#1e88a8','',8)+lkGear(66,90,26,'#1e88a8','',14)+lkGear(112,50,16,'#f28c28','',9);
@@ -7216,15 +7335,21 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     if(sc==='eid'){var ad=v==='adha';b+=lkBunting(4,ad?['#2e7d5b','#c0841a','#d94f8a','#ffd166']:['#0f8b8d','#d94f8a','#e0a030','#7a5cff'],-10,650,20,7)+lkCres(70,80,34,'#e0a030',-30)+lkStar(98,62,8,'#e0a030','lk-tw');
       b+=lkLantern(548,30,.95,'#d94f8a','#ffe3f0')+lkLantern(584,46,1.1,'#0f8b8d','#e6fffb')+lkLantern(618,28,.85,'#e0a030','#fff1b8')+lkStars(12,13,'#e0a030',150,500,10,140);return lkSvg(L,ad?['#f3f9ea','#fff1e4']:['#fff6e8','#ffe6ef'],b+lkWord(L,{y:94}))}
     if(sc==='lights'){for(var q=0;q<3;q++){var yb=12+q*16,sg=18;b+='<path d="M-10 '+yb+'Q320 '+(yb+sg*2)+' 650 '+yb+'" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="none"/>';for(var li=0;li<24;li++){var t=(li+.5)/24,lx=(1-t)*(1-t)*-10+2*(1-t)*t*320+t*t*650,ly=(1-t)*(1-t)*yb+2*(1-t)*t*(yb+sg*2)+t*t*yb;b+='<circle class="lk-tw" style="animation-delay:-'+f1((li*7+q*3)%10/3)+'s" cx="'+f1(lx)+'" cy="'+f1(ly+3)+'" r="2.6" fill="'+(li%3?'#ffe7a3':'#ffffff')+'"/>'}}
-      b+=lkStars(12,21,'#ffe7a3',0,640,70,150);return lkSvg(L,['#0d5a3a','#147a4c','#1b8f59'],b+lkWord(L,{y:94,st:'rgba(0,40,20,.35)',sw:6,tc:['#ffffff','#fff2c4','#ffe08a'],sho:.35}),{bx:1,by:1})}
+      b+=lkStars(12,21,'#ffe7a3',0,640,70,150);return lkSvg(L,L.bgd||['#0d5a3a','#147a4c','#1b8f59'],b+lkWord(L,{y:94,st:'rgba(0,40,20,.35)',sw:6,tc:['#ffffff','#fff2c4','#ffe08a'],sho:.35}),{bx:1,by:1})}
     if(sc==='calm'){if(v==='leaf')b+=lkLeaf(80,76,2.6,-30,'#7fae95')+lkLeaf(560,76,2.4,30,'#9cc0ad');else if(v!=='plain')b+=lkCres(80,74,26,'#9fb6b0',-30)+lkCres(560,74,22,'#b9cac5',-30);
       return lkSvg(L,['#f3f6f5','#e9efed'],b+lkWord(L,{sw:6,tc:[p[0],p[1],p[0]],sho:.08}))}
     if(sc==='sky'){var dawn=v==='sun';b+=lkStars(dawn?10:40,17,'#ffffff',0,640,0,dawn?70:150);
       if(v==='moon')b+=lkMoonD(566,60,34);
       else if(v==='eclipse')b+='<circle cx="566" cy="62" r="42" fill="#ffb347" opacity=".25"/><circle cx="566" cy="62" r="33" fill="#ffd27a" opacity=".6" class="lk-tw"/><circle cx="566" cy="62" r="27" fill="#141236"/>';
+      else if(v==='rocket')b+='<circle cx="560" cy="64" r="26" fill="#f5b83d"/><ellipse cx="560" cy="64" rx="44" ry="9" fill="none" stroke="#ffe3a3" stroke-width="3" transform="rotate(-16 560 64)"/><circle cx="96" cy="44" r="10" fill="#8fd3ff" opacity=".85"/><g class="lk-fl"><path d="M92 128C92 106 100 92 108 84C116 92 124 106 124 128Z" fill="#f1f3f8"/><circle cx="108" cy="104" r="5" fill="#4f46e5"/><path d="M92 120L82 132H94ZM124 120L134 132H122Z" fill="#e2366b"/><path d="M100 132Q108 150 116 132Z" fill="#f5b83d"/></g>';
       else if(v==='sun')b+='<circle cx="80" cy="150" r="62" fill="#ffd27a" opacity=".4"/><circle cx="80" cy="150" r="46" fill="#ffc14d"/><circle cx="566" cy="150" r="40" fill="#ffd27a" opacity=".25"/>';
       if(v==='meteor'||v==='moon')[[120,10,60],[470,6,50],[230,30,40],[600,110,30]].forEach(function(m,i){b+='<path class="lk-mt" style="animation-delay:-'+f1(i*.9)+'s" d="M'+m[0]+' '+m[1]+'l'+(-m[2])+' '+f1(m[2]*.6)+'" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'});
       return lkSvg(L,dawn?['#7a5cff','#e2366b','#ffb36b']:['#141a4a','#3b2f7a','#7a4c9a'],b+lkWord(L,{st:'rgba(10,10,40,.3)',sw:6,tc:['#ffffff','#e6dcff','#ffe9b0'],sho:.4}),{bx:dawn?0:1,by:1})}
+    if(sc==='cricket'){b+='<path d="M0 112Q320 92 640 112V150H0Z" fill="#7cc47f"/><path d="M0 124Q320 106 640 124V150H0Z" fill="#5fae67"/><path d="M260 150L292 112H348L380 150Z" fill="#e8d6a8" opacity=".9"/>';
+      b+='<g stroke="#f6f1e4" stroke-width="3.2" stroke-linecap="round"><path d="M74 132V88M84 132V88M94 132V88"/></g><path d="M72 87H86M86 87H96" stroke="#e0a030" stroke-width="3" stroke-linecap="round"/>';
+      b+='<g transform="rotate(-38 566 96)"><rect x="560" y="44" width="12" height="70" rx="5" fill="#d9b27c"/><rect x="563" y="104" width="6" height="30" rx="3" fill="#7a4b2a"/></g>';
+      b+='<g class="lk-fl"><circle cx="520" cy="44" r="9" fill="#c8202f"/><path d="M513 40Q520 44 527 48" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/></g>'+lkStars(8,9,'#ffffff',0,640,0,60);
+      return lkSvg(L,['#cfe9ff','#f1fbf3'],b+lkWord(L,{y:80}))}
     if(sc==='fest'){b+=lkBunting(4,p.concat(['#ffffff']),-10,650,20,7)+lkBurst(80,62,24,p[0])+lkBurst(566,58,22,p[1])+lkBurst(612,112,14,p[2])+lkBurst(40,118,12,p[2]);return lkSvg(L,['#ffffff','#f7f3ff'],b+lkWord(L,{y:94}))}
     return lkSvg(L,['#f3f0ff','#ffffff'],lkWord(L))}
   // ---- the small logo in the corner of the AI page ----
@@ -7290,6 +7415,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     parts:{e:'catch',t:'Spare parts catch',item:'gear',bonus:'star',bad:'nail',tip:'Catch the spare parts, miss the nails.'},
     stars:{e:'catch',t:'Catch the stars',item:'star',bonus:'moon',dark:1,tip:'Catch the stars. The moon is worth 3.'},
     kite:{e:'kite',t:'Kite flight',tip:'Tap, click or press space to fly the kite through the gaps.'},
+    cricket:{e:'bat',t:'Hit a six',tip:'Tap, click or press space when the ball reaches the bat. 6 balls.'},
     penalty:{e:'pen',t:'Penalty kick',tip:'Tap a spot in the goal to shoot. 5 shots.'},
     fireworks:{e:'pop',style:'shell',t:'Light the fireworks',dark:1,tip:'Tap the rockets to light them.'},
     balloons:{e:'pop',style:'balloon',t:'Pop the balloons',tip:'Tap the balloons before they fly away.'},
@@ -7426,7 +7552,23 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
           var w=140,pr=b.r/T[ph];c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.roundRect?c.roundRect(GW/2-w/2,16,w,10,5):c.rect(GW/2-w/2,16,w,10);c.fill();c.fillStyle=S.p[0];c.beginPath();c.roundRect?c.roundRect(GW/2-w/2,16,w*pr,10,5):c.rect(GW/2-w/2,16,w*pr,10);c.fill()}
         c.fillStyle='rgba(255,255,255,.9)';flakes.forEach(function(f){c.beginPath();c.arc(f[0],f[1],f[2],0,6.28);c.fill()});
         var h=hint();if(h){c.font='700 19px Inter,sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='rgba(255,255,255,.9)';c.strokeText(h,GW/2,46);c.fillStyle='#1d3557';c.fillText(h,GW/2,46)}}}}
-  var ENG={catch:engCatch,pop:engPop,kite:engKite,pen:engPen,build:engBuild};
+  function engBat(S,A){var balls=0,runs=0,ball=null,msg='',mt=0,sw=0,wait=.8,done=false,hitB=null,BX=150,GY=290;
+    function bowl(){balls++;ball={x:600,y:200,vx:-(330+Math.random()*120),vy:-40,b:0}}
+    function hit(){if(!ball||ball.hit||sw>0)return;sw=.25;var d=Math.abs(ball.x-BX);if(ball.x<BX+70&&ball.x>BX-30){var r=d<12?6:d<26?4:d<40?2:1;runs+=r;A.score(runs);msg=r===6?'SIX!':r===4?'FOUR!':r+(r===1?' run':' runs');mt=1.1;hitB={x:ball.x,y:ball.y,vx:260+r*60,vy:-(140+r*50)};ball=null;wait=1.1}}
+    A.time(null,'Ball 1 of 6');
+    return {down:function(){hit()},key:function(k){if(k===' '||k==='ArrowUp')hit()},
+      step:function(dt){if(done)return;if(sw>0)sw-=dt;if(mt>0)mt-=dt;if(hitB){hitB.x+=hitB.vx*dt;hitB.y+=hitB.vy*dt;hitB.vy+=260*dt;if(hitB.x>GW+30||hitB.y>GH+30)hitB=null}
+        if(!ball){wait-=dt;if(wait<=0){if(balls>=6){done=true;A.end(runs,runs+' runs off 6 balls');return}bowl();A.time(null,'Ball '+balls+' of 6')}return}
+        ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.vy+=420*dt;if(ball.y>GY-6&&!ball.b){ball.y=GY-6;ball.vy=-ball.vy*.55;ball.b=1}
+        if(ball.x<70){msg=Math.random()<.5?'Bowled!':'Missed!';mt=1.1;ball=null;wait=1}},
+      draw:function(c){var g=c.createLinearGradient(0,0,0,GH);g.addColorStop(0,'#bfe3ff');g.addColorStop(.6,'#e9f6ff');g.addColorStop(1,'#ffffff');c.fillStyle=g;c.fillRect(0,0,GW,GH);
+        c.fillStyle='#78c07c';c.beginPath();c.ellipse(GW/2,GH+120,GW*.9,200,0,0,6.28);c.fill();c.fillStyle='#e8d6a8';c.beginPath();c.moveTo(90,GY+30);c.lineTo(180,GY-18);c.lineTo(600,GY-18);c.lineTo(640,GY+30);c.closePath();c.fill();
+        c.strokeStyle='#f6f1e4';c.lineWidth=4;c.lineCap='round';[96,106,116].forEach(function(x){c.beginPath();c.moveTo(x,GY+4);c.lineTo(x,GY-44);c.stroke()});
+        c.save();c.translate(BX-10,GY-30);c.rotate(sw>0?-1.6+sw*4:-.4);c.fillStyle='#d9b27c';c.fillRect(-6,-70,12,64);c.fillStyle='#7a4b2a';c.fillRect(-3,-6,6,26);c.restore();
+        c.fillStyle='rgba(31,157,85,.12)';c.fillRect(BX-30,GY-90,100,96);
+        var b=ball||hitB;if(b){c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(b.x,GY-2,8,3,0,0,6.28);c.fill();c.fillStyle='#c8202f';c.beginPath();c.arc(b.x,b.y,8,0,6.28);c.fill()}
+        if(mt>0)gText(c,msg,120,'800 40px Inter,sans-serif',S.p[0]);gHint(c,'Tap when the ball is in the green box',S)}}}
+  var ENG={catch:engCatch,pop:engPop,kite:engKite,pen:engPen,build:engBuild,bat:engBat};
   var GMD=null,GST=null,GRAF=0;
   function gameClose(){if(GRAF)cancelAnimationFrame(GRAF);GRAF=0;GST=null;if(GMD&&GMD.classList.contains('on')){GMD.classList.remove('on');if(GMD.parentNode)GMD.parentNode.removeChild(GMD);pn.querySelectorAll('.lkdd').forEach(function(d){d.style.display=''});if(pn.classList.contains('on')&&LKC){fxStart(LKC);if(!log.querySelector('.aim'))renderWel()}}}
   // games play right above the question box, inside the AI page (Mashooda 2026-12-28: "not in another window")
@@ -7456,14 +7598,16 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
     st.eng=ENG[G.e](S,A);GST=st;var lt=0,fin=0;
     function tick(t){if(GST!==st)return;var dt=lt?Math.min(.05,(t-lt)/1000):0;lt=t;if(!st.over||G.e==='build')st.eng.step(dt);st.eng.draw(c);
       if(st.over&&G.e==='build'){fin+=dt;c.fillStyle='rgba(255,255,255,'+Math.min(.5,fin)+')';c.fillRect(0,0,GW,70);gText(c,st.msg,40,'800 28px Inter,sans-serif',S.p[0]);gText(c,st.sub,64,'600 15px Inter,sans-serif','#3a4254');if(fin<4){GRAF=requestAnimationFrame(tick)}else GRAF=0}
-      else if(st.over){c.fillStyle='rgba(255,255,255,.72)';c.fillRect(0,0,GW,GH);gText(c,G.e==='kite'||G.e==='pen'?'Game over':"Time's up!",130,'800 34px Inter,sans-serif',S.p[0]);gText(c,st.msg,180,'800 26px Inter,sans-serif','#1d2433');gText(c,st.sub,218,'600 18px Inter,sans-serif','#6b7385');GRAF=0}
+      else if(st.over){c.fillStyle='rgba(255,255,255,.72)';c.fillRect(0,0,GW,GH);gText(c,G.e==='kite'||G.e==='pen'||G.e==='bat'?'Game over':"Time's up!",130,'800 34px Inter,sans-serif',S.p[0]);gText(c,st.msg,180,'800 26px Inter,sans-serif','#1d2433');gText(c,st.sub,218,'600 18px Inter,sans-serif','#6b7385');GRAF=0}
       else GRAF=requestAnimationFrame(tick)}
     GRAF=requestAnimationFrame(tick)}
   // ---- put the look on the AI page: logo, doodle above the question box, greeting, colours, effects, game ----
   var LKC=null,LKRG=null;
   function lkPick(){var u=null;try{u=new URLSearchParams(location.search).get('look')}catch(e){}if(u&&(LK[u]||u==='auto'))return u;try{var s=localStorage.getItem('aiLook');if(s&&LK[s])return s}catch(e){}return 'auto'}
-  function lkNow(){var pick=lkPick(),d=lkDay(Date.now()),ev=lkEvents(d),top=ev[0]||null,sea=lkSeason(d),id=pick!=='auto'?pick:(top?top.look:sea.look),L=Object.assign({},LK[id]||LK.plain);L.id=id;
-    if(pick==='auto'){var gs=[],lks={};ev.forEach(function(e){if(gs.length<2&&!lks[e.look]&&(gs.length===0||e.pr>=55)){gs.push(e.g);lks[e.look]=1}});L.greet=top?gs.join('  ·  '):sea.g;if(top&&top.pal){L.p=top.pal;L.cf=top.pal.concat(['#ffffff'])}L.why=top?top.name:LK[sea.look].n;L.hd=top&&!top.calm&&!(LK[top.look]&&LK[top.look].calm)?lkShort(top):''}
+  function lkNow(){var pick=lkPick(),d=lkDay(Date.now()),all=lkEvents(d),ev=all.filter(function(e){return !e.keepSeason}),xt=all.filter(function(e){return e.keepSeason}),top=ev[0]||null,sea=lkSeason(d),id=pick!=='auto'?pick:(top?top.look:sea.look),L=Object.assign({},LK[id]||LK.plain);L.id=id;
+    if(pick==='auto'){var gs=[],lks={};ev.forEach(function(e){if(gs.length<2&&!lks[e.look]&&(gs.length===0||e.pr>=55)){gs.push(e.g);lks[e.look]=1}});L.greet=top?gs.join('  ·  '):sea.g;
+      if(xt.length&&gs.length<2&&!(top&&(top.calm||(LK[top.look]&&LK[top.look].calm))))L.greet+='  ·  '+xt[0].g;
+      if(top&&top.pal){L.p=top.pal;L.cf=top.pal.concat(['#ffffff'])}L.why=top?top.name:LK[sea.look].n;L.hd=top&&!top.calm&&!(LK[top.look]&&LK[top.look].calm)?lkShort(top):''}
     else{L.greet=L.g0||'';L.hd=/^(winter|spring|summer|monsoon|autumn)$/.test(id)||L.calm?'':lkShort({g:L.g0||L.n,look:id,name:L.n})}
     return L}
   function lkShort(e){if(e.h)return e.h;if(/^(meteor|moon|eclipse)$/.test(e.look))return e.name+(e.look==='eclipse'?' today':' tonight');if(e.look==='solstice')return e.name+' today';var g=(e.g||e.name||'').split(/[.!]/)[0].trim();return g.length>44?e.name:g}
@@ -7512,7 +7656,7 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
   window.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var m=pn.querySelector('.lkmenu');if(m){e.preventDefault();e.stopImmediatePropagation();m.remove()}},true);
   var _rwL=renderWel;renderWel=function(){_rwL.apply(this,arguments);try{lkWel()}catch(e){}};
   (function(){var was=pn.classList.contains('on');new MutationObserver(function(){var on=pn.classList.contains('on');if(on===was)return;was=on;
-    if(on){lkApply();lkHolLoad();if(!log.querySelector('.aim'))renderWel()}else{fxStop();gameClose();var m=pn.querySelector('.lkmenu');if(m)m.remove()}}).observe(pn,{attributes:true,attributeFilter:['class']})})();
+    if(on){lkApply();lkHolLoad();try{lkWikiLoad()}catch(e){}if(!log.querySelector('.aim'))renderWel()}else{fxStop();gameClose();var m=pn.querySelector('.lkmenu');if(m)m.remove()}}).observe(pn,{attributes:true,attributeFilter:['class']})})();
   try{lkApply();if(!log.querySelector('.aim'))renderWel()}catch(e){}
 
   function mount(){document.body.appendChild(btn);document.body.appendChild(pn)}
