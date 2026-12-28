@@ -1362,10 +1362,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798477527"></script>
-<script src="config.js?v=1798477527"></script>
-<script src="supabase.js?v=1798477527"></script>
-<script src="backend.js?v=1798477527"></script>
+<script src="install.js?v=1798477615"></script>
+<script src="config.js?v=1798477615"></script>
+<script src="supabase.js?v=1798477615"></script>
+<script src="backend.js?v=1798477615"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -8092,7 +8092,7 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
       W.day=new T.Color(0x2f6fb3);W.night=new T.Color(0x03040b);
       W.lay=function(){var h=vh(),r=h*.17;W.sr=r;W.sunG.position.copy(at(.7,.5,0));W.sunG.scale.set(r,r,r);W.moonE.scale.setScalar(r*(W.ann?.93:AMB?1.06:1.03));if(!W.mset){W.mset=1;W.moonE.position.copy(at(.28,.56,.6))}W.moonE.position.z=.6}}
     function overlap(r1,r2,d){if(d>=r1+r2)return 0;if(d<=Math.abs(r1-r2))return Math.min(1,Math.pow(Math.min(r1,r2)/r1,2));var a=r1*r1*Math.acos((d*d+r1*r1-r2*r2)/(2*d*r1))+r2*r2*Math.acos((d*d+r2*r2-r1*r1)/(2*d*r2))-.5*Math.sqrt((-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2));return a/(Math.PI*r1*r1)}
-    function eclStep(dt){if(AMB&&!drag){W.au=(W.au||0)+dt/52;var u0=W.au%1,x0=u0<.42?.7-.52*Math.pow(1-u0/.42,1.5):u0<.58?.7:.7+.52*Math.pow((u0-.58)/.42,1.5);W.moonE.position.copy(at(x0,.5+(x0-.7)*.28,.6))}W.sunM.material.uniforms.t.value=t;var a=scr(W.sunG.position),b=scr(W.moonE.position),ra=pxr(W.sunG.position,W.sr),rb=pxr(W.moonE.position,W.sr*(W.ann?.93:AMB?1.06:1.03)),d=Math.hypot(a.x-b.x,a.y-b.y),cv=overlap(ra,rb,d),cen=1-Math.min(1,d/(ra*.25));W.cov=cv;
+    function eclStep(dt){if(AMB&&!drag){W.au=(W.au==null?.28:W.au)+dt/52;var u0=W.au%1,x0=u0<.42?.7-.52*Math.pow(1-u0/.42,1.5):u0<.58?.7:.7+.52*Math.pow((u0-.58)/.42,1.5);W.moonE.position.copy(at(x0,.5+(x0-.7)*.28,.6))}W.sunM.material.uniforms.t.value=t;var a=scr(W.sunG.position),b=scr(W.moonE.position),ra=pxr(W.sunG.position,W.sr),rb=pxr(W.moonE.position,W.sr*(W.ann?.93:AMB?1.06:1.03)),d=Math.hypot(a.x-b.x,a.y-b.y),cv=overlap(ra,rb,d),cen=1-Math.min(1,d/(ra*.25));W.cov=cv;
       var dk=Math.pow(Math.max(0,(cv-.55)/.45),2.2);if(W.ann)dk*=.55;scn.background.copy(W.day).lerp(W.night,Math.min(1,.15+dk));W.stars.material.uniforms.op.value=Math.max(.05,dk);
       var tot=!W.ann&&cv>.992,ring=W.ann&&cv>.84&&cen>.6;W.cor.material.opacity+=((tot?1:0)-W.cor.material.opacity)*Math.min(1,dt*4);W.glow.material.opacity=Math.max(.05,.9*(1-dk))*(tot?.05:1);
       if((tot||ring)&&!W.tot){W.tot=true;score(1);lvBeep('win');say(tot?'Totality!':'Ring of fire!',tot?'The Sun\'s corona appears':'The Moon is too small to cover the Sun',tot?'#ffffff':'#ffb347')}
@@ -8102,7 +8102,7 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
     function mkLunar(){W.moon=globe(1,tex('moon.jpg'),{amb:.05});W.moon.rotation.y=-Math.PI/2;W.moon.material.uniforms.Ld.value.set(-.1,.05,1).normalize();scn.add(W.moon);
       W.shRing=new T.Mesh(keep(new T.RingGeometry(.985,1,96)),keep(new T.MeshBasicMaterial({color:0xff9a6a,transparent:true,opacity:.35,depthWrite:false})));scn.add(W.shRing);W.got=false;
       W.lay=function(){var h=vh(),r=h*.3;W.mR=r;W.moon.position.copy(at(.68,.5,0));W.moon.scale.setScalar(r);W.shR=r*2.6;W.shRing.scale.setScalar(W.shR);if(!W.sset){W.sset=1;W.shC=at(.2,.5,.5)}W.shRing.position.copy(W.shC)}}
-    function lunStep(dt){if(AMB&&!drag){W.au=(W.au||0)+dt/60;var u1=W.au%1,x1=u1<.4?.68-.8*Math.pow(1-u1/.4,1.4):u1<.6?.68:.68+.8*Math.pow((u1-.6)/.4,1.4);W.shC=at(x1,.5+(x1-.68)*.12,.5);W.shRing.visible=false}var u=W.moon.material.uniforms;u.shC.value.copy(W.shC);u.shR.value=W.shR;W.shRing.position.copy(W.shC);var d=W.shC.clone().setZ(0).distanceTo(W.moon.position.clone().setZ(0)),inside=d<W.shR*.6-W.mR*.98;
+    function lunStep(dt){if(AMB&&!drag){W.au=(W.au==null?.3:W.au)+dt/60;var u1=W.au%1,x1=u1<.4?.68-.8*Math.pow(1-u1/.4,1.4):u1<.6?.68:.68+.8*Math.pow((u1-.6)/.4,1.4);W.shC=at(x1,.5+(x1-.68)*.12,.5);W.shRing.visible=false}var u=W.moon.material.uniforms;u.shC.value.copy(W.shC);u.shR.value=W.shR;W.shRing.position.copy(W.shC);var d=W.shC.clone().setZ(0).distanceTo(W.moon.position.clone().setZ(0)),inside=d<W.shR*.6-W.mR*.98;
       W.moon.rotation.y=-Math.PI/2+(reduce?0:Math.sin(t*.12)*.05);W.shRing.material.opacity=.18+.12*Math.sin(t*2);
       if(inside&&!W.got){W.got=true;score(1);lvBeep('win');say('Blood Moon!','Sunlight bent by Earth\'s air turns the Moon red','#ff9a6a')}if(!inside&&d>W.shR*.6+W.mR)W.got=false}
     // ===== line up the planets =====
