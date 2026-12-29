@@ -1362,10 +1362,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798523492"></script>
-<script src="config.js?v=1798523492"></script>
-<script src="supabase.js?v=1798523492"></script>
-<script src="backend.js?v=1798523492"></script>
+<script src="install.js?v=1798526639"></script>
+<script src="config.js?v=1798526639"></script>
+<script src="supabase.js?v=1798526639"></script>
+<script src="backend.js?v=1798526639"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5863,6 +5863,46 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
   #aiPanel.ws .wsrow .aimic{margin-left:auto!important}
   #aiPanel.ws .lkcred,#aiPanel.ws .lkst>.lkcred{max-width:88%!important}
 }
+
+/* ---- 29 Dec, round 2 (Mashooda "nopes"): ONE calm reading sheet. The picture stays sharp only above it, where there is no text ---- */
+#aiPanel.ws .wsm.lkfull.wsempty #aiLog{overflow-x:hidden}
+#aiPanel.ws .aiwel>.lksheet{display:none}
+#aiPanel.ws .wsm.lkfull.wsempty .aiwel.lksh{position:relative;z-index:1;isolation:isolate;margin-bottom:40px!important}
+#aiPanel.ws .wsm.lkfull.wsempty .aiwel.lksh>.lksheet{display:block;position:absolute;left:-40px;right:-40px;bottom:-30px;top:0;z-index:-1;pointer-events:none;border-radius:30px;background:rgba(var(--lkbrgb,12,16,28),.9);-webkit-backdrop-filter:blur(30px) saturate(1.15);backdrop-filter:blur(30px) saturate(1.15);border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 90px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+#aiPanel.ws[data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh>.lksheet{background:rgba(var(--lklrgb,246,248,252),.93);border-color:rgba(255,255,255,.7);box-shadow:0 30px 90px -24px rgba(10,20,40,.35),inset 0 1px 0 #fff}
+@media (max-width:1000px){#aiPanel.ws .wsm.lkfull.wsempty .aiwel.lksh>.lksheet{left:-18px;right:-18px;border-radius:24px}}
+@media (max-width:560px){#aiPanel.ws .wsm.lkfull.wsempty .aiwel.lksh>.lksheet{left:-10px;right:-10px;bottom:-22px;border-radius:20px}}
+/* the greeting over the picture: stronger */
+#aiPanel.ws .wsm.lkfull.lkdk.wsempty .aiwel.lksh>h1.wsg{text-shadow:0 2px 4px rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.4)!important}
+/* the line under the greeting now opens the sheet: plain text, no glass box */
+#aiPanel.ws[data-look] .wsm.lkfull.wsempty .aiwel.lksh>p.wssub{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 6px!important;margin:0 auto 16px!important;max-width:100%!important;color:rgba(255,255,255,.82)!important;font:500 15px/1.5 Inter,system-ui,sans-serif!important;text-shadow:none!important;text-align:center}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh>p.wssub{color:#3a4558!important}
+/* question box on the sheet */
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .aifoot #aiForm{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.17)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 12px 30px -16px rgba(0,0,0,.55)!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .aifoot #aiForm:focus-within{border-color:rgba(var(--lkargb),.75)!important;box-shadow:0 12px 30px -16px rgba(0,0,0,.55),0 0 0 3px rgba(var(--lkargb),.22)!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .aifoot #aiForm{background:#fff!important;border-color:rgba(20,28,45,.13)!important;box-shadow:0 12px 30px -18px rgba(10,20,40,.3)!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh #aiQ{font-size:16px!important}
+/* section names: plain headings on the sheet */
+#aiPanel.ws[data-look] .wsm.lkfull.wsempty .aiwel.lksh>.wslab2{background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;padding:0 2px!important;margin-top:26px!important;color:rgba(255,255,255,.7)!important;font:700 12px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.1em!important;text-shadow:none!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh>.wslab2{color:#4a5468!important}
+/* cards and suggestions: solid, no picture through them, larger text */
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>*,#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>*{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.11)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;color:#eef2f8!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>*:hover,#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>*:hover{background:rgba(255,255,255,.11)!important;border-color:rgba(var(--lkargb),.55)!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>* b{color:#fff!important;font-size:14.5px!important;font-weight:650!important;line-height:1.35!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>* span{color:#fff!important;font-size:14.5px!important;font-weight:550!important;line-height:1.4!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>* em{color:rgba(255,255,255,.74)!important;font-size:12.5px!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>* small{color:rgba(255,255,255,.66)!important}
+#aiPanel.ws[data-look][data-lkt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>* i{background:rgba(255,255,255,.1)!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>*,#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>*{background:#fff!important;border-color:rgba(20,28,45,.1)!important;box-shadow:0 6px 18px -14px rgba(10,20,40,.35)!important;color:#182133!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>*:hover,#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>*:hover{background:#fff!important;border-color:rgba(var(--lkargb),.55)!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>* b,#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>* span{color:#182133!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>* em{color:rgba(24,33,51,.68)!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsins>* small{color:rgba(24,33,51,.58)!important}
+#aiPanel.ws[data-look][data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh .wsq>* i{background:rgba(var(--lkargb),.1)!important}
+/* photo credit: one quiet line at the foot of the sheet */
+#aiPanel.ws .wsm.lkfull.wsempty .aiwel.lksh>.lkcred.lkcf{position:static!important;align-self:center;margin:22px auto 0!important;max-width:100%!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;color:rgba(255,255,255,.5)!important;font:500 11.5px/1.4 Inter,system-ui,sans-serif!important;text-align:center!important;white-space:normal!important;opacity:1!important;pointer-events:auto!important}
+#aiPanel.ws .wsm.lkfull.wsempty .aiwel.lksh>.lkcred.lkcf::before{content:'Photo: '}
+#aiPanel.ws[data-lkt=lt] .wsm.lkfull.wsempty .aiwel.lksh>.lkcred.lkcf{color:rgba(20,28,45,.52)!important}
 </style>
 <script id="ai-js">
 (function(){
@@ -8487,7 +8527,7 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
   // the photo credit scrolls with the scene: hide it once the page is scrolled, so it never sits half under the top bar
   try{log.addEventListener('scroll',function(){var w=pn.querySelector('.wsm');if(w)w.classList.toggle('lkscr',log.scrollTop>24)},{passive:true})}catch(e){}
   function lkWel(){lkPhInit();var L=LKC||lkApply(),h=wel.querySelector('h1.wsg');if(!h)return;
-    wel.querySelectorAll('.lkdd,.lkline,.lkp0,.lkst,.lkwd2,.lkdots,.lkbrand,.lkchip').forEach(function(x){x.remove()});lvStop();LKRT=Date.now();
+    wel.querySelectorAll('.lkdd,.lkline,.lkp0,.lkst,.lkwd2,.lkdots,.lkbrand,.lkchip,.lksheet').forEach(function(x){x.remove()});wel.classList.remove('lksh');lvStop();LKRT=Date.now();
     var wst=pn.querySelector('.wst');if(wst){wst.querySelectorAll('.lkpick,.lkenvb').forEach(function(x){x.remove()});var b=lkEnvBtn(L);wst.insertBefore(b,wst.querySelector('.wsseg'))}
     var hd=lkHeadP(L);h.textContent=hd;h.classList.toggle('lkhl',hd.length>22);
     var full=!L.plain&&foot.parentNode===wel&&lkMode()!=='minimal',wm0=pn.querySelector('.wsm')||pn;wm0.classList.toggle('lkfull',full);lkTheme(full?L:null);
@@ -8500,9 +8540,20 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
           if(i===L.ri)b2.appendChild(el('span'));b2.onclick=function(){LKRI=i;LKRA=Date.now();lkApply();lkWel()};dt.appendChild(b2)});chip.insertAdjacentElement('afterend',dt)}}
     // these classes sit on the main column: a class change on the panel itself makes the app redraw this screen
     if(!full){wm0.classList.remove('lkdk','lklt');lkFoot();return}
-    var E2=lkEnvOf(L),w3=!!lvW3dMode(L),st=lvStage(L),wm=pn.querySelector('.wsm');wel.insertBefore(st,foot);
-    if(wm)wm.insertBefore(st._bgx,wm.firstChild);st.appendChild(st._cr);
+    var E2=lkEnvOf(L),w3=!!lvW3dMode(L),st=lvStage(L),wm=pn.querySelector('.wsm');
+    // one calm reading sheet (Mashooda 29 Dec "images make words invisible"): the picture stays sharp above it, where there is no text;
+    // the line under the greeting, the question box, the cards and the photo credit all sit on the sheet
+    var sb=foot.previousElementSibling;if(!(sb&&sb.matches&&sb.matches('p.wssub')))sb=null;wel.insertBefore(st,sb||foot);
+    if(wm)wm.insertBefore(st._bgx,wm.firstChild);st._cr.classList.add('lkcf');wel.appendChild(st._cr);
+    var sh=el('div','lksheet');sh.setAttribute('aria-hidden','true');wel.insertBefore(sh,wel.firstChild);wel.classList.add('lksh');lkSheetFit();
     var dk=w3||E2.tone!=='lt';wm0.classList.toggle('lkdk',dk);wm0.classList.toggle('lklt',!dk);lkFoot();try{lvStart(st,L)}catch(e){try{console.warn(e)}catch(x){}}}
+  var LKSRO=null,LKSW=null;
+  function lkSheetFit(){try{var w=wel,sh=w.querySelector(':scope>.lksheet');if(!sh)return;
+    if(foot.parentNode!==w){sh.style.display='none';return}sh.style.display='';
+    var a=w.querySelector(':scope>p.wssub');if(!a||a.compareDocumentPosition(foot)&Node.DOCUMENT_POSITION_PRECEDING)a=foot;
+    sh.style.top=Math.max(0,a.offsetTop-(lkSmall()?16:28))+'px';
+    var cr=w.querySelector(':scope>.lkcred.lkcf');if(cr&&w.lastElementChild!==cr)w.appendChild(cr);
+    if(LKSW!==w&&window.ResizeObserver){if(LKSRO)LKSRO.disconnect();LKSRO=new ResizeObserver(function(){lkSheetFit()});LKSRO.observe(w);LKSW=w}}catch(e){}}
   function lkNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,'').replace(/\s+/g,' ').trim()}
   function lkEnvBtn(L){var b=el('button','lkenvb');b.type='button';b.setAttribute('aria-label','Environment and events');b.title='Environment and events';
     var th=el('i'),u=L.plain?'':lkEnvThumb(L.id);if(u)th.style.backgroundImage='url("'+u+'")';b.appendChild(th);
