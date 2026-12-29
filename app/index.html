@@ -1362,10 +1362,10 @@ body[data-pg=scorecard] .rp small,body[data-pg=forecast] .rp small,body[data-pg=
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#5b6cff">
 <meta name="apple-mobile-web-app-title" content="After-Sales">
-<script src="install.js?v=1798529507"></script>
-<script src="config.js?v=1798529507"></script>
-<script src="supabase.js?v=1798529507"></script>
-<script src="backend.js?v=1798529507"></script>
+<script src="install.js?v=1798533113"></script>
+<script src="config.js?v=1798533113"></script>
+<script src="supabase.js?v=1798533113"></script>
+<script src="backend.js?v=1798533113"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="pp"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5950,10 +5950,10 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
 #aiPanel.ws[data-lkp] .aiwel>.lkbrand{align-self:flex-start!important;display:flex!important;width:auto!important;max-width:none!important;white-space:nowrap!important;flex-wrap:nowrap!important;align-items:center;gap:10px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;margin:0 0 14px!important;color:var(--pm)!important;font:700 11.5px/1 Inter,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase}
 #aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkbm{display:block!important;width:22px;height:3px;border-radius:2px;background:var(--po)!important;font-size:0!important}
 #aiPanel.ws[data-lkp] .aiwel>.lkbrand span{color:inherit!important}
-#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkdate{color:var(--pl)!important;font-weight:600}
-#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkdate::before{content:'·';margin-right:10px;color:var(--pb2)}
-#aiPanel.ws .aiwel>.lkbrand .lkdate{display:none}
-#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkdate{display:inline}
+#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkkd{color:var(--pl)!important;font-weight:600}
+#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkkd::before{content:'·';margin-right:10px;color:var(--pb2)}
+#aiPanel.ws .aiwel>.lkbrand .lkkd{display:none}
+#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkkd{display:inline}
 #aiPanel.ws[data-lkp] .aiwel>h1.wsg{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--pk)!important;color:var(--pk)!important;font:800 clamp(46px,5.6vw,76px)/.96 "Barlow Semi Condensed",Barlow,Inter,sans-serif!important;letter-spacing:-.012em!important;text-align:left!important;text-shadow:none!important;margin:0!important;animation:none!important}
 #aiPanel.ws[data-lkp] .aiwel>h1.wsg::after{content:'.';color:var(--po);-webkit-text-fill-color:var(--po)}
 #aiPanel.ws[data-lkp] .aiwel>p.wssub{text-align:left!important;align-self:flex-start!important;max-width:620px!important;margin:16px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--pm)!important;font:400 17px/1.5 Inter,sans-serif!important;text-shadow:none!important}
@@ -6018,6 +6018,22 @@ body#pp .seccard[data-sec=work]{--sg:linear-gradient(135deg,#2f80ed,#8e5cf7);--s
 #aiPanel.ws:not([data-lkp]) .lkbrand .lkbm:empty{display:none}
 #aiPanel.ws[data-lkp] button:focus-visible,#aiPanel.ws[data-lkp] a:focus-visible{outline:2px solid #f2541b!important;outline-offset:2px}
 #aiPanel.ws[data-lkp] .wsm.lkscr .wst{border-bottom-color:var(--pb)!important}
+/* plain page top: event line, next event, today's line from the alerts */
+#aiPanel.ws .aiwel>.lkbrand .lkev,#aiPanel.ws .aiwel>.lkbrand .lknext{display:none}
+#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkev,#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lknext{display:inline;color:var(--pl)!important;font-weight:600}
+#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkev.on{color:var(--po)!important}
+#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lkev::before,#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lknext::before{content:'·';margin-right:10px;color:var(--pb2)}
+#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lknext{color:var(--pm)!important}
+#aiPanel.ws .aiwel>p.lkbrief{display:none}
+#aiPanel.ws[data-lkp] .aiwel>p.lkbrief{display:block;margin:18px 0 0!important;max-width:720px;color:var(--pk2);font:400 21px/1.45 Inter,sans-serif;letter-spacing:-.005em;text-align:left}
+#aiPanel.ws[data-lkp] .aiwel>p.lkbrief b{font-weight:650;color:var(--pk)}
+#aiPanel.ws[data-lkp] .aiwel>p.lkbrief .lkbl{all:unset;cursor:pointer;color:var(--pk);font-weight:500;background-image:linear-gradient(var(--po),var(--po));background-size:100% 2px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:1px;transition:color .15s}
+#aiPanel.ws[data-lkp] .aiwel>p.lkbrief .lkbl:hover{color:var(--po)}
+#aiPanel.ws[data-lkp] .aiwel.lkhasbrief>p.wssub{display:none!important}
+#aiPanel .lkset input.lkname{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:9px 11px;border:1px solid #d3cec3;border-radius:10px;font:500 14px Inter,sans-serif;color:#111418;background:#fff;outline:none}
+#aiPanel .lkset input.lkname:focus{border-color:#111418;box-shadow:0 0 0 3px rgba(242,84,27,.14)}
+@media (max-width:560px){#aiPanel.ws[data-lkp] .aiwel>p.lkbrief{font-size:18px}#aiPanel.ws[data-lkp] .aiwel>.lkbrand{flex-wrap:wrap!important;row-gap:6px}}
+@media (max-width:560px){#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lknext{flex-basis:100%;padding-left:32px}#aiPanel.ws[data-lkp] .aiwel>.lkbrand .lknext::before{content:none}}
 </style>
 <script id="ai-js">
 (function(){
@@ -8642,11 +8658,11 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
   // the photo credit scrolls with the scene: hide it once the page is scrolled, so it never sits half under the top bar
   try{log.addEventListener('scroll',function(){var w=pn.querySelector('.wsm');if(w)w.classList.toggle('lkscr',log.scrollTop>24)},{passive:true})}catch(e){}
   function lkWel(){lkPhInit();var L=LKC||lkApply(),h=wel.querySelector('h1.wsg');if(!h)return;
-    wel.querySelectorAll('.lkdd,.lkline,.lkp0,.lkst,.lkwd2,.lkdots,.lkbrand,.lkchip,.lksheet').forEach(function(x){x.remove()});wel.classList.remove('lksh');lvStop();LKRT=Date.now();
+    wel.querySelectorAll('.lkdd,.lkline,.lkp0,.lkst,.lkwd2,.lkdots,.lkbrand,.lkchip,.lksheet,.lkbrief').forEach(function(x){x.remove()});wel.classList.remove('lksh');if(wel.classList.contains('lkhasbrief'))wel.classList.remove('lkhasbrief');lvStop();LKRT=Date.now();
     var wst=pn.querySelector('.wst');if(wst){wst.querySelectorAll('.lkpick,.lkenvb').forEach(function(x){x.remove()});var b=lkEnvBtn(L);wst.insertBefore(b,wst.querySelector('.wsseg'))}
     var hd=lkHeadP(L);h.textContent=hd;h.classList.toggle('lkhl',hd.length>22);
     var full=!L.plain&&foot.parentNode===wel&&lkMode()!=='minimal',wm0=pn.querySelector('.wsm')||pn;wm0.classList.toggle('lkfull',full);lkTheme(full?L:null);
-    var br=el('div','lkbrand');br.appendChild(el('span','lkbm'));br.appendChild(el('span',null,'After-Sales AI'));try{br.appendChild(el('span','lkdate',new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})))}catch(e){}wel.insertBefore(br,h);
+    var br=el('div','lkbrand');br.appendChild(el('span','lkbm'));br.appendChild(el('span',null,'After-Sales AI'));try{br.appendChild(el('span','lkkd',new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})))}catch(e){}wel.insertBefore(br,h);
     if(!L.plain){var E=lkEnvOf(L),ev=L.ev,chip=el('div','lkchip'),dot=el('i');chip.appendChild(dot);
       var t1=ev?ev.name:(E.name||LK[L.id].n),t2=ev?lkRegion(ev):(E.place||'');chip.appendChild(el('b',null,t1));if(t2)chip.appendChild(el('span',null,t2));
       var sub=ev&&ev.g&&lkNorm(ev.g.split(/[.!]/)[0])&&lkNorm(hd).indexOf(lkNorm(ev.g.split(/[.!]/)[0]))<0?ev.g.split('  ·  ')[0]:'';if(sub&&sub.length<110){chip.title=sub}
@@ -8654,7 +8670,7 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
       if(L.rn>1){var dt=el('div','lkdots');dt.setAttribute('role','tablist');dt.setAttribute('aria-label','Today\'s events');LKRL.forEach(function(e,i){var b2=el('button',i===L.ri?'on':null);b2.type='button';b2.title=e.name;b2.setAttribute('aria-label',e.name);b2.setAttribute('role','tab');b2.setAttribute('aria-selected',i===L.ri?'true':'false');
           if(i===L.ri)b2.appendChild(el('span'));b2.onclick=function(){LKRI=i;LKRA=Date.now();lkApply();lkWel()};dt.appendChild(b2)});chip.insertAdjacentElement('afterend',dt)}}
     // these classes sit on the main column: a class change on the panel itself makes the app redraw this screen
-    if(!full){wm0.classList.remove('lkdk','lklt');lkFoot();return}
+    if(!full){wm0.classList.remove('lkdk','lklt');lkPlainTop(h,br);lkFoot();return}
     var E2=lkEnvOf(L),w3=!!lvW3dMode(L),st=lvStage(L),wm=pn.querySelector('.wsm');
     // one calm reading sheet (Mashooda 29 Dec "images make words invisible"): the picture stays sharp above it, where there is no text;
     // the line under the greeting, the question box, the cards and the photo credit all sit on the sheet
@@ -8707,6 +8723,21 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
     pn.querySelectorAll('#aiModes button, .wsseg button, #aiLog .aim button, #aiLog .aim a').forEach(function(b){var n=b.firstChild;if(n&&n.nodeType===3&&LKEMO.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(LKEMO,'')});
   }catch(e){}LKIB=false}
   try{var LKIMO=new MutationObserver(function(){if(LKIB)return;if(LKIMO._r)return;LKIMO._r=requestAnimationFrame(function(){LKIMO._r=0;lkIcons()})});LKIMO.observe(pn,{childList:true,subtree:true,characterData:true});lkIcons()}catch(e){}
+  // the plain page's top (Mashooda 29 Dec "missing"): their name, today's event and the next one, and one line from the app's own alerts
+  function lkName(){try{return (localStorage.getItem('aiName')||'').replace(/[<>]/g,'').trim().slice(0,30)}catch(e){return ''}}
+  function lkPlainTop(h,br){try{
+    var nm=lkName(),t0=h.textContent.replace(/[.!\s]+$/,''),suf=', '+nm;while(nm&&t0.length>suf.length&&t0.slice(-suf.length)===suf)t0=t0.slice(0,-suf.length);h.textContent=nm?t0+suf:t0;wel.querySelectorAll('.lkbrief').forEach(function(x){x.remove()});br.querySelectorAll('.lkev,.lknext').forEach(function(x){x.remove()});
+    var d=lkDay(Date.now());d.setHours(12,0,0,0);var T=lkEvents(d).filter(function(e){return !e.soon&&!e.hid}),ev=T.filter(function(e){return !e.season})[0]||null,se=T.filter(function(e){return e.season})[0]||null;
+    if(ev||se)br.appendChild(el('span','lkev'+(ev?' on':''),(ev||se).name));
+    if(!ev){for(var i=1;i<=7;i++){var d2=new Date(d.getTime()+i*864e5);d2.setHours(12,0,0,0);var E=lkEvBase(d2,true).filter(function(e){return !e.soon&&!e.season&&!e.hid})[0];if(E){var en=E.look==='newyear'&&d2.getMonth()===11?'New Year\'s Eve':E.name;br.appendChild(el('span','lknext',en+(i===1?' tomorrow':' in '+i+' days')));break}}}
+    var A=[];try{A=(window.__ASI&&window.__ASI.alerts())||[]}catch(e){A=[]}var rk={red:0,amber:1,blue:2};
+    A=A.filter(function(a){return a&&a.title&&!(a.st&&a.st.state==='resolved')}).sort(function(a,b){return ((a.sev in rk)?rk[a.sev]:3)-((b.sev in rk)?rk[b.sev]:3)||(b.imp||0)-(a.imp||0)}).slice(0,3);
+    var U=A.filter(function(a){return a.sev==='red'||a.sev==='amber'});if(!U.length)return;
+    var p=el('p','lkbrief'),n=U.length;p.appendChild(el('b',null,(n===1?'One thing needs':(n===2?'Two':'Three')+' things need')+' you today.'));
+    var act=String(U[0].act||'').trim().replace(/\.$/,'');
+    if(act&&!/\b(them|it|these)\b/i.test(act)){if(/^(Ask|Remind|Review|Approve|Check|Share|Balance|Call|Chase|Follow|Send|Look|Find|Fix|Move|Plan|Raise|Submit|Talk|Visit|Confirm|Compare|Open)\b/.test(act))act=act.charAt(0).toLowerCase()+act.slice(1);
+      p.appendChild(document.createTextNode(' Start here: '));var lk=el('button','lkbl',act);lk.type='button';lk.onclick=function(){var c=wel.querySelector('.wsins>button');if(c)c.click()};p.appendChild(lk);p.appendChild(document.createTextNode('.'))}
+    h.insertAdjacentElement('afterend',p);wel.classList.add('lkhasbrief')}catch(e){try{console.warn(e)}catch(x){}}}
   function lkNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,'').replace(/\s+/g,' ').trim()}
   function lkEnvBtn(L){var b=el('button','lkenvb');b.type='button';b.setAttribute('aria-label','Environment and events');b.title='Environment and events';
     var th=el('i'),u=L.plain?'':lkEnvThumb(L.id);if(u)th.style.backgroundImage='url("'+u+'")';else if(typeof LKIC==='object'&&LKIC)th.appendChild(lkSvg('pic'));b.appendChild(th);
@@ -8842,6 +8873,8 @@ W.st.forEach(function(s,i){var nx=i===W.next&&!W.done,k=s.lit?1.25:nx?1.05+.4*Ma
     g=grp('Kinds of events','Tap to turn a kind off or on');Object.keys(LKCATN).forEach(function(k){opt(g,!P.off[k],LKCATN[k],function(){if(P.off[k])delete P.off[k];else P.off[k]=1;lkPrefSave()})});
     g=grp('Motion');opt(g,!P.rm,'Natural movement',function(){P.rm=false;lkPrefSave()});opt(g,P.rm,'Still pictures',function(){P.rm=true;lkPrefSave()});
     g=grp('3D sky quality');var q=lvQraw();[['auto','Automatic'],['high','High'],['low','Light'],['off','Photos only']].forEach(function(o){opt(g,q===o[0],o[1],function(){try{if(o[0]==='auto')localStorage.removeItem('aiLookQ');else localStorage.setItem('aiLookQ',o[0])}catch(e){}})});
+    var nw=el('div','lkset');nw.appendChild(el('b',null,'Your name'));nw.appendChild(el('span',null,'Used in the greeting on this device.'));var ni=document.createElement('input');ni.type='text';ni.className='lkname';ni.maxLength=30;ni.placeholder='Your first name';ni.value=lkName();ni.setAttribute('aria-label','Your name');
+    ni.onchange=function(){try{var v=ni.value.replace(/[<>]/g,'').trim().slice(0,30);if(v)localStorage.setItem('aiName',v);else localStorage.removeItem('aiName')}catch(e){}if(!log.querySelector('.aim'))renderWel()};nw.appendChild(ni);bd.appendChild(nw);
     var lw=el('div','lkset');lw.appendChild(el('b',null,'Personalisation'));var o=lkLn(),ks=Object.keys(o.L).filter(function(k){return LK[k]});
     lw.appendChild(el('span',null,ks.length?'It gives a little more room to environments you choose and less to the ones you hide. Learnt on this device.':'Nothing learnt yet. It learns from the environments you choose or hide.'));
     if(ks.length){var ul=el('div','lklrn');ks.sort(function(a,b){return lkBias(b)-lkBias(a)}).slice(0,8).forEach(function(k){var b=lkBias(k),r=el('div');r.appendChild(el('span',null,LK[k].n));r.appendChild(el('em',b>0?'up':b<0?'dn':null,b>0?'Preferred':b<0?'Less often':'Neutral'));ul.appendChild(r)});lw.appendChild(ul)}
